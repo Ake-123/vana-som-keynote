@@ -341,9 +341,9 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <label for="sheetVersionSelect" class="font-semibold text-[#18181B]">ชุดไฟล์ Google Sheets ต้นฉบับ</label>
               <select id="sheetVersionSelect" onchange="onSheetVersionChange()" class="py-1.5 px-2.5 rounded-lg border border-[#E5E5E3] bg-[#FAFAFA] text-xs font-medium text-[#18181B] focus:outline-none focus:border-[#C5A46D]">
-                <option value="auto">อัตโนมัติ (แนะนำ: ใช้ V2 ถ้ามี, สาขา A ใช้ไฟล์หลัก)</option>
-                <option value="v2">เน้นชุดไฟล์ _V2</option>
-                <option value="v1">ใช้ชุดไฟล์หลัก (V1)</option>
+                <option value="v1">ชุดไฟล์หลัก 01_G – 07_L (ผูกกับ 00_MASTER — แนะนำ)</option>
+                <option value="auto">ผสมอัตโนมัติ (ใช้ _V2 ถ้ามี)</option>
+                <option value="v2">เฉพาะชุดไฟล์ _V2</option>
               </select>
             </div>
             <div id="syncSourcesList" class="bg-[#FAFAFA] border border-[#EAEAE8] rounded-lg p-2.5 space-y-1"></div>
@@ -2108,7 +2108,7 @@
     }
 
     function getPreferredSheetVersion() {
-      return safeStorageGet(STORAGE_KEY_SHEET_VERSION) || 'auto';
+      return safeStorageGet(STORAGE_KEY_SHEET_VERSION) || 'v1';
     }
 
     function onSheetVersionChange() {
