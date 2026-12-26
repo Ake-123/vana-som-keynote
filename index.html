@@ -102,13 +102,17 @@
 
       <!-- ปุ่มเครื่องมือหลักบน Header (กระชับ) -->
       <div class="flex items-center gap-1.5 shrink-0">
-        <button onclick="openAddModal()" class="inline-flex items-center justify-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-lg bg-[#7C5C42] hover:bg-[#654933] active:scale-[0.98] text-white text-xs font-semibold transition cursor-pointer">
+        <button id="headerAddBtn" onclick="openAddModal()" class="inline-flex items-center justify-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-lg bg-[#7C5C42] hover:bg-[#654933] active:scale-[0.98] text-white text-xs font-semibold transition cursor-pointer">
           <span>+ เพิ่มวัสดุ</span>
         </button>
 
         <button id="headerRefreshBtn" onclick="pullFromGoogleSheets({ silent: false, fromHeader: true })" title="ดึงข้อมูลล่าสุดจาก Google Sheets ทั้ง 8 สาขาเดี๋ยวนี้" class="inline-flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-zinc-200 hover:text-white text-xs font-medium border border-white/10 transition cursor-pointer">
           <svg id="headerSyncIcon" class="w-3.5 h-3.5 text-[#B89F89] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
           <span class="hidden md:inline">รีเฟรช</span>
+        </button>
+
+        <button id="authBadge" onclick="logoutAuth()" title="แตะเพื่อออกจากระบบ" class="hidden sm:inline-flex items-center gap-1 px-2 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-zinc-200 text-[11px] font-medium border border-white/10 transition cursor-pointer max-w-[160px]">
+          <span id="authBadgeText" class="truncate">-</span>
         </button>
 
         <button id="headerSyncBtn" onclick="openSyncModal()" title="ตั้งค่าการเชื่อมต่อ Google Sheets" class="inline-flex items-center justify-center gap-1.5 px-2 sm:px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-zinc-200 hover:text-white text-xs font-medium border border-white/10 transition cursor-pointer">
@@ -139,11 +143,11 @@
           </button>
         </div>
 
-        <div class="col-span-6 sm:col-span-4">
+        <div class="col-span-6 sm:col-span-5">
           <select id="subcatFilter" class="w-full py-1.5 px-2 text-xs bg-[#FAFAFA] border border-[#E4E4E7] rounded-lg focus:outline-none focus:border-[#7C5C42] focus:bg-white transition text-[#18181B]"><option value="ALL">ทุกหมวดย่อย (41 หมวด)</option></select>
         </div>
 
-        <div class="col-span-4 sm:col-span-2">
+        <div class="col-span-6 sm:col-span-2">
           <select id="zoneFilter" class="w-full py-1.5 px-2 text-xs bg-[#FAFAFA] border border-[#E4E4E7] rounded-lg focus:outline-none focus:border-[#7C5C42] focus:bg-white transition text-[#18181B]">
             <option value="ALL">ทุกโซน</option>
             <option value="1">โซน 1 ภายนอก</option>
@@ -153,11 +157,8 @@
           </select>
         </div>
 
-        <div class="col-span-2 sm:col-span-1">
-          <button id="customOnlyBtn" onclick="toggleCustomOnly()" title="แสดงเฉพาะรายการที่เพิ่ม/แก้ไขในเครื่อง" class="w-full py-1.5 px-1.5 rounded-lg border border-[#E4E4E7] bg-[#FAFAFA] hover:bg-[#EBEBED] text-[#18181B] text-[11px] font-medium flex items-center justify-center gap-1 transition cursor-pointer">
-            <span id="customOnlyDot" class="w-1.5 h-1.5 rounded-full bg-zinc-300 shrink-0"></span>
-            <span class="truncate">แก้เอง</span>
-          </button>
+        <div class="hidden">
+          <button id="customOnlyBtn" onclick="toggleCustomOnly()"><span id="customOnlyDot"></span></button>
         </div>
       </div>
 
@@ -210,9 +211,29 @@
   <footer class="bg-white border-t border-[#E4E4E7] py-3 mt-4">
     <div class="max-w-6xl mx-auto px-3 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-1 text-[11px] text-[#71717A]">
       <p><strong class="text-[#18181B]">BIM Keynote</strong> — Material &amp; Specification Manager</p>
-      <p class="font-mono-code">v5.1 · 8 Disciplines · 41 Subcategories · Sustainable Two-Way Sync</p>
+      <p class="font-mono-code">v6.0 · 8 Disciplines · 41 Subcategories · Sheets-First + Role Access</p>
     </div>
   </footer>
+
+  <!-- ==================== AUTH GATE: ตรวจสิทธิ์ผู้ใช้ 4 ระดับ ==================== -->
+  <div id="authGate" class="fixed inset-0 z-[70] flex items-center justify-center bg-[#ECECEF] p-4">
+    <div class="w-full max-w-sm bg-white rounded-xl border border-[#D4D4D8] shadow-2xl p-5 space-y-3.5">
+      <div class="flex items-center gap-2.5">
+        <div class="px-2 h-8 rounded-lg bg-[#111111] border border-[#7C5C42]/80 flex items-center justify-center"><span class="font-mono-code text-xs font-bold text-white">BIM</span></div>
+        <div>
+          <h2 class="text-base font-semibold text-[#18181B] leading-tight">BIM Keynote</h2>
+          <p class="text-[11px] text-[#71717A]">เข้าใช้งานด้วยอีเมลที่ได้รับสิทธิ์</p>
+        </div>
+      </div>
+      <div>
+        <label class="block text-xs font-medium text-[#18181B] mb-1">อีเมล (Google)</label>
+        <input id="authEmailInput" type="email" autocomplete="email" onkeydown="if(event.key==='Enter') submitAuth()" placeholder="you@gmail.com" class="w-full py-2 px-3 text-sm bg-[#F4F4F5] border border-[#E4E4E7] rounded-lg focus:outline-none focus:border-[#7C5C42] focus:bg-white">
+      </div>
+      <p id="authMsg" class="hidden text-xs leading-relaxed rounded-lg px-3 py-2 bg-[#FAF7F4] border border-[#E2D9D0] text-[#5C4330]"></p>
+      <button id="authSubmitBtn" onclick="submitAuth()" class="w-full py-2.5 rounded-lg bg-[#18181B] hover:bg-[#27272A] text-white text-sm font-semibold transition cursor-pointer">เข้าใช้งาน</button>
+      <button id="authRequestBtn" onclick="requestAccess()" class="hidden w-full py-2 rounded-lg bg-white hover:bg-[#F4F4F5] text-[#7C5C42] text-xs font-semibold border border-[#E2D9D0] transition cursor-pointer">ส่งคำขอสิทธิ์เข้าใช้งานถึงผู้ดูแลระบบ</button>
+    </div>
+  </div>
 
   <!-- ==================== MODAL 1: เพิ่ม / แก้ไขวัสดุ ==================== -->
   <div id="itemModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-3 sm:p-4 overflow-y-auto">
@@ -220,7 +241,7 @@
       <div class="bg-[#111111] text-white px-5 py-3.5 flex items-center justify-between border-b border-[#7C5C42]/45">
         <div>
           <h2 id="itemModalTitle" class="text-sm sm:text-base font-semibold text-white">เพิ่มวัสดุใหม่</h2>
-          <p class="text-[11px] text-[#B89F89] mt-0.5">รันรหัสว่างถัดไปอัตโนมัติตามหมวด โซน และกลุ่มหลักร้อย</p>
+          <p class="text-[11px] text-[#B89F89] mt-0.5">รันรหัสว่างถัดไปอัตโนมัติ · ระบบคัดลอกข้อมูลแถวแล้วพาไปวางในชีตตรงรหัสนั้น</p>
         </div>
         <button onclick="closeItemModal()" class="p-1 rounded-md hover:bg-white/10 text-zinc-300 cursor-pointer">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
@@ -323,114 +344,50 @@
 
         <div class="flex items-center justify-end gap-2 pt-2 border-t border-[#E4E4E7]">
           <button type="button" onclick="closeItemModal()" class="px-4 py-2 rounded-lg border border-[#E4E4E7] text-[#18181B] hover:bg-[#F4F4F5] text-xs sm:text-sm font-medium cursor-pointer">ยกเลิก</button>
-          <button type="submit" class="px-5 py-2 rounded-lg bg-[#18181B] hover:bg-zinc-800 text-white text-xs sm:text-sm font-semibold cursor-pointer">บันทึกวัสดุ</button>
+          <button type="submit" class="px-5 py-2 rounded-lg bg-[#18181B] hover:bg-zinc-800 text-white text-xs sm:text-sm font-semibold cursor-pointer">คัดลอกแถว &amp; เปิดชีตเพื่อวาง</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- ==================== MODAL 2: เชื่อมต่อ Google Sheets (Two-Way Sync) ==================== -->
+  <!-- ==================== MODAL 2: สถานะซิงก์ Google Sheets (ยึดชีตเป็นฐานข้อมูลหลัก) ==================== -->
   <div id="syncModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-3 sm:p-4 overflow-y-auto">
-    <div class="bg-[#ECECEF] rounded-xl shadow-2xl border border-[#D4D4D8] w-full max-w-3xl overflow-hidden my-auto max-h-[92vh] flex flex-col">
+    <div class="bg-[#ECECEF] rounded-xl shadow-2xl border border-[#D4D4D8] w-full max-w-xl overflow-hidden my-auto max-h-[92vh] flex flex-col">
       <div class="bg-[#111111] text-white px-5 py-3.5 flex items-center justify-between border-b border-[#7C5C42]/45 shrink-0">
         <div>
-          <h2 class="text-sm sm:text-base font-semibold">เชื่อมต่อ Google Sheets (Two-Way Sync)</h2>
-          <p class="text-[11px] text-[#B89F89] mt-0.5">เชื่อมต่อข้อมูลสดกับ Google Sheets ต้นฉบับครบทั้ง 8 สาขา (รวม Interior)</p>
+          <h2 class="text-sm sm:text-base font-semibold">ซิงก์ข้อมูลกับ Google Sheets</h2>
+          <p class="text-[11px] text-[#B89F89] mt-0.5">ยึดชีตในโฟลเดอร์ Google Drive เป็นฐานข้อมูลหลักทั้ง 8 สาขา</p>
         </div>
         <button onclick="closeSyncModal()" class="p-1 rounded-md hover:bg-white/10 text-zinc-300 cursor-pointer">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
         </button>
       </div>
-
-      <div class="flex border-b border-[#E4E4E7] bg-[#FAFAFA] px-5 pt-2 shrink-0">
-        <button id="syncTabBtnConnect" onclick="switchSyncTab('connect')" class="px-4 py-2 text-xs sm:text-sm font-semibold border-b-2 border-[#18181B] text-[#18181B] cursor-pointer">ตั้งค่า &amp; ซิงค์ข้อมูล</button>
-        <button id="syncTabBtnScript" onclick="switchSyncTab('script')" class="px-4 py-2 text-xs sm:text-sm font-medium border-b-2 border-transparent text-[#71717A] hover:text-[#18181B] cursor-pointer">โค้ด Apps Script (Code.gs)</button>
-      </div>
-
-      <div class="p-5 overflow-y-auto flex-1 space-y-4">
-        <div id="syncTabConnect" class="space-y-4">
-          <div>
-            <label class="block text-xs font-medium text-[#18181B] mb-1">Write-Back API URL (Apps Script / Cloud API สำหรับส่งข้อมูลจากแอปกลับเข้าชีต)</label>
-            <div class="flex flex-col sm:flex-row gap-2">
-              <input id="gasUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec หรือ https://your-api.workers.dev" class="flex-1 py-2 px-3 text-xs sm:text-sm font-mono-code bg-[#FAFAFA] border border-[#E4E4E7] rounded-lg focus:outline-none focus:border-[#7C5C42] focus:bg-white">
-              <button onclick="saveGasUrl()" class="px-4 py-2 rounded-lg bg-[#18181B] hover:bg-zinc-800 text-white text-xs sm:text-sm font-medium shrink-0 cursor-pointer">บันทึก URL</button>
-            </div>
-            <p class="text-[11px] text-[#71717A] mt-1">ขาเข้า (ชีต → แอป) ทำงานอัตโนมัติทันทีไม่ต้องใส่ URL • ใส่ URL นี้เฉพาะเมื่อต้องการเปิดขาออก (แอป → ชีต) แบบ 2 ทาง</p>
+      <div class="p-4 overflow-y-auto flex-1 space-y-3">
+        <div class="p-3 rounded-lg bg-white border border-[#D4D4D8] flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-2">
+            <span id="syncStatusDot" class="w-2 h-2 rounded-full bg-zinc-400"></span>
+            <span id="syncStatusText" class="font-medium text-[#18181B]">กำลังตรวจสอบ...</span>
           </div>
-
-          <div class="p-3 rounded-lg bg-[#FAFAFA] border border-[#E4E4E7] flex flex-wrap items-center justify-between gap-2 text-xs">
-            <div class="flex items-center gap-2">
-              <span id="syncStatusDot" class="w-2 h-2 rounded-full bg-zinc-400"></span>
-              <span id="syncStatusText" class="font-medium text-[#18181B]">ยังไม่ได้ตั้งค่า Web App URL</span>
-            </div>
-            <div class="text-[#71717A]">ซิงค์ล่าสุด: <span id="lastSyncTime" class="font-mono-code text-[#18181B]">-</span></div>
-          </div>
-
-          <!-- ลิงก์ไฟล์ชีตต้นฉบับชุดเดียวครบ 8 สาขา + 00_MASTER -->
-          <div class="p-3 rounded-lg bg-white border border-[#E4E4E7] space-y-2 text-xs">
-            <div id="syncSourcesList" class="bg-[#FAFAFA] border border-[#EAEAE8] rounded-lg p-2.5 space-y-1"></div>
-          </div>
-
-          <!-- ตั้งค่าการซิงค์อัตโนมัติ (Auto-Pull & Auto-Push) -->
-          <div class="p-3 rounded-lg bg-white border border-[#E4E4E7] space-y-2 text-xs">
-            <div class="font-semibold text-[#18181B]">ระบบซิงค์อัตโนมัติ (Auto-Sync)</div>
-            <label class="flex items-start gap-2 cursor-pointer select-none">
-              <input id="autoPullCheckbox" type="checkbox" onchange="onAutoSyncSettingChange()" class="mt-0.5 accent-[#18181B]">
-              <span class="text-[#3F3F46]"><strong class="text-[#18181B]">ดึงข้อมูลอัตโนมัติเมื่อเปิดหน้าเว็บ (Auto-Pull on Load)</strong> — ทีมงานเปิดเว็บมาจะเห็นวัสดุล่าสุดจาก Google Sheets ทันที</span>
-            </label>
-            <label class="flex items-start gap-2 cursor-pointer select-none">
-              <input id="autoPushCheckbox" type="checkbox" onchange="onAutoSyncSettingChange()" class="mt-0.5 accent-[#18181B]">
-              <span class="text-[#3F3F46]"><strong class="text-[#18181B]">ส่งข้อมูลขึ้นชีตอัตโนมัติเมื่อเพิ่ม/แก้ไข/ลบวัสดุ (Auto-Push)</strong> — บันทึกขึ้นชีตกลางทันทีโดยไม่ต้องกด Push ซ้ำ</span>
-            </label>
-          </div>
-
-          <div class="p-3 rounded-lg bg-[#FAFAFA] border border-[#E2D9D0] space-y-1.5">
-            <label class="block text-xs font-semibold text-[#7C5C42]">ขอบเขตข้อมูลเมื่อกด "ส่งข้อมูลขึ้นชีต (Push)"</label>
-            <div class="flex flex-wrap gap-4 text-xs text-[#18181B]">
-              <label class="inline-flex items-center gap-1.5 cursor-pointer">
-                <input type="radio" name="pushScope" value="all" checked="" class="accent-[#18181B]">
-                <span>ส่งข้อมูลทั้งหมด (ตั้งต้น + เพิ่มเอง)</span>
-              </label>
-              <label class="inline-flex items-center gap-1.5 cursor-pointer">
-                <input type="radio" name="pushScope" value="custom" class="accent-[#18181B]">
-                <span>ส่งเฉพาะรายการที่เพิ่มเอง</span>
-              </label>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <button id="btnPullSheets" onclick="pullFromGoogleSheets()" class="py-2.5 px-4 rounded-lg bg-white hover:bg-[#F4F4F5] text-[#18181B] border border-[#18181B] text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition cursor-pointer">
-              <span>ดึงข้อมูลลงแอป (Pull)</span>
-            </button>
-            <button id="btnPushSheets" onclick="pushToGoogleSheets()" class="py-2.5 px-4 rounded-lg bg-[#18181B] hover:bg-zinc-800 text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition cursor-pointer">
-              <span>ส่งข้อมูลขึ้นชีต (Push)</span>
-            </button>
-          </div>
-
-          <div id="syncResultBox" class="hidden p-3 rounded-lg text-xs leading-relaxed"></div>
+          <div class="text-[#71717A]">ซิงก์ล่าสุด: <span id="lastSyncTime" class="font-mono-code text-[#18181B]">-</span></div>
         </div>
 
-        <div id="syncTabScript" class="hidden space-y-3">
-          <div class="p-3 rounded-lg bg-[#FAFAFA] border border-[#E2D9D0] text-xs text-[#18181B] space-y-1.5">
-            <p class="font-semibold text-[#7C5C42]">วิธีเก็บเว็บแอป + ชีต + Google Site ไว้ในโฟลเดอร์เดียว (ย้าย/แชร์ในคลิกเดียว ลิงก์ไม่หลุด)</p>
-            <ol class="list-decimal list-inside space-y-1 text-[#525252]">
-              <li>รวมไฟล์ทั้งหมดไว้ในโฟลเดอร์ Google Drive เดียวกัน ได้แก่ <strong>Google Site</strong>, ไฟล์ Master Sheet (เช่น <code class="font-mono-code text-[#18181B]">VANA_SOM_Keynote_Master</code>) และไฟล์แยก 7 สาขา (<code class="font-mono-code text-[#18181B]">01_G_...</code> ถึง <code class="font-mono-code text-[#18181B]">07_L_...</code> ถ้ามี)</li>
-              <li>เปิดไฟล์ Master Sheet ในโฟลเดอร์นั้น ไปที่ <strong>Extensions &gt; Apps Script</strong> → วางโค้ด <code class="font-mono-code text-[#18181B]">Code.gs</code> ด้านล่าง แล้วกดปุ่ม <strong>+ &gt; HTML</strong> ตั้งชื่อไฟล์ว่า <code class="font-mono-code text-[#18181B]">index</code> จากนั้นนำโค้ดจากไฟล์ <code class="font-mono-code text-[#18181B]">index.html</code> (ดาวน์โหลดได้จากปุ่มด้านล่าง) ไปวางแล้วบันทึก</li>
-              <li>กด <strong>Deploy &gt; New deployment &gt; Web app</strong> (Execute as: Me, Who has access: Anyone) จะได้ลิงก์เว็บแอปที่รันจากในโฟลเดอร์นั้นโดยตรง นำไปฝังใน <strong>Google Sites &gt; Embed &gt; By URL</strong> ได้ทันที (เมื่อย้ายโฟลเดอร์ ทุกไฟล์และลิงก์จะย้ายตามกันหมด)</li>
-            </ol>
-            <div class="pt-1.5 flex flex-wrap gap-2">
-              <button onclick="exportSelfHtml()" class="px-3 py-1.5 rounded-md bg-[#18181B] hover:bg-zinc-800 text-white text-xs font-semibold transition cursor-pointer">ดาวน์โหลดไฟล์ index.html (สำหรับวางใน Apps Script / โฟลเดอร์)</button>
-            </div>
-          </div>
-
-          <div>
-            <div class="flex items-center justify-between bg-[#111111] text-zinc-200 px-3.5 py-2 rounded-t-lg text-xs">
-              <span class="font-mono-code font-medium text-white">Code.gs (All-in-One Folder Web App + Auto-Discovery)</span>
-              <button onclick="copyGasCode()" class="px-2.5 py-1 rounded bg-[#7C5C42] hover:bg-[#5C4330] text-white font-semibold transition cursor-pointer">คัดลอกโค้ด</button>
-            </div>
-            <pre id="gasCodeBlock" class="bg-[#1C1C1F] text-zinc-200 p-3.5 rounded-b-lg text-[11px] font-mono-code overflow-x-auto leading-relaxed max-h-72"></pre>
-          </div>
+        <div class="p-3 rounded-lg bg-white border border-[#D4D4D8] text-xs text-[#3F3F46] leading-relaxed">
+          <strong class="text-[#18181B]">วิธีทำงาน:</strong> แก้ไขหรือเพิ่มข้อมูลในไฟล์ Google Sheets แล้วแอปจะดึงข้อมูลใหม่ให้เองทุกครั้งที่เปิดหรือสลับกลับมา · ปุ่ม "แก้ไขในชีต" ในแอปจะพาไปยังแถวของรหัสนั้นทันที
         </div>
+
+        <div class="p-3 rounded-lg bg-white border border-[#D4D4D8] space-y-2 text-xs">
+          <div id="syncSourcesList" class="space-y-1"></div>
+        </div>
+
+        <label class="flex items-start gap-2 cursor-pointer select-none text-xs p-3 rounded-lg bg-white border border-[#D4D4D8]">
+          <input id="autoPullCheckbox" type="checkbox" onchange="onAutoSyncSettingChange()" class="mt-0.5 accent-[#18181B]">
+          <span class="text-[#3F3F46]"><strong class="text-[#18181B]">ดึงข้อมูลอัตโนมัติ</strong> เมื่อเปิดหน้าเว็บและเมื่อสลับกลับมาที่แอป</span>
+        </label>
+
+        <button id="btnPullSheets" onclick="pullFromGoogleSheets()" class="w-full py-2.5 px-4 rounded-lg bg-[#18181B] hover:bg-[#27272A] text-white text-sm font-semibold flex items-center justify-center gap-2 transition cursor-pointer">
+          <span>ดึงข้อมูลล่าสุดจากชีตเดี๋ยวนี้</span>
+        </button>
+        <div id="syncResultBox" class="hidden p-3 rounded-lg text-xs leading-relaxed"></div>
       </div>
     </div>
   </div>
@@ -593,7 +550,7 @@
           <button id="detailCopyCodeBtn" class="px-3.5 py-2 rounded-lg bg-[#18181B] hover:bg-[#27272A] text-white text-xs sm:text-[13px] font-semibold transition cursor-pointer">คัดลอกรหัส</button>
           <button id="detailCopyCodeThBtn" class="px-3 py-2 rounded-lg bg-white hover:bg-[#F4F4F5] text-[#18181B] text-xs sm:text-[13px] font-medium border border-[#D4D4D8] transition cursor-pointer">รหัส + ไทย</button>
           <button id="detailCopyCodeEnBtn" class="px-3 py-2 rounded-lg bg-white hover:bg-[#F4F4F5] text-[#52525B] text-xs sm:text-[13px] font-medium border border-[#D4D4D8] transition cursor-pointer">รหัส + EN</button>
-          <a id="detailOpenSheetLink" href="#" target="_blank" rel="noopener" class="px-3 py-2 rounded-lg bg-[#FAF7F4] hover:bg-[#EFE8E0] text-[#7C5C42] text-xs font-medium border border-[#DFD6CC] transition">เปิดในชีต</a>
+          <a id="detailOpenSheetLink" href="#" target="_blank" rel="noopener" class="px-3 py-2 rounded-lg bg-[#FAF7F4] hover:bg-[#EFE8E0] text-[#7C5C42] text-xs font-medium border border-[#DFD6CC] transition">เปิดชีต</a>
 
           <div id="detailCustomActions" class="ml-auto flex items-center gap-1.5">
             <button id="detailEditBtn" class="px-3 py-2 rounded-lg bg-white hover:bg-[#18181B] text-[#18181B] hover:text-white text-xs font-medium border border-[#D4D4D8] transition cursor-pointer">แก้ไข</button>
@@ -1128,7 +1085,8 @@
     let sheetItems = loadSheetCache();
     let sheetOkDiscs = loadSheetOkDiscs();
     loadSheetSeriesCache();
-    let customItems = loadCustomItems();
+    let customItems = [];
+    safeStorageSet(STORAGE_KEY_CUSTOM, '[]');
     let lastAutoPullTs = 0;
 
     const state = {
@@ -1259,8 +1217,7 @@
         }
       });
       sheetItems.forEach(it => itemMap.set(it.code, it));
-      customItems.forEach(it => itemMap.set(it.code, it));
-      const combined = Array.from(itemMap.values());
+      const combined = Array.from(itemMap.values()).filter(it => canView(it.disc));
       const discOrder = {};
       DISCIPLINES.forEach((d, idx) => { discOrder[d.code] = idx; });
       const subOrder = {};
@@ -1325,7 +1282,7 @@
       allItems.forEach(it => { counts[it.disc] = (counts[it.disc] || 0) + 1; });
 
       const tabs = [{ code: 'ALL', label: 'ทั้งหมด' }].concat(
-        DISCIPLINES.map(d => ({ code: d.code, label: `${d.code} · ${d.nameTh.replace(/^งาน/, '')}` }))
+        DISCIPLINES.filter(d => canView(d.code)).map(d => ({ code: d.code, label: `${d.code} · ${d.nameTh.replace(/^งาน/, '')}` }))
       );
 
       container.innerHTML = tabs.map(t => {
@@ -1556,7 +1513,7 @@
       // ข้อมูลลึกสุด: สีเทากลางอ่อนนุ่มนวล (#E3E3E8) เข้มกว่า Level 3 (#ECECF0) เพียง 1 สเต็ปเบาๆ ไม่กระโดด
       // แสดงแค่ 2 บรรทัด: บรรทัด 1 = English, บรรทัด 2 = ภาษาไทย (สเปกละเอียดคลิกดูด้านใน)
       return `<div onclick="openDetailModal('${codeEsc}')" class="group flex items-start gap-2.5 px-3 sm:px-4 py-2 bg-[#E3E3E8] hover:bg-[#DADAE1] border-t border-[#D4D4DC] transition cursor-pointer">
-        <button type="button" onclick="event.stopPropagation(); copyItemCode('${codeEsc}')" title="แตะเพื่อคัดลอกรหัส ${codeEsc}" class="shrink-0 font-mono-code text-xs font-semibold px-2 py-0.5 rounded-md bg-white hover:bg-[#18181B] active:scale-95 text-[#18181B] hover:text-white border border-[#C4C4CE] transition cursor-pointer mt-0.5">
+        <button type="button" onclick="event.stopPropagation(); copyKeynoteLine('${codeEsc}')" title="แตะเพื่อคัดลอกรหัส ${codeEsc}" class="shrink-0 font-mono-code text-xs font-semibold px-2 py-0.5 rounded-md bg-white hover:bg-[#18181B] active:scale-95 text-[#18181B] hover:text-white border border-[#C4C4CE] transition cursor-pointer mt-0.5">
           ${highlightText(it.code, query)}${customDot}
         </button>
         <div class="min-w-0 flex-1">
@@ -1577,23 +1534,26 @@
         ? `<div class="pl-2.5 sm:pl-4 border-l-2 border-[#C8C8D2] bg-[#E3E3E8]">${items.map(it => renderMaterialRow(it, query)).join('')}</div>`
         : '';
 
-      // Level 3 (กลุ่มหลักร้อย): สีเทาอ่อนละมุน (#ECECF0) เรียงต่อจาก Level 2 (#F7F7F9) แบบนุ่มนวลไม่เข้มโดด
+      const boxBase = 'py-1 rounded border text-center text-[10px] leading-none';
+      const addBox = canAdd()
+        ? `<button type="button" onclick="event.stopPropagation(); openAddModal('${discCode}','${subCode}','${zoneCode}',${seriesNum})" title="เพิ่มวัสดุใหม่ในหมวดนี้" class="${boxBase} border-[#CBCBD4] bg-white hover:bg-[#7C5C42] hover:border-[#7C5C42] text-[#18181B] hover:text-white font-semibold transition cursor-pointer">เพิ่ม</button>`
+        : '';
+
+      // Level 3: ซ้าย = รหัส + กล่องสี่เหลี่ยมเล็ก 3 ช่องด้านล่าง (ดู / เพิ่ม / จำนวน) · ขวา = ชื่อ EN บน TH ล่าง
       return `<div class="border-t border-[#DFDFE6]">
-        <div onclick="toggleSeriesNode('${seriesEsc}')" class="flex items-start sm:items-center justify-between gap-2 px-3 sm:px-4 min-h-[42px] py-2 bg-[#ECECF0] hover:bg-[#E4E4EA] transition cursor-pointer select-none">
-          <div class="flex items-start sm:items-center gap-2 min-w-0 flex-1">
-            <span class="mt-1 sm:mt-0 shrink-0">${chevronSvg(isOpen)}</span>
-            <button type="button" onclick="event.stopPropagation(); copyItemCode('${seriesEsc}')" title="แตะเพื่อคัดลอกรหัสตั้งต้น ${seriesEsc} ไปวางในแบบก่อสร้าง" class="shrink-0 font-mono-code text-xs font-bold px-2 py-0.5 rounded-md bg-white hover:bg-[#18181B] active:scale-95 text-[#18181B] hover:text-white border border-[#C6C6D0] transition cursor-pointer">
-              ${highlightText(seriesKey, query)}
-            </button>
-            <div class="min-w-0 flex-1">
-              ${state.showEn && info.en ? `<div class="text-[11px] text-[#52525B] leading-snug break-words">${highlightText(info.en, query)}</div>` : ''}
-              <div class="text-xs sm:text-[13px] font-semibold text-[#18181B] leading-snug break-words">${highlightText(info.th, query)}</div>
+        <div onclick="toggleSeriesNode('${seriesEsc}')" class="flex items-start gap-2 px-3 sm:px-4 py-2 bg-[#ECECF0] hover:bg-[#E4E4EA] transition cursor-pointer select-none">
+          <span class="mt-1.5 shrink-0">${chevronSvg(isOpen)}</span>
+          <div class="shrink-0 flex flex-col gap-1 w-[104px]">
+            <button type="button" onclick="event.stopPropagation(); copyKeynoteLine('${seriesEsc}')" title="แตะเพื่อคัดลอกรหัส ${seriesEsc}" class="w-full font-mono-code text-xs font-bold px-1.5 py-1 rounded-md bg-white hover:bg-[#18181B] active:scale-95 text-[#18181B] hover:text-white border border-[#C6C6D0] transition cursor-pointer">${highlightText(seriesKey, query)}</button>
+            <div class="grid ${canAdd() ? 'grid-cols-3' : 'grid-cols-2'} gap-1">
+              <button type="button" onclick="event.stopPropagation(); openDetailModal('${seriesEsc}')" title="ดูรายละเอียดหมวด" class="${boxBase} border-[#CBCBD4] bg-white/90 hover:bg-[#18181B] text-[#3F3F46] hover:text-white font-medium transition cursor-pointer">ดู</button>
+              ${addBox}
+              <span class="${boxBase} border-[#D4D4DC] bg-[#F7F7F9] text-[#52525B] font-mono-code font-medium">${items.length}</span>
             </div>
           </div>
-          <div class="flex items-center gap-1.5 shrink-0 mt-0.5 sm:mt-0">
-            <button type="button" onclick="event.stopPropagation(); openDetailModal('${seriesEsc}')" title="ดูรายละเอียด / คัดลอกรหัสตั้งต้นพร้อมชื่อ" class="px-1.5 py-0.5 rounded border border-[#CBCBD4] bg-white/90 hover:bg-[#18181B] text-[#3F3F46] hover:text-white text-[10px] font-medium transition cursor-pointer">ดู</button>
-            <button type="button" onclick="event.stopPropagation(); openAddModal('${discCode}','${subCode}','${zoneCode}',${seriesNum})" title="เพิ่มวัสดุใหม่ในหมวดนี้" class="px-2 py-0.5 rounded border border-[#CBCBD4] bg-white hover:bg-[#7C5C42] hover:border-[#7C5C42] text-[#18181B] hover:text-white text-[11px] font-semibold transition cursor-pointer">+ เพิ่ม</button>
-            <span class="font-mono-code text-[11px] font-medium text-[#52525B] min-w-[18px] text-right">${items.length}</span>
+          <div class="min-w-0 flex-1">
+            ${state.showEn && info.en ? `<div class="text-[11px] text-[#52525B] leading-snug break-words">${highlightText(info.en, query)}</div>` : ''}
+            <div class="text-xs sm:text-[13px] font-semibold text-[#18181B] leading-snug break-words">${highlightText(info.th, query)}</div>
           </div>
         </div>
         ${rowsHtml}
@@ -1730,7 +1690,7 @@
         const descTh = `<div class="text-xs sm:text-[13.5px] font-semibold text-[#18181B] leading-snug break-words ${descEn ? 'mt-0.5' : ''}">${highlightText(it.nameTh, query)}</div>`;
         return `<tr onclick="openDetailModal('${codeEsc}')" class="bg-[#ECECF0]/60 hover:bg-[#E3E3E8] border-t border-[#DFDFE6] transition cursor-pointer">
           <td class="px-3 py-2 whitespace-nowrap align-top">
-            <button type="button" onclick="event.stopPropagation(); copyItemCode('${codeEsc}')" title="แตะเพื่อคัดลอกรหัส ${codeEsc}" class="font-mono-code text-xs font-semibold px-2 py-0.5 rounded-md bg-white hover:bg-[#18181B] border border-[#C4C4CE] text-[#18181B] hover:text-white transition cursor-pointer">${highlightText(it.code, query)}</button>
+            <button type="button" onclick="event.stopPropagation(); copyKeynoteLine('${codeEsc}')" title="แตะเพื่อคัดลอกรหัส ${codeEsc}" class="font-mono-code text-xs font-semibold px-2 py-0.5 rounded-md bg-white hover:bg-[#18181B] border border-[#C4C4CE] text-[#18181B] hover:text-white transition cursor-pointer">${highlightText(it.code, query)}</button>
           </td>
           <td class="px-3 py-2">
             ${descEn}
@@ -1888,28 +1848,21 @@
 
       const editBtn = document.getElementById('detailEditBtn');
       const delBtn = document.getElementById('detailDeleteBtn');
+      delBtn.classList.add('hidden');
       if (item.isSeriesCode) {
-        editBtn.textContent = '+ เพิ่มวัสดุในหมวดนี้';
-        editBtn.onclick = () => {
-          closeDetailModal();
-          openAddModal(item.disc, item.subcat, item.zone, item.series);
-        };
-        delBtn.classList.add('hidden');
-      } else {
-        editBtn.textContent = 'แก้ไข';
-        editBtn.onclick = () => {
-          closeDetailModal();
-          openEditModal(item.code);
-        };
-        if (item.isCustom) {
-          delBtn.classList.remove('hidden');
-          delBtn.onclick = () => {
-            closeDetailModal();
-            confirmDeleteItem(item.code);
-          };
+        if (canAdd()) {
+          editBtn.classList.remove('hidden');
+          editBtn.textContent = '+ เพิ่มวัสดุในหมวดนี้';
+          editBtn.onclick = () => { closeDetailModal(); openAddModal(item.disc, item.subcat, item.zone, item.series); };
         } else {
-          delBtn.classList.add('hidden');
+          editBtn.classList.add('hidden');
         }
+      } else if (canEdit()) {
+        editBtn.classList.remove('hidden');
+        editBtn.textContent = 'แก้ไข / ลบในชีต';
+        editBtn.onclick = () => { closeDetailModal(); openSheetAtCode(item.code); };
+      } else {
+        editBtn.classList.add('hidden');
       }
 
       const modal = document.getElementById('detailModal');
@@ -2274,6 +2227,7 @@
     }
 
     function openAddModal(preDisc, preSubcat, preZone, preSeries) {
+      if (!canAdd()) { showToast('สิทธิ์ของคุณไม่สามารถเพิ่มวัสดุได้', 'error'); return; }
       document.getElementById('itemModalTitle').textContent = 'เพิ่มวัสดุใหม่';
       document.getElementById('editOriginalCode').value = '';
       lastSmartPrefixTh = '';
@@ -2363,11 +2317,7 @@
 
     function saveItemForm(e) {
       e.preventDefault();
-      const editOriginal = document.getElementById('editOriginalCode').value.trim().toUpperCase();
-      const disc = document.getElementById('formDiscipline').value;
-      const subcat = document.getElementById('formSubcat').value;
-      const zone = getSelectedFormZone();
-      const series = Number(document.getElementById('formRange').value) || 100;
+      if (!canAdd()) { showToast('สิทธิ์ของคุณไม่สามารถเพิ่มวัสดุได้', 'error'); return; }
       const code = document.getElementById('formCode').value.trim().toUpperCase();
       const nameTh = document.getElementById('formNameTh').value.trim();
       const nameEn = document.getElementById('formNameEn').value.trim();
@@ -2383,48 +2333,16 @@
         errEl.classList.remove('hidden');
         return;
       }
-
-      const duplicate = !editOriginal && getAllItems().some(i => i.code.toUpperCase() === code);
-      if (duplicate) {
-        errEl.textContent = `รหัส ${code} มีอยู่ในระบบแล้ว กรุณาเปลี่ยนรหัสหรือกดแก้ไขรายการเดิม`;
+      if (getAllItems().some(i => i.code.toUpperCase() === code)) {
+        errEl.textContent = `รหัส ${code} มีข้อมูลอยู่แล้ว กรุณาเลือกรหัสว่างอื่น`;
         errEl.classList.remove('hidden');
         return;
       }
-
-      const newItem = {
-        code,
-        disc,
-        subcat,
-        zone,
-        series,
-        nameTh,
-        nameEn,
-        brand,
-        model,
-        unit,
-        price,
-        spec,
-        updatedAt: new Date().toISOString(),
-        isCustom: true
-      };
-
-      const targetKey = editOriginal || code;
-      const idx = customItems.findIndex(i => i.code.toUpperCase() === targetKey);
-      if (idx !== -1) customItems[idx] = newItem;
-      else customItems.push(newItem);
-
-      saveCustomItems();
-      enqueuePendingSync({ action: 'upsert', code: newItem.code, item: newItem, ts: Date.now() });
-      autoExpandMatchingBranches([newItem]);
+      // คอลัมน์ B:H = ไทย, EN, ยี่ห้อ, รุ่น, สเปก, หน่วย, ราคา
+      const tsv = [nameTh, nameEn, brand, model, spec, unit, price].map(v => String(v || '').replace(/[\r\n\t]+/g, ' ')).join('\t');
       closeItemModal();
-      refreshAllUI();
-
-      if (hasWriteEndpoint()) {
-        showToast(editOriginal ? `อัปเดต ${code} แล้ว — กำลังซิงก์เข้า Google Sheets...` : `เพิ่ม ${code} แล้ว — กำลังซิงก์เข้า Google Sheets...`, 'success');
-        maybeAutoPushItem('upsert', newItem);
-      } else {
-        showToast(`บันทึก ${code} ในแอปแล้ว (ตั้งค่า Write-Back URL ในเมนูซิงค์เพื่อให้เด้งเข้าชีตอัตโนมัติ)`, 'success');
-      }
+      showToast(`คัดลอกข้อมูลแล้ว — วางที่ช่อง B ของ ${code} ในชีต`, 'success');
+      openSheetAtCode(code, { copyText: tsv });
     }
 
     function confirmDeleteItem(code) {
@@ -2459,6 +2377,192 @@
           showToast('รีเซ็ตกลับไปยึดข้อมูลสดจาก Google Sheets แล้ว', 'success');
         }
       );
+    }
+
+    // =========================================================================
+    // 8.5 ชี้เป้าแก้ไขในชีตตรงแถว + คัดลอกบรรทัด Keynote พร้อมสเปก
+    // =========================================================================
+    const SUBCAT_GIDS = {"G-RG": 1636017770, "G-AD": 2131790099, "G-AN": 961507363, "A-FL": 101, "A-WL": 102, "A-CL": 1412830084, "A-RF": 1042151439, "A-DR": 220569415, "A-WN": 1105240472, "A-ST": 1933791715, "A-CB": 127986650, "A-PT": 301996357, "A-WP": 1954593564, "S-FD": 101, "S-CO": 102, "S-BM": 103, "S-SL": 104, "S-RB": 105, "S-ST": 106, "S-SW": 107, "E-DB": 201, "E-PW": 202, "E-LT": 203, "E-CM": 204, "E-FA": 205, "P-WS": 101, "P-DW": 102, "P-FX": 103, "P-FP": 104, "M-AC": 101, "M-VT": 102, "M-EQ": 103, "L-GR": 201, "L-HS": 202, "L-SS": 203, "L-WP": 204, "I-WF": 720107149, "I-BI": 1119480537, "I-FF": 1150852971, "I-CT": 1604615907, "I-DC": 438523963};
+
+    function copyKeynoteLine(code) {
+      const item = findAnyKeynoteItem(code);
+      if (!item) { copyItemCode(code); return; }
+      const specTxt = item.isSeriesCode ? '' : String(item.spec || '').replace(/[\r\n\t]+/g, ' ').trim();
+      const showSpec = specTxt && !specTxt.startsWith('โซนใช้งาน:');
+      const text = `${item.code}\t${item.nameTh}${item.nameEn ? ' / ' + item.nameEn : ''}${showSpec ? ' — ' + specTxt : ''}`;
+      copyTextToClipboard(text, `คัดลอก ${item.code} พร้อมชื่อ${showSpec ? 'และสเปก' : ''}แล้ว`);
+    }
+
+    async function resolveSheetRowUrl(code) {
+      const clean = String(code || '').trim().toUpperCase();
+      const m = clean.match(/^([A-Z])-([A-Z]{2})([123])?-(\d{3})$/);
+      if (!m) return null;
+      const disc = m[1];
+      const subcat = `${m[1]}-${m[2]}`;
+      const reg = getActiveSheetRegistry();
+      const info = reg[disc] || DIRECT_SHEETS_PRIMARY[disc];
+      if (!info) return null;
+      const base = `https://docs.google.com/spreadsheets/d/${info.id}/edit`;
+      const gid = SUBCAT_GIDS[subcat];
+      if (gid === undefined) return base;
+      try {
+        const res = await fetch(`https://docs.google.com/spreadsheets/d/${info.id}/gviz/tq?tqx=out:csv&headers=1&gid=${gid}&_t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const rows = parseCsvRows(await res.text());
+        for (let i = 0; i < rows.length; i++) {
+          if (String(rows[i][0] || '').trim().toUpperCase() === clean) {
+            return `${base}#gid=${gid}&range=B${i + 1}`;
+          }
+        }
+      } catch (err) {}
+      return `${base}#gid=${gid}`;
+    }
+
+    async function openSheetAtCode(code, opts = {}) {
+      if (opts.copyText) copyTextToClipboard(opts.copyText, 'คัดลอกแถวข้อมูลแล้ว');
+      const win = window.open('about:blank', '_blank');
+      const url = await resolveSheetRowUrl(code);
+      if (!url) {
+        if (win) win.close();
+        showToast('ไม่พบไฟล์ชีตของรหัสนี้', 'error');
+        return;
+      }
+      if (win) {
+        win.location.href = url;
+      } else {
+        showToast('เบราว์เซอร์บล็อกหน้าต่างใหม่ กรุณาอนุญาต pop-up แล้วลองอีกครั้ง', 'error');
+      }
+    }
+
+    // =========================================================================
+    // 8.6 ระบบสิทธิ์ผู้ใช้ 4 ระดับ (ทะเบียนผู้ใช้อยู่ในแท็บ Users_Access ของ 00_MASTER)
+    // =========================================================================
+    const ADMIN_EMAIL = 'marupongake@gmail.com';
+    const STORAGE_KEY_AUTH = 'bim_keynote_auth_v6';
+    const AUTH = { email: '', role: 0, name: '', discs: null };
+    const ROLE_LABELS = { 1: 'ระดับ 1 · จัดการเต็ม', 2: 'ระดับ 2 · ดู+เพิ่ม', 3: 'ระดับ 3 · ดูอย่างเดียว', 4: 'ระดับ 4 · ดูเฉพาะสาขา' };
+
+    function canView(disc) {
+      if (!AUTH.role) return false;
+      if (AUTH.role === 4) return Boolean(AUTH.discs && AUTH.discs.has(disc));
+      return true;
+    }
+    function canAdd() { return AUTH.role === 1 || AUTH.role === 2; }
+    function canEdit() { return AUTH.role === 1; }
+
+    async function lookupAccess(email) {
+      const clean = String(email || '').trim().toLowerCase().replace(/'/g, '');
+      if (!clean) return null;
+      const q = encodeURIComponent(`select * where lower(A)='${clean}'`);
+      const url = `https://docs.google.com/spreadsheets/d/${MASTER_SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Users_Access&tq=${q}&_t=${Date.now()}`;
+      const res = await fetch(url, { cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const rows = parseCsvRows(await res.text());
+      const r = rows.find(x => String(x[0] || '').trim().toLowerCase() === clean);
+      if (!r) return null;
+      const role = parseInt(String(r[1] || '').trim(), 10);
+      if (![1, 2, 3, 4].includes(role)) return null;
+      if (String(r[4] || '').includes('ระงับ')) return { suspended: true };
+      const discText = String(r[2] || '').trim().toUpperCase();
+      let discs = null;
+      if (discText && discText !== 'ALL') {
+        discs = new Set(discText.split(/[\s,;]+/).filter(d => DISC_MAP[d]));
+      }
+      if (role === 4 && !discs) discs = new Set();
+      return { role, discs, name: String(r[3] || '').trim() };
+    }
+
+    function showAuthMsg(msg, canRequest) {
+      const el = document.getElementById('authMsg');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      document.getElementById('authRequestBtn').classList.toggle('hidden', !canRequest);
+    }
+
+    function applyRoleUI() {
+      const gate = document.getElementById('authGate');
+      const badge = document.getElementById('authBadge');
+      const badgeText = document.getElementById('authBadgeText');
+      const addBtn = document.getElementById('headerAddBtn');
+      if (AUTH.role) {
+        gate.classList.add('hidden');
+        badge.classList.remove('hidden');
+        badge.classList.add('sm:inline-flex');
+        badgeText.textContent = `${AUTH.name || AUTH.email} · ${ROLE_LABELS[AUTH.role]}`;
+        addBtn.classList.toggle('hidden', !canAdd());
+      } else {
+        gate.classList.remove('hidden');
+        badge.classList.add('hidden');
+        badge.classList.remove('sm:inline-flex');
+      }
+    }
+
+    async function loginWithEmail(email, silent) {
+      const clean = String(email || '').trim().toLowerCase();
+      if (!clean || !clean.includes('@')) { if (!silent) showAuthMsg('กรุณากรอกอีเมลให้ถูกต้อง', false); return false; }
+      let access = null;
+      try {
+        access = await lookupAccess(clean);
+      } catch (err) {
+        if (clean !== ADMIN_EMAIL) {
+          showAuthMsg('ตรวจสอบสิทธิ์ไม่สำเร็จ (เชื่อมต่อทะเบียนผู้ใช้ไม่ได้) กรุณาลองใหม่', false);
+          return false;
+        }
+      }
+      if (!access && clean === ADMIN_EMAIL) access = { role: 1, discs: null, name: 'ผู้ดูแลระบบ' };
+      if (!access) {
+        showAuthMsg('อีเมลนี้ยังไม่ได้รับสิทธิ์เข้าใช้งาน — กดส่งคำขอสิทธิ์ถึงผู้ดูแลระบบได้ด้านล่าง', true);
+        return false;
+      }
+      if (access.suspended) {
+        showAuthMsg('สิทธิ์ของอีเมลนี้ถูกระงับชั่วคราว กรุณาติดต่อผู้ดูแลระบบ', true);
+        return false;
+      }
+      AUTH.email = clean;
+      AUTH.role = access.role;
+      AUTH.name = access.name;
+      AUTH.discs = access.discs;
+      safeStorageSet(STORAGE_KEY_AUTH, clean);
+      applyRoleUI();
+      refreshAllUI();
+      return true;
+    }
+
+    async function submitAuth() {
+      const btn = document.getElementById('authSubmitBtn');
+      btn.disabled = true;
+      btn.textContent = 'กำลังตรวจสอบสิทธิ์...';
+      try {
+        await loginWithEmail(document.getElementById('authEmailInput').value, false);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'เข้าใช้งาน';
+      }
+    }
+
+    function requestAccess() {
+      const email = String(document.getElementById('authEmailInput').value || '').trim();
+      const subject = encodeURIComponent('ขอสิทธิ์เข้าใช้งาน BIM Keynote');
+      const body = encodeURIComponent(`ขอสิทธิ์เข้าใช้งานแอป BIM Keynote\nอีเมล: ${email}\nชื่อ-หน่วยงาน: \nระดับที่ขอ (1-4): \nสาขาที่ต้องใช้ (ถ้าเป็นระดับ 4): `);
+      window.location.href = `mailto:${ADMIN_EMAIL}?subject=${subject}&body=${body}`;
+    }
+
+    function logoutAuth() {
+      safeStorageSet(STORAGE_KEY_AUTH, '');
+      AUTH.email = ''; AUTH.role = 0; AUTH.name = ''; AUTH.discs = null;
+      document.getElementById('authMsg').classList.add('hidden');
+      document.getElementById('authRequestBtn').classList.add('hidden');
+      applyRoleUI();
+      refreshAllUI();
+    }
+
+    async function initAuth() {
+      applyRoleUI();
+      const saved = safeStorageGet(STORAGE_KEY_AUTH) || '';
+      if (saved) {
+        document.getElementById('authEmailInput').value = saved;
+        await loginWithEmail(saved, true);
+      }
     }
 
     // =========================================================================
@@ -2640,11 +2744,19 @@
     }
 
     function getWriteEndpointUrl() {
+      return '';
+    }
+
+    function _legacyGetWriteEndpointUrl() {
       const urlEl = document.getElementById('gasUrlInput');
       return ((urlEl ? urlEl.value : '') || safeStorageGet(STORAGE_KEY_GAS_URL) || '').trim();
     }
 
     function hasWriteEndpoint() {
+      return false;
+    }
+
+    function _legacyHasWriteEndpoint() {
       return isGasEmbedded() || Boolean(getWriteEndpointUrl());
     }
 
@@ -2844,8 +2956,8 @@
           setHeaderSyncState('two_way', `ซิงค์ 2 ทางผ่าน API (ล่าสุด: ${lastSync})`);
         } else {
           dot.className = 'w-2 h-2 rounded-full bg-[#7C5C42]';
-          txt.textContent = 'โหมดอ่านสดจากชีต 8 สาขา (ชีต → แอป อัตโนมัติ) · ยังไม่เชื่อมตัวเขียนกลับ (แอป → ชีต)';
-          setHeaderSyncState('read_only', `อ่านสดจากชีต 8 สาขา (ล่าสุด: ${lastSync}) — กดเพื่อตั้งค่าซิงค์ 2 ทาง`);
+          txt.textContent = 'ยึด Google Sheets เป็นฐานข้อมูลหลัก · อ่านสดอัตโนมัติ · แก้ไข/เพิ่มทำในชีตโดยตรง';
+          setHeaderSyncState('two_way', `เชื่อมต่อ Google Sheets 8 สาขา (ล่าสุด: ${lastSync})`);
         }
       }
       renderSyncSourcesPanel();
@@ -3214,7 +3326,9 @@
           lines.push(`${seriesKey}\t${st ? st.th + ' / ' + st.en : 'Series ' + it.series}\t${rootKey}`);
           addedParents.add(seriesKey);
         }
-        lines.push(`${it.code}\t${it.nameTh} / ${it.nameEn}\t${seriesKey}`);
+        const specTxt = String(it.spec || '').replace(/[\r\n\t]+/g, ' ').trim();
+        const keyText = `${it.nameTh}${it.nameEn ? ' / ' + it.nameEn : ''}${specTxt && !specTxt.startsWith('โซนใช้งาน:') ? ' — ' + specTxt : ''}`;
+        lines.push(`${it.code}\t${keyText}\t${seriesKey}`);
       });
 
       downloadTextFile('BIM_Keynote_Revit.txt', lines.join('\r\n'), 'text/plain;charset=utf-8');
@@ -3556,6 +3670,7 @@
       });
 
       refreshAllUI();
+      initAuth();
 
       // ลงทะเบียน Service Worker สำหรับรองรับโหมดออฟไลน์
       if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
