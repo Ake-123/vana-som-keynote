@@ -510,89 +510,89 @@
   </div>
 
   <!-- ==================== MODAL 5: ป๊อปอัปรายละเอียดวัสดุแบบกะทัดรัด (COMPACT MATERIAL DETAIL) ==================== -->
-  <div id="detailModal" onclick="if(event.target===this) closeDetailModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 backdrop-blur-xs p-3 sm:p-4 overflow-y-auto">
-    <div class="bg-[#141414] text-white rounded-xl shadow-2xl border border-[#C9A96E]/40 w-full max-w-2xl overflow-hidden my-auto">
-      <div class="px-5 sm:px-6 py-5 space-y-4">
+  <div id="detailModal" onclick="if(event.target===this) closeDetailModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/55 backdrop-blur-xs p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-[#FAF6EE] text-[#18181B] rounded-xl shadow-2xl border border-[#DFD2B8] w-full max-w-xl overflow-hidden my-auto">
+      <div class="px-5 py-4 sm:px-5 sm:py-5 space-y-3.5">
         <!-- แถวบน: Breadcrumb + รหัส + สถานะ + ปุ่มปิด -->
         <div class="flex items-start justify-between gap-3">
-          <div class="min-w-0 space-y-1.5 flex-1">
-            <div id="detailBreadcrumb" class="text-[11px] sm:text-xs text-zinc-400 flex flex-wrap items-center gap-1.5"></div>
+          <div class="min-w-0 space-y-1 flex-1">
+            <div id="detailBreadcrumb" class="text-[11px] sm:text-xs text-[#786B58] flex flex-wrap items-center gap-1.5"></div>
             <div class="flex flex-wrap items-center gap-2.5 pt-0.5">
-              <span id="detailCode" class="font-mono-code text-xl sm:text-2xl font-bold text-[#E5C88F] tracking-wide"></span>
+              <span id="detailCode" class="font-mono-code text-2xl sm:text-3xl font-bold text-[#8A6D3B] tracking-wide leading-tight"></span>
               <span id="detailStatusBadge" class="text-[11px] font-medium px-2.5 py-0.5 rounded-full"></span>
             </div>
           </div>
-          <button onclick="closeDetailModal()" title="ปิดหน้าต่าง (Esc)" class="p-1.5 rounded-lg hover:bg-white/10 text-zinc-400 hover:text-white shrink-0 transition cursor-pointer">
+          <button onclick="closeDetailModal()" title="ปิดหน้าต่าง (Esc)" class="p-1.5 rounded-lg hover:bg-[#EDE4D3] text-[#786B58] hover:text-[#18181B] shrink-0 transition cursor-pointer">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
           </button>
         </div>
 
         <!-- แยกกล่องคำศัพท์ ภาษาไทย และ ภาษาอังกฤษ ออกจากกันชัดเจน พร้อมปุ่มคัดลอกแยก -->
         <div class="grid grid-cols-1 gap-2.5">
-          <div class="rounded-lg bg-white/[0.05] border border-white/10 px-3.5 py-2.5 flex items-center justify-between gap-3">
+          <div class="rounded-lg bg-[#FFFDF9] border border-[#DFD2B8] px-3.5 py-3 flex items-center justify-between gap-3 shadow-xs">
             <div class="min-w-0">
-              <div class="text-[10px] font-semibold uppercase tracking-wider text-[#C9A96E]">ชื่อวัสดุ / รายการ (ภาษาไทย)</div>
-              <h2 id="detailNameTh" class="text-sm sm:text-base font-semibold text-white leading-snug mt-0.5"></h2>
+              <div class="text-[10px] font-semibold uppercase tracking-wider text-[#8A6D3B]">ชื่อวัสดุ / รายการ (ภาษาไทย)</div>
+              <h2 id="detailNameTh" class="text-base sm:text-lg font-bold text-[#18181B] leading-snug mt-0.5"></h2>
             </div>
-            <button id="detailCopyThOnlyBtn" class="shrink-0 px-3 py-1.5 rounded-md bg-[#C5A46D] hover:bg-[#B59257] text-[#141414] text-xs font-semibold transition cursor-pointer">คัดลอกไทย</button>
+            <button id="detailCopyThOnlyBtn" class="shrink-0 px-3 py-1.5 rounded-md bg-[#C5A46D] hover:bg-[#B29159] text-white text-xs font-semibold transition cursor-pointer">คัดลอกไทย</button>
           </div>
 
-          <div class="rounded-lg bg-white/[0.03] border border-white/10 px-3.5 py-2.5 flex items-center justify-between gap-3">
+          <div class="rounded-lg bg-[#FFFDF9] border border-[#DFD2B8] px-3.5 py-2.5 flex items-center justify-between gap-3">
             <div class="min-w-0">
-              <div class="text-[10px] font-semibold uppercase tracking-wider text-zinc-400">Material Description (English)</div>
-              <p id="detailNameEn" class="text-xs sm:text-sm font-medium text-zinc-200 leading-snug mt-0.5"></p>
+              <div class="text-[10px] font-semibold uppercase tracking-wider text-[#786B58]">Material Description (English)</div>
+              <p id="detailNameEn" class="text-xs sm:text-sm font-medium text-[#3F3A32] leading-snug mt-0.5"></p>
             </div>
-            <button id="detailCopyEnOnlyBtn" class="shrink-0 px-3 py-1.5 rounded-md bg-white/10 hover:bg-white/20 text-[#E5C88F] border border-white/15 text-xs font-semibold transition cursor-pointer">คัดลอก EN</button>
+            <button id="detailCopyEnOnlyBtn" class="shrink-0 px-3 py-1.5 rounded-md bg-[#F4EDE0] hover:bg-[#EAE0CC] text-[#7A5D2E] border border-[#DFD2B8] text-xs font-semibold transition cursor-pointer">คัดลอก EN</button>
           </div>
         </div>
 
         <!-- ส่วนรายละเอียดสินค้า (Product Details — แทนที่ Revit Parent Key & AutoCAD Layer เดิม) -->
-        <div class="rounded-lg bg-white/[0.04] border border-white/10 p-3.5 sm:p-4 space-y-3">
+        <div class="rounded-lg bg-[#FFFDF9] border border-[#DFD2B8] p-3.5 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
-            <div class="text-[11px] font-semibold uppercase tracking-wider text-[#C9A96E]">รายละเอียดสินค้า &amp; สเปกวัสดุ</div>
-            <button id="detailCopySpecBtn" class="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-zinc-200 text-[11px] font-medium border border-white/10 transition cursor-pointer">คัดลอกสเปกสินค้า</button>
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-[#8A6D3B]">รายละเอียดสินค้า &amp; สเปกวัสดุ</div>
+            <button id="detailCopySpecBtn" class="px-2.5 py-1 rounded bg-[#F4EDE0] hover:bg-[#EAE0CC] text-[#5C4B32] text-[11px] font-medium border border-[#DFD2B8] transition cursor-pointer">คัดลอกสเปกสินค้า</button>
           </div>
 
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
-            <div class="rounded-md bg-black/30 border border-white/5 px-2.5 py-2">
-              <div class="text-[10px] text-zinc-400">ยี่ห้อ / แบรนด์</div>
-              <div id="detailBrand" class="text-xs font-semibold text-white mt-0.5 truncate">-</div>
+            <div class="rounded-md bg-[#FAF6EE] border border-[#E8DEC9] px-2.5 py-1.5">
+              <div class="text-[10px] text-[#786B58]">ยี่ห้อ / แบรนด์</div>
+              <div id="detailBrand" class="text-xs font-semibold text-[#18181B] mt-0.5 truncate">-</div>
             </div>
-            <div class="rounded-md bg-black/30 border border-white/5 px-2.5 py-2">
-              <div class="text-[10px] text-zinc-400">รุ่น / รหัสสินค้า</div>
-              <div id="detailModel" class="font-mono-code text-xs font-semibold text-zinc-100 mt-0.5 truncate">-</div>
+            <div class="rounded-md bg-[#FAF6EE] border border-[#E8DEC9] px-2.5 py-1.5">
+              <div class="text-[10px] text-[#786B58]">รุ่น / รหัสสินค้า</div>
+              <div id="detailModel" class="font-mono-code text-xs font-semibold text-[#18181B] mt-0.5 truncate">-</div>
             </div>
-            <div class="rounded-md bg-black/30 border border-white/5 px-2.5 py-2">
-              <div class="text-[10px] text-zinc-400">หน่วยนับ</div>
-              <div id="detailUnit" class="text-xs font-semibold text-zinc-100 mt-0.5">-</div>
+            <div class="rounded-md bg-[#FAF6EE] border border-[#E8DEC9] px-2.5 py-1.5">
+              <div class="text-[10px] text-[#786B58]">หน่วยนับ</div>
+              <div id="detailUnit" class="text-xs font-semibold text-[#18181B] mt-0.5">-</div>
             </div>
-            <div class="rounded-md bg-black/30 border border-white/5 px-2.5 py-2">
-              <div class="text-[10px] text-zinc-400">ราคาต่อหน่วย</div>
-              <div id="detailPrice" class="font-mono-code text-xs font-semibold text-[#E5C88F] mt-0.5">-</div>
+            <div class="rounded-md bg-[#FAF6EE] border border-[#E8DEC9] px-2.5 py-1.5">
+              <div class="text-[10px] text-[#786B58]">ราคาต่อหน่วย</div>
+              <div id="detailPrice" class="font-mono-code text-xs font-semibold text-[#8A6D3B] mt-0.5">-</div>
             </div>
           </div>
 
-          <div class="space-y-1.5 pt-1">
-            <p id="detailSpecNote" class="hidden text-xs text-[#E5C88F] bg-[#C5A46D]/10 border border-[#C5A46D]/25 rounded-md px-2.5 py-2"></p>
-            <p id="detailUsageText" class="text-xs text-zinc-400 leading-relaxed"></p>
+          <div class="space-y-1.5 pt-0.5">
+            <p id="detailSpecNote" class="hidden text-xs text-[#6B4F24] bg-[#FBF5E6] border border-[#DFD2B8] rounded-md px-2.5 py-2 leading-relaxed"></p>
+            <p id="detailUsageText" class="text-xs text-[#6B5B45] leading-relaxed"></p>
           </div>
 
-          <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/10 text-[11px] text-zinc-400">
+          <div class="flex items-center justify-between gap-2 pt-2 border-t border-[#EAE0CC] text-[11px] text-[#786B58]">
             <span>อัปเดตข้อมูลล่าสุด</span>
-            <span id="detailUpdatedAt" class="text-zinc-200 font-medium"></span>
+            <span id="detailUpdatedAt" class="text-[#3F3A32] font-medium"></span>
           </div>
         </div>
 
         <!-- แถวปุ่มคัดลอกรหัสคู่ภาษา และลิงก์เปิดแก้ใน Google Sheets -->
-        <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-white/10">
-          <button id="detailCopyCodeBtn" class="px-3.5 py-2 rounded-lg bg-[#C5A46D] hover:bg-[#B59257] text-[#141414] text-xs sm:text-[13px] font-semibold transition cursor-pointer">คัดลอกรหัส</button>
-          <button id="detailCopyCodeThBtn" class="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/15 text-white text-xs sm:text-[13px] font-medium border border-white/10 transition cursor-pointer">รหัส + ไทย</button>
-          <button id="detailCopyCodeEnBtn" class="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/15 text-[#E5C88F] text-xs sm:text-[13px] font-medium border border-white/10 transition cursor-pointer">รหัส + EN</button>
-          <a id="detailOpenSheetLink" href="#" target="_blank" rel="noopener" class="px-3 py-2 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 text-xs font-medium border border-emerald-500/30 transition">เปิดแก้ในชีต</a>
+        <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-[#DFD2B8]">
+          <button id="detailCopyCodeBtn" class="px-3.5 py-2 rounded-lg bg-[#141414] hover:bg-[#27272A] text-[#F5E6C8] text-xs sm:text-[13px] font-semibold transition cursor-pointer">คัดลอกรหัส</button>
+          <button id="detailCopyCodeThBtn" class="px-3 py-2 rounded-lg bg-[#FFFDF9] hover:bg-[#F4EDE0] text-[#18181B] text-xs sm:text-[13px] font-medium border border-[#DFD2B8] transition cursor-pointer">รหัส + ไทย</button>
+          <button id="detailCopyCodeEnBtn" class="px-3 py-2 rounded-lg bg-[#FFFDF9] hover:bg-[#F4EDE0] text-[#7A5D2E] text-xs sm:text-[13px] font-medium border border-[#DFD2B8] transition cursor-pointer">รหัส + EN</button>
+          <a id="detailOpenSheetLink" href="#" target="_blank" rel="noopener" class="px-3 py-2 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-medium border border-emerald-200 transition">เปิดแก้ในชีต</a>
 
           <div id="detailCustomActions" class="hidden ml-auto flex items-center gap-1.5">
-            <button id="detailEditBtn" class="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-zinc-200 text-xs font-medium transition cursor-pointer">แก้ไข</button>
-            <button id="detailDeleteBtn" class="px-3 py-2 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 text-xs font-medium transition cursor-pointer">ลบ</button>
+            <button id="detailEditBtn" class="px-3 py-2 rounded-lg bg-[#F4EDE0] hover:bg-[#EAE0CC] text-[#3F3A32] text-xs font-medium border border-[#DFD2B8] transition cursor-pointer">แก้ไข</button>
+            <button id="detailDeleteBtn" class="px-3 py-2 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-medium border border-rose-200 transition cursor-pointer">ลบ</button>
           </div>
         </div>
       </div>
@@ -1737,17 +1737,17 @@
       ];
       if (item.zone && ZONES[item.zone]) crumbs.push(ZONES[item.zone].short);
       crumbs.push(`${seriesKey} ${seriesInfo ? seriesInfo.th : ''}`);
-      document.getElementById('detailBreadcrumb').innerHTML = crumbs.map(escapeHtml).join(' <span class="text-zinc-600">/</span> ');
+      document.getElementById('detailBreadcrumb').innerHTML = crumbs.map(escapeHtml).join(' <span class="text-[#C9B99A]">/</span> ');
 
       // รหัส สถานะ ชื่อไทย-อังกฤษ
       document.getElementById('detailCode').textContent = item.code;
       const badge = document.getElementById('detailStatusBadge');
       if (item.isCustom) {
         badge.textContent = 'รายการที่เพิ่มเอง';
-        badge.className = 'text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-[#C5A46D]/20 text-[#E5C88F] border border-[#C5A46D]/40';
+        badge.className = 'text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-[#C5A46D]/15 text-[#7A5D2E] border border-[#C5A46D]/40';
       } else {
         badge.textContent = 'มาตรฐานตั้งต้น VANA SOM';
-        badge.className = 'text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-white/10 text-zinc-300 border border-white/15';
+        badge.className = 'text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-[#F4EDE0] text-[#5C4B32] border border-[#DFD2B8]';
       }
 
       document.getElementById('detailNameTh').textContent = item.nameTh;
