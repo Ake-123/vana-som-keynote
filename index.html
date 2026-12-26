@@ -430,7 +430,7 @@
       <div class="bg-[#141414] text-white px-5 py-3.5 flex items-center justify-between border-b border-[#C9A96E]/40">
         <div>
           <h2 class="text-sm sm:text-base font-semibold">ส่งออกไฟล์ฐานข้อมูล Keynote</h2>
-          <p class="text-[11px] text-[#C9A96E] mt-0.5">Revit (.txt) · Excel (.csv BOM) · AutoCAD (.scr)</p>
+          <p class="text-[11px] text-[#C9A96E] mt-0.5">Revit (.txt) · Excel (.csv) · AutoCAD VANASOM Style (.scr / .dxf)</p>
         </div>
         <button onclick="closeExportModal()" class="p-1 rounded-md hover:bg-white/10 text-zinc-300 cursor-pointer">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
@@ -471,15 +471,23 @@
 
           <button onclick="exportAutocadScr()" class="w-full p-3 rounded-lg border border-[#E5E5E3] hover:border-[#C5A46D] hover:bg-[#FBF8F1] flex items-center justify-between text-left transition cursor-pointer">
             <div>
-              <div class="text-xs sm:text-sm font-semibold text-[#18181B]">3. AutoCAD Layer Script (.scr)</div>
-              <div class="text-[11px] text-[#71717A]">สร้างเลเยอร์และกำหนดสี ACI แยกตามสาขาอัตโนมัติ</div>
+              <div class="text-xs sm:text-sm font-semibold text-[#18181B]">3. AutoCAD VANASOM Script (.scr)</div>
+              <div class="text-[11px] text-[#71717A]">สร้างเลเยอร์มาตรฐาน VANASOM (G-TXT-PLN / G-DIM-LDR) + วาดตาราง Keynote</div>
             </div>
             <span class="px-2 py-0.5 rounded bg-[#18181B] text-[#E5C88F] text-[11px] font-mono-code">.SCR</span>
           </button>
 
+          <button onclick="exportAutocadDxf()" class="w-full p-3 rounded-lg border border-[#E5E5E3] hover:border-[#C5A46D] hover:bg-[#FBF8F1] flex items-center justify-between text-left transition cursor-pointer">
+            <div>
+              <div class="text-xs sm:text-sm font-semibold text-[#18181B]">4. AutoCAD VANASOM Legend (.dxf — แนะนำ)</div>
+              <div class="text-[11px] text-[#71717A]">เปิดใช้งานได้เลย เลเยอร์ G-TXT-PLN (ACI 2) + ตารางสารบัญสเกล 1:100 (หน่วยเมตร)</div>
+            </div>
+            <span class="px-2 py-0.5 rounded bg-emerald-800 text-emerald-100 text-[11px] font-mono-code font-semibold">.DXF</span>
+          </button>
+
           <button onclick="exportSelfHtml()" class="w-full p-3 rounded-lg border border-[#EAE0CC] bg-[#FBF8F1] hover:border-[#C5A46D] flex items-center justify-between text-left transition cursor-pointer">
             <div>
-              <div class="text-xs sm:text-sm font-semibold text-[#18181B]">4. บันทึกหน้าเว็บแอป (index.html)</div>
+              <div class="text-xs sm:text-sm font-semibold text-[#18181B]">5. บันทึกหน้าเว็บแอป (index.html)</div>
               <div class="text-[11px] text-[#8A6D3B]">เก็บไว้ในโฟลเดอร์ Google Drive หรือวางใน Apps Script</div>
             </div>
             <span class="px-2 py-0.5 rounded bg-[#C5A46D] text-[#141414] text-[11px] font-mono-code font-semibold">.HTML</span>
@@ -1047,6 +1055,16 @@
     // สร้าง SERIES_TITLES และ DEFAULT_ITEMS อัตโนมัติครบ 7 สาขา 36 หมวดย่อย (รวมโซน 1/2/3)
     const SERIES_TITLES = {};
     const DEFAULT_ITEMS = [];
+
+    const FIXED_SPEC_OVERRIDES = {"S-RB": {"100": [["เหล็กเส้นกลมผิวเรียบ RB6 (Ø 6 มม.)", "Round Steel Bar SR24 RB6 (Dia. 6 mm)", "กก.", "มอก. 20-2559 ชั้นคุณภาพ SR24 น้ำหนักมาตรฐาน 0.222 กก./ม."], ["เหล็กเส้นกลมผิวเรียบ RB9 (Ø 9 มม.)", "Round Steel Bar SR24 RB9 (Dia. 9 mm)", "กก.", "มอก. 20-2559 ชั้นคุณภาพ SR24 น้ำหนักมาตรฐาน 0.499 กก./ม."], ["เหล็กเส้นกลมผิวเรียบ RB12 (Ø 12 มม.)", "Round Steel Bar SR24 RB12 (Dia. 12 mm)", "กก.", "มอก. 20-2559 ชั้นคุณภาพ SR24 น้ำหนักมาตรฐาน 0.888 กก./ม."], ["เหล็กเส้นกลมผิวเรียบ RB15 (Ø 15 มม.)", "Round Steel Bar SR24 RB15 (Dia. 15 mm)", "กก.", "มอก. 20-2559 ชั้นคุณภาพ SR24 น้ำหนักมาตรฐาน 1.387 กก./ม."], ["เหล็กเส้นกลมผิวเรียบ RB19 (Ø 19 มม.)", "Round Steel Bar SR24 RB19 (Dia. 19 mm)", "กก.", "มอก. 20-2559 ชั้นคุณภาพ SR24 น้ำหนักมาตรฐาน 2.226 กก./ม."], ["เหล็กเส้นกลมผิวเรียบ RB25 (Ø 25 มม.)", "Round Steel Bar SR24 RB25 (Dia. 25 mm)", "กก.", "มอก. 20-2559 ชั้นคุณภาพ SR24 น้ำหนักมาตรฐาน 3.853 กก./ม."]], "200": [["เหล็กข้ออ้อย DB10 (Ø 10 มม.) SD40", "Deformed Steel Bar SD40 DB10 (Dia. 10 mm)", "กก.", "มอก. 24-2559 ชั้นคุณภาพ SD40 น้ำหนักมาตรฐาน 0.617 กก./ม."], ["เหล็กข้ออ้อย DB12 (Ø 12 มม.) SD40", "Deformed Steel Bar SD40 DB12 (Dia. 12 mm)", "กก.", "มอก. 24-2559 ชั้นคุณภาพ SD40 น้ำหนักมาตรฐาน 0.888 กก./ม."], ["เหล็กข้ออ้อย DB16 (Ø 16 มม.) SD40", "Deformed Steel Bar SD40 DB16 (Dia. 16 mm)", "กก.", "มอก. 24-2559 ชั้นคุณภาพ SD40 น้ำหนักมาตรฐาน 1.578 กก./ม."], ["เหล็กข้ออ้อย DB20 (Ø 20 มม.) SD40", "Deformed Steel Bar SD40 DB20 (Dia. 20 mm)", "กก.", "มอก. 24-2559 ชั้นคุณภาพ SD40 น้ำหนักมาตรฐาน 2.466 กก./ม."], ["เหล็กข้ออ้อย DB25 (Ø 25 มม.) SD40", "Deformed Steel Bar SD40 DB25 (Dia. 25 mm)", "กก.", "มอก. 24-2559 ชั้นคุณภาพ SD40 น้ำหนักมาตรฐาน 3.853 กก./ม."], ["เหล็กข้ออ้อย DB28 (Ø 28 มม.) SD40", "Deformed Steel Bar SD40 DB28 (Dia. 28 mm)", "กก.", "มอก. 24-2559 ชั้นคุณภาพ SD40 น้ำหนักมาตรฐาน 4.834 กก./ม."], ["เหล็กข้ออ้อย DB32 (Ø 32 มม.) SD40", "Deformed Steel Bar SD40 DB32 (Dia. 32 mm)", "กก.", "มอก. 24-2559 ชั้นคุณภาพ SD40 น้ำหนักมาตรฐาน 6.313 กก./ม."]], "300": [["ตะแกรงเหล็กไวร์เมช Ø 4 มม. @ 0.20x0.20 ม.", "Welded Wire Mesh Dia. 4 mm @ 0.20x0.20 m", "ตร.ม.", "มอก. 737 ลวดเหล็กดึงเย็นเชื่อมติดเสริมพื้นวางบนดิน"], ["ตะแกรงเหล็กไวร์เมช Ø 4 มม. @ 0.15x0.15 ม.", "Welded Wire Mesh Dia. 4 mm @ 0.15x0.15 m", "ตร.ม.", "มอก. 737 ลวดเหล็กดึงเย็นเชื่อมติดเสริมพื้นและทางเดิน"], ["ตะแกรงเหล็กไวร์เมช Ø 6 มม. @ 0.20x0.20 ม.", "Welded Wire Mesh Dia. 6 mm @ 0.20x0.20 m", "ตร.ม.", "มอก. 737 ลวดเหล็กดึงเย็นเชื่อมติดสำหรับลานจอดรถและถนน"], ["ตะแกรงเหล็กไวร์เมช Ø 6 มม. @ 0.15x0.15 ม.", "Welded Wire Mesh Dia. 6 mm @ 0.15x0.15 m", "ตร.ม.", "มอก. 737 ลวดเหล็กดึงเย็นเชื่อมติดรับน้ำหนักบรรทุกปานกลาง-สูง"], ["ตะแกรงเหล็กไวร์เมช Ø 9 มม. @ 0.20x0.20 ม.", "Welded Wire Mesh Dia. 9 mm @ 0.20x0.20 m", "ตร.ม.", "มอก. 737 ลวดเหล็กดึงเย็นเชื่อมติดสำหรับพื้นโรงงานและถนนโครงการ"]]}, "S-ST": {"100": [["เหล็กเอชบีม H-100x100x6x8 มม. (SS400)", "Structural H-Beam 100x100x6x8 mm (SS400)", "กก.", "มอก. 1227 ชั้นคุณภาพ SS400 น้ำหนักมาตรฐาน 17.2 กก./ม."], ["เหล็กเอชบีม H-125x125x6.5x9 มม. (SS400)", "Structural H-Beam 125x125x6.5x9 mm (SS400)", "กก.", "มอก. 1227 ชั้นคุณภาพ SS400 น้ำหนักมาตรฐาน 23.8 กก./ม."], ["เหล็กเอชบีม H-150x150x7x10 มม. (SS400)", "Structural H-Beam 150x150x7x10 mm (SS400)", "กก.", "มอก. 1227 ชั้นคุณภาพ SS400 น้ำหนักมาตรฐาน 31.5 กก./ม."], ["เหล็กเอชบีม H-175x175x7.5x11 มม. (SS400)", "Structural H-Beam 175x175x7.5x11 mm (SS400)", "กก.", "มอก. 1227 ชั้นคุณภาพ SS400 น้ำหนักมาตรฐาน 40.2 กก./ม."], ["เหล็กเอชบีม H-200x200x8x12 มม. (SS400)", "Structural H-Beam 200x200x8x12 mm (SS400)", "กก.", "มอก. 1227 ชั้นคุณภาพ SS400 น้ำหนักมาตรฐาน 49.9 กก./ม."], ["เหล็กเอชบีม H-250x250x9x14 มม. (SS400)", "Structural H-Beam 250x250x9x14 mm (SS400)", "กก.", "มอก. 1227 ชั้นคุณภาพ SS400 น้ำหนักมาตรฐาน 72.4 กก./ม."], ["เหล็กเอชบีม H-300x300x10x15 มม. (SS400)", "Structural H-Beam 300x300x10x15 mm (SS400)", "กก.", "มอก. 1227 ชั้นคุณภาพ SS400 น้ำหนักมาตรฐาน 94.0 กก./ม."]], "200": [["เหล็กกล่องสี่เหลี่ยมจัตุรัส 25x25x1.6 มม. (1\"x1\")", "Square Hollow Section SHS 25x25x1.6 mm", "ม.", "มอก. 107 เหล็กท่อสี่เหลี่ยมขึ้นรูปเย็น น้ำหนัก 1.12 กก./ม."], ["เหล็กกล่องสี่เหลี่ยมจัตุรัส 38x38x2.0 มม. (1.5\"x1.5\")", "Square Hollow Section SHS 38x38x2.0 mm", "ม.", "มอก. 107 เหล็กท่อสี่เหลี่ยมขึ้นรูปเย็น น้ำหนัก 2.19 กก./ม."], ["เหล็กกล่องสี่เหลี่ยมจัตุรัส 50x50x2.3 มม. (2\"x2\")", "Square Hollow Section SHS 50x50x2.3 mm", "ม.", "มอก. 107 เหล็กท่อสี่เหลี่ยมขึ้นรูปเย็น น้ำหนัก 3.34 กก./ม."], ["เหล็กกล่องสี่เหลี่ยมจัตุรัส 75x75x2.3 มม. (3\"x3\")", "Square Hollow Section SHS 75x75x2.3 mm", "ม.", "มอก. 107 เหล็กท่อสี่เหลี่ยมขึ้นรูปเย็น น้ำหนัก 5.14 กก./ม."], ["เหล็กกล่องสี่เหลี่ยมผืนผ้า 100x50x2.3 มม. (4\"x2\")", "Rectangular Hollow Section RHS 100x50x2.3 mm", "ม.", "มอก. 107 เหล็กท่อสี่เหลี่ยมผืนผ้า น้ำหนัก 5.14 กก./ม."], ["เหล็กกล่องสี่เหลี่ยมจัตุรัส 100x100x3.2 มม. (4\"x4\")", "Square Hollow Section SHS 100x100x3.2 mm", "ม.", "มอก. 107 เหล็กท่อสี่เหลี่ยมโครงสร้าง น้ำหนัก 9.35 กก./ม."], ["เหล็กกล่องสี่เหลี่ยมผืนผ้า 150x75x3.2 มม. (6\"x3\")", "Rectangular Hollow Section RHS 150x75x3.2 mm", "ม.", "มอก. 107 เหล็กท่อสี่เหลี่ยมโครงสร้าง น้ำหนัก 10.60 กก./ม."], ["เหล็กกล่องสี่เหลี่ยมจัตุรัส 150x150x4.5 มม. (6\"x6\")", "Square Hollow Section SHS 150x150x4.5 mm", "ม.", "มอก. 107 เหล็กท่อสี่เหลี่ยมโครงสร้างหลัก น้ำหนัก 19.80 กก./ม."]], "300": [["เหล็กตัวซี C 75x45x15x2.3 มม. (3\")", "Light Lip Channel C 75x45x15x2.3 mm", "ม.", "มอก. 1228 เหล็กโครงสร้างรูปพรรณขึ้นรูปเย็น น้ำหนัก 3.25 กก./ม."], ["เหล็กตัวซี C 100x50x20x2.3 มม. (4\")", "Light Lip Channel C 100x50x20x2.3 mm", "ม.", "มอก. 1228 เหล็กแปและโครงหลังคา น้ำหนัก 4.06 กก./ม."], ["เหล็กตัวซี C 100x50x20x3.2 มม. (4\" หนา)", "Light Lip Channel C 100x50x20x3.2 mm", "ม.", "มอก. 1228 เหล็กแปและโครงหลังคา น้ำหนัก 5.50 กก./ม."], ["เหล็กตัวซี C 125x50x20x2.3 มม. (5\")", "Light Lip Channel C 125x50x20x2.3 mm", "ม.", "มอก. 1228 เหล็กจันทันและอะเส น้ำหนัก 4.51 กก./ม."], ["เหล็กตัวซี C 125x50x20x3.2 มม. (5\" หนา)", "Light Lip Channel C 125x50x20x3.2 mm", "ม.", "มอก. 1228 เหล็กจันทันและอะเส น้ำหนัก 6.13 กก./ม."], ["เหล็กตัวซี C 150x50x20x2.3 มม. (6\")", "Light Lip Channel C 150x50x20x2.3 mm", "ม.", "มอก. 1228 เหล็กจันทันและโครงหลัก น้ำหนัก 4.96 กก./ม."], ["เหล็กตัวซี C 150x50x20x3.2 มม. (6\" หนา)", "Light Lip Channel C 150x50x20x3.2 mm", "ม.", "มอก. 1228 เหล็กจันทันและโครงหลัก น้ำหนัก 6.76 กก./ม."], ["เหล็กตัวซี C 200x75x20x3.2 มม. (8\")", "Light Lip Channel C 200x75x20x3.2 mm", "ม.", "มอก. 1228 เหล็กโครงหลังคาช่วงกว้าง น้ำหนัก 9.27 กก./ม."]]}, "S-SL": {"200": [["คอนกรีตหยาบรองฐานราก Lean Concrete 140 กก./ตร.ซม.", "Lean Concrete 140 ksc (Cube)", "ลบ.ม.", "คอนกรีตผสมเสร็จกำลังอัดประลัยลูกบาศก์ 140 กก./ตร.ซม."], ["คอนกรีตผสมเสร็จโครงสร้างทั่วไป Fc' 180 กก./ตร.ซม.", "Ready-Mixed Structural Concrete Fc' 180 ksc (Cyl.)", "ลบ.ม.", "กำลังอัดประลัยทรงกระบอกที่ 28 วัน 180 กก./ตร.ซม. ปูนซีเมนต์ปอร์ตแลนด์ประเภท 1"], ["คอนกรีตผสมเสร็จโครงสร้างมาตรฐาน Fc' 210 กก./ตร.ซม.", "Ready-Mixed Structural Concrete Fc' 210 ksc (Cyl.)", "ลบ.ม.", "กำลังอัดประลัยทรงกระบอกที่ 28 วัน 210 กก./ตร.ซม. งานพื้น คาน เสา"], ["คอนกรีตผสมเสร็จโครงสร้างหลัก Fc' 240 กก./ตร.ซม.", "Ready-Mixed Structural Concrete Fc' 240 ksc (Cyl.)", "ลบ.ม.", "กำลังอัดประลัยทรงกระบอกที่ 28 วัน 240 กก./ตร.ซม. งานฐานราก เสา คานหลัก"], ["คอนกรีตผสมเสร็จกำลังสูง Fc' 280 กก./ตร.ซม.", "High-Strength Structural Concrete Fc' 280 ksc (Cyl.)", "ลบ.ม.", "กำลังอัดประลัยทรงกระบอกที่ 28 วัน 280 กก./ตร.ซม. ผสมน้ำยากันซึมตามแบบ"], ["คอนกรีตผสมเสร็จกำลังสูงพิเศษ Fc' 320 กก./ตร.ซม.", "High-Strength Structural Concrete Fc' 320 ksc (Cyl.)", "ลบ.ม.", "กำลังอัดประลัยทรงกระบอกที่ 28 วัน 320 กก./ตร.ซม. สำหรับพื้นอัดแรง/โครงสร้างพิเศษ"]]}, "P-WS": {"100": [["ท่อ PVC น้ำประปา ชั้น 13.5 ขนาด Ø 1/2\" (15 มม. / 4 หุน)", "uPVC Water Supply Pipe Class 13.5 Dia. 1/2\" (15 mm)", "ม.", "มอก. 17-2561 ท่อพีวีซีแข็งสีฟ้า ชั้นคุณภาพ 13.5 สำหรับท่อแขนงน้ำดี"], ["ท่อ PVC น้ำประปา ชั้น 13.5 ขนาด Ø 3/4\" (20 มม. / 6 หุน)", "uPVC Water Supply Pipe Class 13.5 Dia. 3/4\" (20 mm)", "ม.", "มอก. 17-2561 ท่อพีวีซีแข็งสีฟ้า ชั้นคุณภาพ 13.5 สำหรับท่อจ่ายน้ำดี"], ["ท่อ PVC น้ำประปา ชั้น 13.5 ขนาด Ø 1\" (25 มม.)", "uPVC Water Supply Pipe Class 13.5 Dia. 1\" (25 mm)", "ม.", "มอก. 17-2561 ท่อพีวีซีแข็งสีฟ้า ชั้นคุณภาพ 13.5 สำหรับท่อเมนย่อย"], ["ท่อ PVC น้ำประปา ชั้น 13.5 ขนาด Ø 1-1/4\" (32 มม.)", "uPVC Water Supply Pipe Class 13.5 Dia. 1-1/4\" (32 mm)", "ม.", "มอก. 17-2561 ท่อพีวีซีแข็งสีฟ้า ชั้นคุณภาพ 13.5 สำหรับท่อเมนน้ำดี"], ["ท่อ PVC น้ำประปา ชั้น 13.5 ขนาด Ø 1-1/2\" (40 มม.)", "uPVC Water Supply Pipe Class 13.5 Dia. 1-1/2\" (40 mm)", "ม.", "มอก. 17-2561 ท่อพีวีซีแข็งสีฟ้า ชั้นคุณภาพ 13.5 สำหรับท่อเมนน้ำดี"], ["ท่อ PVC น้ำประปา ชั้น 13.5 ขนาด Ø 2\" (50 มม.)", "uPVC Water Supply Pipe Class 13.5 Dia. 2\" (50 mm)", "ม.", "มอก. 17-2561 ท่อพีวีซีแข็งสีฟ้า ชั้นคุณภาพ 13.5 สำหรับท่อเมนหลัก"], ["ท่อ PVC น้ำประปา ชั้น 13.5 ขนาด Ø 2-1/2\" (65 มม.)", "uPVC Water Supply Pipe Class 13.5 Dia. 2-1/2\" (65 mm)", "ม.", "มอก. 17-2561 ท่อพีวีซีแข็งสีฟ้า ชั้นคุณภาพ 13.5 สำหรับท่อเมนอาคาร"], ["ท่อ PVC น้ำประปา ชั้น 13.5 ขนาด Ø 3\" (80 มม.)", "uPVC Water Supply Pipe Class 13.5 Dia. 3\" (80 mm)", "ม.", "มอก. 17-2561 ท่อพีวีซีแข็งสีฟ้า ชั้นคุณภาพ 13.5 สำหรับท่อเมนอาคาร"], ["ท่อ PVC น้ำประปา ชั้น 13.5 ขนาด Ø 4\" (100 มม.)", "uPVC Water Supply Pipe Class 13.5 Dia. 4\" (100 mm)", "ม.", "มอก. 17-2561 ท่อพีวีซีแข็งสีฟ้า ชั้นคุณภาพ 13.5 สำหรับท่อเมนประธาน"]], "200": [["ท่อ PPR น้ำร้อน PN20 ขนาด Ø 20 มม. (1/2\")", "PPR Hot Water Pipe PN20 Dia. 20 mm (1/2\")", "ม.", "DIN 8077/8078 ท่อ PPR คาดแถบแดง ทนน้ำร้อนและแรงดัน PN20 เชื่อมด้วยความร้อน"], ["ท่อ PPR น้ำร้อน PN20 ขนาด Ø 25 มม. (3/4\")", "PPR Hot Water Pipe PN20 Dia. 25 mm (3/4\")", "ม.", "DIN 8077/8078 ท่อ PPR คาดแถบแดง ทนน้ำร้อนและแรงดัน PN20 พร้อมฉนวนหุ้ม"], ["ท่อ PPR น้ำร้อน PN20 ขนาด Ø 32 มม. (1\")", "PPR Hot Water Pipe PN20 Dia. 32 mm (1\")", "ม.", "DIN 8077/8078 ท่อ PPR คาดแถบแดง ทนน้ำร้อนและแรงดัน PN20 พร้อมฉนวนหุ้ม"], ["ท่อ PPR น้ำร้อน PN20 ขนาด Ø 40 มม. (1-1/4\")", "PPR Hot Water Pipe PN20 Dia. 40 mm (1-1/4\")", "ม.", "DIN 8077/8078 ท่อ PPR คาดแถบแดง สำหรับท่อเมนน้ำร้อน"], ["ท่อ PPR น้ำร้อน PN20 ขนาด Ø 50 มม. (1-1/2\")", "PPR Hot Water Pipe PN20 Dia. 50 mm (1-1/2\")", "ม.", "DIN 8077/8078 ท่อ PPR คาดแถบแดง สำหรับท่อเมนน้ำร้อน"], ["ท่อ PPR น้ำร้อน PN20 ขนาด Ø 63 มม. (2\")", "PPR Hot Water Pipe PN20 Dia. 63 mm (2\")", "ม.", "DIN 8077/8078 ท่อ PPR คาดแถบแดง สำหรับท่อเมนน้ำร้อนหลัก"]]}, "P-DW": {"100": [["ท่อ PVC น้ำทิ้ง ชั้น 8.5 ขนาด Ø 1-1/2\" (40 มม.)", "uPVC Waste Pipe Class 8.5 Dia. 1-1/2\" (40 mm)", "ม.", "มอก. 17-2561 ชั้นคุณภาพ 8.5 สำหรับท่อน้ำทิ้งอ่างล้างหน้า"], ["ท่อ PVC น้ำทิ้ง ชั้น 8.5 ขนาด Ø 2\" (50 มม.)", "uPVC Waste Pipe Class 8.5 Dia. 2\" (50 mm)", "ม.", "มอก. 17-2561 ชั้นคุณภาพ 8.5 สำหรับท่อน้ำทิ้ง Floor Drain และซิงค์ครัว"], ["ท่อ PVC น้ำทิ้ง ชั้น 8.5 ขนาด Ø 2-1/2\" (65 มม.)", "uPVC Waste Pipe Class 8.5 Dia. 2-1/2\" (65 mm)", "ม.", "มอก. 17-2561 ชั้นคุณภาพ 8.5 สำหรับท่อรวมน้ำทิ้งย่อย"], ["ท่อ PVC น้ำทิ้ง/โสโครก ชั้น 8.5 ขนาด Ø 3\" (80 มม.)", "uPVC Waste/Soil Pipe Class 8.5 Dia. 3\" (80 mm)", "ม.", "มอก. 17-2561 ชั้นคุณภาพ 8.5 สำหรับท่อรวมน้ำทิ้งหลัก"], ["ท่อ PVC โสโครก ชั้น 8.5 ขนาด Ø 4\" (100 มม.)", "uPVC Soil Pipe Class 8.5 Dia. 4\" (100 mm)", "ม.", "มอก. 17-2561 ชั้นคุณภาพ 8.5 สำหรับท่อโสโครกชักโครกและท่อเมนแนวดิ่ง"], ["ท่อ PVC ระบายน้ำเสีย ชั้น 8.5 ขนาด Ø 6\" (150 มม.)", "uPVC Main Sewer Pipe Class 8.5 Dia. 6\" (150 mm)", "ม.", "มอก. 17-2561 ชั้นคุณภาพ 8.5 สำหรับท่อรวบรวมน้ำเสียลงบ่อบำบัด"], ["ท่อ PVC ระบายน้ำเสีย ชั้น 8.5 ขนาด Ø 8\" (200 มม.)", "uPVC Main Sewer Pipe Class 8.5 Dia. 8\" (200 mm)", "ม.", "มอก. 17-2561 ชั้นคุณภาพ 8.5 สำหรับท่อเมนระบายน้ำโครงการ"]], "200": [["ท่ออากาศ PVC ชั้น 8.5 ขนาด Ø 1\" (25 มม.)", "uPVC Vent Pipe Class 8.5 Dia. 1\" (25 mm)", "ม.", "มอก. 17-2561 ท่อระบายอากาศสุขภัณฑ์ย่อย"], ["ท่ออากาศ PVC ชั้น 8.5 ขนาด Ø 1-1/2\" (40 มม.)", "uPVC Vent Pipe Class 8.5 Dia. 1-1/2\" (40 mm)", "ม.", "มอก. 17-2561 ท่อระบายอากาศร่วมห้องน้ำ"], ["ท่ออากาศและน้ำฝน PVC ชั้น 8.5 ขนาด Ø 2\" (50 มม.)", "uPVC Vent & Rainwater Pipe Class 8.5 Dia. 2\" (50 mm)", "ม.", "มอก. 17-2561 ท่อเมนอากาศแนวดิ่งและท่อน้ำฝนระเบียง"], ["ท่อระบายน้ำฝน PVC ชั้น 8.5 ขนาด Ø 3\" (80 มม.)", "uPVC Rainwater Downspout Class 8.5 Dia. 3\" (80 mm)", "ม.", "มอก. 17-2561 ท่อระบายน้ำฝนหลังคาและดาดฟ้า"], ["ท่อระบายน้ำฝน PVC ชั้น 8.5 ขนาด Ø 4\" (100 มม.)", "uPVC Rainwater Downspout Class 8.5 Dia. 4\" (100 mm)", "ม.", "มอก. 17-2561 ท่อระบายน้ำฝนหลักหลังคา"], ["ท่อระบายน้ำฝน PVC ชั้น 8.5 ขนาด Ø 6\" (150 มม.)", "uPVC Main Rainwater Pipe Class 8.5 Dia. 6\" (150 mm)", "ม.", "มอก. 17-2561 ท่อรวบรวมน้ำฝนหลักลงบ่อพัก"]]}, "P-FP": {"200": [["ท่อเหล็กดำดับเพลิง Sch.40 ขนาด Ø 1\" (25 มม.)", "Black Steel Fire Pipe ASTM A53 Sch.40 Dia. 1\" (25 mm)", "ม.", "ASTM A53 Grade B Sch.40 ทาสีรองพื้นกันสนิม 2 เที่ยว ทับหน้าสีแดงดับเพลิง"], ["ท่อเหล็กดำดับเพลิง Sch.40 ขนาด Ø 1-1/4\" (32 มม.)", "Black Steel Fire Pipe ASTM A53 Sch.40 Dia. 1-1/4\" (32 mm)", "ม.", "ASTM A53 Grade B Sch.40 ทาสีรองพื้นกันสนิม 2 เที่ยว ทับหน้าสีแดงดับเพลิง"], ["ท่อเหล็กดำดับเพลิง Sch.40 ขนาด Ø 1-1/2\" (40 มม.)", "Black Steel Fire Pipe ASTM A53 Sch.40 Dia. 1-1/2\" (40 mm)", "ม.", "ASTM A53 Grade B Sch.40 ทาสีรองพื้นกันสนิม 2 เที่ยว ทับหน้าสีแดงดับเพลิง"], ["ท่อเหล็กดำดับเพลิง Sch.40 ขนาด Ø 2\" (50 มม.)", "Black Steel Fire Pipe ASTM A53 Sch.40 Dia. 2\" (50 mm)", "ม.", "ASTM A53 Grade B Sch.40 ทาสีรองพื้นกันสนิม 2 เที่ยว ทับหน้าสีแดงดับเพลิง"], ["ท่อเหล็กดำดับเพลิง Sch.40 ขนาด Ø 2-1/2\" (65 มม.)", "Black Steel Fire Pipe ASTM A53 Sch.40 Dia. 2-1/2\" (65 mm)", "ม.", "ASTM A53 Grade B Sch.40 สำหรับท่อสายฉีดน้ำดับเพลิงและหัวรับน้ำ"], ["ท่อเหล็กดำดับเพลิง Sch.40 ขนาด Ø 3\" (80 มม.)", "Black Steel Fire Pipe ASTM A53 Sch.40 Dia. 3\" (80 mm)", "ม.", "ASTM A53 Grade B Sch.40 สำหรับท่อเมนย่อยระบบสปริงเกลอร์"], ["ท่อเหล็กดำดับเพลิง Sch.40 ขนาด Ø 4\" (100 มม.)", "Black Steel Fire Pipe ASTM A53 Sch.40 Dia. 4\" (100 mm)", "ม.", "ASTM A53 Grade B Sch.40 สำหรับท่อเมนแนวดิ่ง Fire Riser"], ["ท่อเหล็กดำดับเพลิง Sch.40 ขนาด Ø 6\" (150 มม.)", "Black Steel Fire Pipe ASTM A53 Sch.40 Dia. 6\" (150 mm)", "ม.", "ASTM A53 Grade B Sch.40 สำหรับท่อเมนประธานระบบดับเพลิง"]]}, "E-PW": {"600": [["สายไฟฟ้าทองแดงหุ้มฉนวน IEC01 (THW) 1.5 ตร.มม.", "Copper Wire IEC01 (THW) 1.5 sq.mm. 450/750V", "ม.", "มอก. 11-2553 สายแกนเดี่ยว 450/750V สำหรับวงจรแสงสว่าง"], ["สายไฟฟ้าทองแดงหุ้มฉนวน IEC01 (THW) 2.5 ตร.มม.", "Copper Wire IEC01 (THW) 2.5 sq.mm. 450/750V", "ม.", "มอก. 11-2553 สายแกนเดี่ยว 450/750V สำหรับวงจรเต้ารับทั่วไป"], ["สายไฟฟ้าทองแดงหุ้มฉนวน IEC01 (THW) 4.0 ตร.มม.", "Copper Wire IEC01 (THW) 4.0 sq.mm. 450/750V", "ม.", "มอก. 11-2553 สายแกนเดี่ยว 450/750V สำหรับวงจรแอร์และเครื่องทำน้ำอุ่น"], ["สายไฟฟ้าทองแดงหุ้มฉนวน IEC01 (THW) 6.0 ตร.มม.", "Copper Wire IEC01 (THW) 6.0 sq.mm. 450/750V", "ม.", "มอก. 11-2553 สายแกนเดี่ยว 450/750V สำหรับเตาไฟฟ้าและแอร์ขนาดใหญ่"], ["สายไฟฟ้าทองแดงหุ้มฉนวน IEC01 (THW) 10 ตร.มม.", "Copper Wire IEC01 (THW) 10 sq.mm. 450/750V", "ม.", "มอก. 11-2553 สายแกนเดี่ยว 450/750V สำหรับสายป้อนตู้ย่อยและ EV Charger"], ["สายไฟฟ้าทองแดงหุ้มฉนวน IEC01 (THW) 16 ตร.มม.", "Copper Wire IEC01 (THW) 16 sq.mm. 450/750V", "ม.", "มอก. 11-2553 สายแกนเดี่ยว 450/750V สำหรับสายเมนป้อนตู้ย่อย"], ["ท่อร้อยสายไฟโลหะบาง EMT / uPVC ขนาด Ø 1/2\" (15 มม.)", "Electrical Conduit EMT / uPVC Dia. 1/2\" (15 mm)", "ม.", "ท่อร้อยสายไฟวงจรย่อยพร้อมข้อต่อและแคลมป์ยึดทุกระยะ 1.50 ม."], ["ท่อร้อยสายไฟโลหะบาง EMT / uPVC ขนาด Ø 3/4\" (20 มม.)", "Electrical Conduit EMT / uPVC Dia. 3/4\" (20 mm)", "ม.", "ท่อร้อยสายไฟวงจรเต้ารับและไฟฟ้ากำลังพร้อมข้อต่อ"], ["ท่อร้อยสายไฟโลหะบาง EMT / uPVC ขนาด Ø 1\" (25 มม.)", "Electrical Conduit EMT / uPVC Dia. 1\" (25 mm)", "ม.", "ท่อร้อยสายไฟสายป้อนย่อยพร้อมข้อต่อ"], ["ท่อร้อยสายไฟโลหะหนาปานกลาง IMC / uPVC ขนาด Ø 1-1/4\" (32 มม.)", "Electrical Conduit IMC / uPVC Dia. 1-1/4\" (32 mm)", "ม.", "ท่อร้อยสายเมนย่อยเดินภายนอกหรือฝังดิน"], ["ท่อร้อยสายไฟโลหะหนาปานกลาง IMC / uPVC ขนาด Ø 1-1/2\" (40 มม.)", "Electrical Conduit IMC / uPVC Dia. 1-1/2\" (40 mm)", "ม.", "ท่อร้อยสายเมนตู้ย่อยเดินภายนอกหรือฝังดิน"], ["ท่อร้อยสายไฟโลหะหนาปานกลาง IMC / uPVC ขนาด Ø 2\" (50 มม.)", "Electrical Conduit IMC / uPVC Dia. 2\" (50 mm)", "ม.", "ท่อร้อยสายเมนประธานเข้าอาคาร"]]}, "M-AC": {"100": [["เครื่องปรับอากาศติดผนัง Inverter ขนาด 9,000 BTU/hr", "Wall-Mounted Split-Type Inverter AC 9,000 BTU/hr", "ชุด", "น้ำยา R32 ประหยัดไฟเบอร์ 5 พร้อมท่อน้ำยาและรีโมตไร้สาย"], ["เครื่องปรับอากาศติดผนัง Inverter ขนาด 12,000 BTU/hr", "Wall-Mounted Split-Type Inverter AC 12,000 BTU/hr", "ชุด", "น้ำยา R32 ประหยัดไฟเบอร์ 5 พร้อมท่อน้ำยาและรีโมตไร้สาย"], ["เครื่องปรับอากาศติดผนัง Inverter ขนาด 18,000 BTU/hr", "Wall-Mounted Split-Type Inverter AC 18,000 BTU/hr", "ชุด", "น้ำยา R32 ประหยัดไฟเบอร์ 5 พร้อมท่อน้ำยาและรีโมตไร้สาย"], ["เครื่องปรับอากาศติดผนัง Inverter ขนาด 24,000 BTU/hr", "Wall-Mounted Split-Type Inverter AC 24,000 BTU/hr", "ชุด", "น้ำยา R32 ประหยัดไฟเบอร์ 5 พร้อมท่อน้ำยาและรีโมตไร้สาย"], ["เครื่องปรับอากาศฝังฝ้า 4 ทิศทาง Cassette Inverter 30,000 BTU/hr", "4-Way Ceiling Cassette Inverter AC 30,000 BTU/hr", "ชุด", "น้ำยา R32 พร้อมปั๊มน้ำทิ้งในตัวและหน้ากากกระจายลม 360 องศา"], ["เครื่องปรับอากาศฝังฝ้า 4 ทิศทาง Cassette Inverter 36,000 BTU/hr", "4-Way Ceiling Cassette Inverter AC 36,000 BTU/hr", "ชุด", "น้ำยา R32 พร้อมปั๊มน้ำทิ้งในตัวและหน้ากากกระจายลม 360 องศา"], ["เครื่องปรับอากาศฝังฝ้า 4 ทิศทาง Cassette Inverter 48,000 BTU/hr", "4-Way Ceiling Cassette Inverter AC 48,000 BTU/hr", "ชุด", "น้ำยา R32 สำหรับโถงขนาดใหญ่ พร้อมปั๊มน้ำทิ้งในตัว"]]}};
+    Object.keys(FIXED_SPEC_OVERRIDES).forEach(sc => {
+      if (!SERIES_CATALOG[sc]) return;
+      Object.keys(FIXED_SPEC_OVERRIDES[sc]).forEach(ser => {
+        if (SERIES_CATALOG[sc][ser]) {
+          SERIES_CATALOG[sc][ser][2] = FIXED_SPEC_OVERRIDES[sc][ser];
+        }
+      });
+    });
 
     (function buildDefaultCatalog() {
       SUBCATS.forEach(sub => {
@@ -2752,33 +2770,169 @@
       closeExportModal();
     }
 
+    // มาตรฐานเลเยอร์ VANASOM Drafting Style (1 Unit = 1.00 m, สเกล 1:100 h=0.18m / หัวข้อ h=0.30m)
+    const VANASOM_CAD_LAYERS = [
+      { name: 'G-TXT-TTL_ชื่อแบบและชื่อห้อง', color: 2 },
+      { name: 'G-TXT-PLN_ข้อความทั่วไป', color: 2 },
+      { name: 'G-DIM-LDR_เส้นชี้และหัวลูกศร', color: 8 },
+      { name: 'G-DIM-LIN_เส้นบอกขนาด', color: 9 }
+    ];
+
     function exportAutocadScr() {
       const items = getExportTargetItems();
-      const layerMap = new Map();
-
-      items.forEach(it => {
-        const prefix = it.zone ? `${it.subcat}${it.zone}` : it.subcat;
-        const layerName = `${prefix}-${it.series}`;
-        if (!layerMap.has(layerName)) {
-          const disc = DISC_MAP[it.disc];
-          layerMap.set(layerName, disc ? disc.aciColor : 7);
-        }
-      });
-
       const lines = [
-        '; VANA SOM — AutoCAD Layer Creation Script',
-        '-LAYER'
+        '_.-LAYER'
       ];
-      layerMap.forEach((color, layerName) => {
-        lines.push(`M`);
-        lines.push(layerName);
-        lines.push(`C`);
-        lines.push(String(color));
-        lines.push(layerName);
+      VANASOM_CAD_LAYERS.forEach(ly => {
+        lines.push('_N');
+        lines.push(ly.name);
+        lines.push('_C');
+        lines.push(String(ly.color));
+        lines.push(ly.name);
       });
+      // ปิดคำสั่ง _.-LAYER อย่างสมบูรณ์ (ต้องมีบรรทัดว่างปิดท้าย)
       lines.push('');
 
-      downloadTextFile('VANA_SOM_AutoCAD_Layers.scr', lines.join('\r\n'), 'text/plain;charset=utf-8');
+      // วาดตาราง Keynote Legend มาตรฐาน VANASOM (หน่วยเมตร 1:100 h=0.18m)
+      let colX = 0;
+      const colW = 28.0;
+      const rowH = 0.45;
+
+      DISCIPLINES.forEach(d => {
+        const dItems = items.filter(i => i.disc === d.code);
+        if (dItems.length === 0) return;
+        let curY = 0;
+
+        lines.push('_.-LAYER', '_S', 'G-TXT-TTL_ชื่อแบบและชื่อห้อง', '');
+        lines.push('_.-TEXT', `${colX.toFixed(2)},${(curY + 0.55).toFixed(2)}`, '0.30', '0', `VANA SOM KEYNOTE - [${d.code}] ${d.nameTh} (${dItems.length})`);
+
+        lines.push('_.-LAYER', '_S', 'G-DIM-LIN_เส้นบอกขนาด', '');
+        lines.push('_.LINE', `${colX.toFixed(2)},${(curY + 0.35).toFixed(2)}`, `${(colX + colW - 2.0).toFixed(2)},${(curY + 0.35).toFixed(2)}`, '');
+
+        dItems.forEach(it => {
+          lines.push('_.-LAYER', '_S', 'G-TXT-PLN_ข้อความทั่วไป', '');
+          lines.push('_.-TEXT', `${colX.toFixed(2)},${(curY - 0.15).toFixed(2)}`, '0.18', '0', it.code);
+          const cleanName = String(it.nameTh || it.nameEn || '').replace(/[\r\n]+/g, ' ').trim();
+          lines.push('_.-TEXT', `${(colX + 3.0).toFixed(2)},${(curY - 0.15).toFixed(2)}`, '0.18', '0', cleanName);
+
+          lines.push('_.-LAYER', '_S', 'G-DIM-LIN_เส้นบอกขนาด', '');
+          lines.push('_.LINE', `${colX.toFixed(2)},${(curY - 0.30).toFixed(2)}`, `${(colX + colW - 2.0).toFixed(2)},${(curY - 0.30).toFixed(2)}`, '');
+          curY -= rowH;
+        });
+        colX += colW;
+      });
+
+      lines.push('_.-LAYER', '_S', 'G-DIM-LDR_เส้นชี้และหัวลูกศร', '');
+      lines.push('_.ZOOM', '_E');
+      lines.push('');
+
+      // ใส่ UTF-8 BOM (\uFEFF) เพื่อให้ AutoCAD อ่านชื่อเลเยอร์และข้อความภาษาไทยถูกต้อง 100%
+      downloadTextFile('VANASOM_Keynote_Schedule.scr', '\uFEFF' + lines.join('\r\n') + '\r\n', 'text/plain;charset=utf-8');
+      showToast('ส่งออกสคริปต์ AutoCAD สไตล์ VANASOM (.scr) เรียบร้อย — ลากวางใน AutoCAD ได้เลย', 'success');
+      closeExportModal();
+    }
+
+    function exportAutocadDxf() {
+      const items = getExportTargetItems();
+      const dxf = [];
+      const pushPair = (code, val) => { dxf.push(String(code), String(val)); };
+
+      // HEADER (AC1021 = AutoCAD 2007+ รองรับภาษาไทย UTF-8 เต็มรูปแบบ, $INSUNITS = 6 คือ เมตร m)
+      pushPair(0, 'SECTION');
+      pushPair(2, 'HEADER');
+      pushPair(9, '$ACADVER');
+      pushPair(1, 'AC1021');
+      pushPair(9, '$INSUNITS');
+      pushPair(70, 6);
+      pushPair(0, 'ENDSEC');
+
+      // TABLES -> LTYPE & LAYER (ใช้เลเยอร์มาตรฐาน VANASOM Drafting Style เดิมของคุณเอก)
+      pushPair(0, 'SECTION');
+      pushPair(2, 'TABLES');
+
+      pushPair(0, 'TABLE');
+      pushPair(2, 'LTYPE');
+      pushPair(70, 1);
+      pushPair(0, 'LTYPE');
+      pushPair(2, 'CONTINUOUS');
+      pushPair(70, 0);
+      pushPair(3, 'Solid line');
+      pushPair(72, 65);
+      pushPair(73, 0);
+      pushPair(40, '0.0');
+      pushPair(0, 'ENDTAB');
+
+      pushPair(0, 'TABLE');
+      pushPair(2, 'LAYER');
+      pushPair(70, VANASOM_CAD_LAYERS.length + 1);
+
+      pushPair(0, 'LAYER');
+      pushPair(2, '0');
+      pushPair(70, 0);
+      pushPair(62, 7);
+      pushPair(6, 'CONTINUOUS');
+
+      VANASOM_CAD_LAYERS.forEach(ly => {
+        pushPair(0, 'LAYER');
+        pushPair(2, ly.name);
+        pushPair(70, 0);
+        pushPair(62, ly.color);
+        pushPair(6, 'CONTINUOUS');
+      });
+
+      pushPair(0, 'ENDTAB');
+      pushPair(0, 'ENDSEC');
+
+      // ENTITIES -> ตารางสารบัญ Keynote สไตล์ VANASOM (1 Unit = 1.00 m, CAC-TEXT 1:100 h=0.18m, หัวข้อ h=0.30m)
+      pushPair(0, 'SECTION');
+      pushPair(2, 'ENTITIES');
+
+      const addLine = (x1, y1, x2, y2, layer) => {
+        pushPair(0, 'LINE');
+        pushPair(8, layer);
+        pushPair(10, x1.toFixed(3)); pushPair(20, y1.toFixed(3)); pushPair(30, '0.0');
+        pushPair(11, x2.toFixed(3)); pushPair(21, y2.toFixed(3)); pushPair(31, '0.0');
+      };
+      const addText = (x, y, h, txt, layer) => {
+        const clean = String(txt || '').replace(/[\r\n]+/g, ' ').trim();
+        if (!clean) return;
+        pushPair(0, 'TEXT');
+        pushPair(8, layer);
+        pushPair(10, x.toFixed(3)); pushPair(20, y.toFixed(3)); pushPair(30, '0.0');
+        pushPair(40, h.toFixed(3));
+        pushPair(1, clean);
+      };
+
+      let colX = 0;
+      const colW = 28.0;
+      const rowH = 0.45;
+
+      DISCIPLINES.forEach(d => {
+        const dItems = items.filter(i => i.disc === d.code);
+        if (dItems.length === 0) return;
+
+        let curY = 0;
+        addText(colX, curY + 0.55, 0.30, `VANA SOM KEYNOTE - [${d.code}] ${d.nameTh} (${dItems.length})`, 'G-TXT-TTL_ชื่อแบบและชื่อห้อง');
+        addLine(colX, curY + 0.35, colX + colW - 2.0, curY + 0.35, 'G-DIM-LIN_เส้นบอกขนาด');
+
+        dItems.forEach(it => {
+          addText(colX, curY - 0.15, 0.18, it.code, 'G-TXT-PLN_ข้อความทั่วไป');
+          addText(colX + 3.0, curY - 0.15, 0.18, it.nameTh, 'G-TXT-PLN_ข้อความทั่วไป');
+          if (it.nameEn) {
+            addText(colX + 14.5, curY - 0.15, 0.15, it.nameEn, 'G-TXT-PLN_ข้อความทั่วไป');
+          }
+          addLine(colX, curY - 0.30, colX + colW - 2.0, curY - 0.30, 'G-DIM-LIN_เส้นบอกขนาด');
+          curY -= rowH;
+        });
+
+        colX += colW;
+      });
+
+      pushPair(0, 'ENDSEC');
+      pushPair(0, 'EOF');
+
+      downloadTextFile('VANASOM_Keynote_Schedule_1_100.dxf', dxf.join('\r\n') + '\r\n', 'application/dxf;charset=utf-8');
+      showToast('ส่งออกไฟล์ AutoCAD .DXF มาตรฐาน VANASOM (หน่วยเมตร 1:100) เรียบร้อย', 'success');
       closeExportModal();
     }
 
