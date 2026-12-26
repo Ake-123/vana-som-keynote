@@ -285,76 +285,76 @@
   <footer class="bg-white border-t border-[#E4E4E7] py-3 mt-4">
     <div class="max-w-6xl mx-auto px-3 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-1 text-[11px] text-[#71717A]">
       <p><strong class="text-[#18181B]">BIM Keynote</strong> — Material &amp; Specification Manager</p>
-      <p class="font-mono-code">v6.4 · 8 Disciplines · 41 Subcategories (7 Zoned) · Unified Gray Popup & Level-4 UI</p>
+      <p class="font-mono-code">v6.5 · 8 Disciplines · 41 Subcategories (7 Zoned) · Clean White Popup & 4-Gray Tree UI</p>
     </div>
   </footer>
 
-  <!-- ==================== AUTH GATE: ตรวจสิทธิ์ผู้ใช้ 4 ระดับ (สีเทาเดียวกันทั้งหมด #AAACB8) ==================== -->
-  <div id="authGate" class="fixed inset-0 z-[70] flex items-center justify-center bg-[#AAACB8] p-4">
-    <div class="w-full max-w-sm bg-[#AAACB8] rounded-xl border border-[#848696] shadow-2xl p-5 space-y-3.5 text-[#111111]">
+  <!-- ==================== AUTH GATE: ตรวจสิทธิ์ผู้ใช้ 4 ระดับ (การ์ดสีขาวสะอาด) ==================== -->
+  <div id="authGate" class="fixed inset-0 z-[70] flex items-center justify-center bg-[#EFEFF3] p-4">
+    <div class="w-full max-w-sm bg-white rounded-xl border border-[#D4D4D8] shadow-2xl p-5 space-y-3.5 text-[#18181B]">
       <div class="flex items-center gap-2.5">
         <div class="px-2 h-8 rounded-lg bg-[#111111] border border-[#7C5C42]/80 flex items-center justify-center"><span class="font-mono-code text-xs font-bold text-white">BIM</span></div>
         <div>
-          <h2 class="text-base font-bold text-[#111111] leading-tight">BIM Keynote</h2>
-          <p class="text-[11px] text-[#27272A]">เข้าใช้งานด้วยอีเมลที่ได้รับสิทธิ์</p>
+          <h2 class="text-base font-bold text-[#18181B] leading-tight">BIM Keynote</h2>
+          <p class="text-[11px] text-[#71717A]">เข้าใช้งานด้วยอีเมลที่ได้รับสิทธิ์</p>
         </div>
       </div>
       <div>
-        <label class="block text-xs font-semibold text-[#111111] mb-1">อีเมล (Google)</label>
-        <input id="authEmailInput" type="email" autocomplete="email" onkeydown="if(event.key==='Enter') submitAuth()" placeholder="you@gmail.com" class="w-full py-2 px-3 text-sm bg-[#AAACB8] border border-[#7A7C8C] rounded-lg text-[#111111] placeholder:text-[#3F3F48] focus:outline-none focus:border-[#18181B]">
+        <label class="block text-xs font-semibold text-[#18181B] mb-1">อีเมล (Google)</label>
+        <input id="authEmailInput" type="email" autocomplete="email" onkeydown="if(event.key==='Enter') submitAuth()" placeholder="you@gmail.com" class="w-full py-2 px-3 text-sm bg-white border border-[#D4D4D8] rounded-lg text-[#18181B] placeholder:text-zinc-400 focus:outline-none focus:border-[#7C5C42]">
       </div>
-      <p id="authMsg" class="hidden text-xs leading-relaxed rounded-lg px-3 py-2 bg-[#AAACB8] border border-[#7A7C8C] text-[#111111]"></p>
+      <p id="authMsg" class="hidden text-xs leading-relaxed rounded-lg px-3 py-2 bg-white border border-[#E2D9D0] text-[#5C4330]"></p>
       <button id="authSubmitBtn" onclick="submitAuth()" class="w-full py-2.5 rounded-lg bg-[#18181B] hover:bg-[#27272A] text-white text-sm font-semibold transition cursor-pointer">เข้าใช้งาน</button>
-      <button id="authRequestBtn" onclick="requestAccess()" class="hidden w-full py-2 rounded-lg bg-[#AAACB8] hover:bg-[#9E9FAE] text-[#111111] text-xs font-semibold border border-[#7A7C8C] transition cursor-pointer">ส่งคำขอสิทธิ์เข้าใช้งานถึงผู้ดูแลระบบ</button>
+      <button id="authRequestBtn" onclick="requestAccess()" class="hidden w-full py-2 rounded-lg bg-white hover:bg-[#F4F4F5] text-[#7C5C42] text-xs font-semibold border border-[#D4D4D8] transition cursor-pointer">ส่งคำขอสิทธิ์เข้าใช้งานถึงผู้ดูแลระบบ</button>
     </div>
   </div>
 
-  <!-- ==================== MODAL 1: เพิ่ม / แก้ไขวัสดุ (พื้นสีเทาเดียวกันทั้งหมด #AAACB8) ==================== -->
+  <!-- ==================== MODAL 1: เพิ่ม / แก้ไขวัสดุ (พื้นหลังสีขาวสะอาด #FFFFFF) ==================== -->
   <div id="itemModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-3 sm:p-4 overflow-y-auto">
-    <div class="bg-[#AAACB8] text-[#111111] rounded-xl shadow-2xl border border-[#848696] w-full max-w-lg overflow-hidden my-auto">
-      <div class="bg-[#AAACB8] text-[#111111] px-5 py-3.5 flex items-center justify-between border-b border-[#888A9A]">
+    <div class="bg-white text-[#18181B] rounded-xl shadow-2xl border border-[#D4D4D8] w-full max-w-lg overflow-hidden my-auto">
+      <div class="bg-white text-[#18181B] px-5 py-3.5 flex items-center justify-between border-b border-[#E4E4E7]">
         <div>
-          <h2 id="itemModalTitle" class="text-sm sm:text-base font-bold text-[#111111]">เพิ่มวัสดุใหม่</h2>
-          <p class="text-[11px] text-[#27272A] mt-0.5">รันรหัสว่างถัดไปอัตโนมัติ · คัดลอกข้อมูลแถวแล้วพาไปวางในชีตตรงรหัสนั้น</p>
+          <h2 id="itemModalTitle" class="text-sm sm:text-base font-bold text-[#18181B]">เพิ่มวัสดุใหม่</h2>
+          <p class="text-[11px] text-[#71717A] mt-0.5">รันรหัสว่างถัดไปอัตโนมัติ · คัดลอกข้อมูลแถวแล้วพาไปวางในชีตตรงรหัสนั้น</p>
         </div>
-        <button onclick="closeItemModal()" class="p-1.5 rounded-lg bg-[#AAACB8] hover:bg-[#9C9EAC] text-[#18181B] border border-[#848696] cursor-pointer">
+        <button onclick="closeItemModal()" class="p-1.5 rounded-lg bg-white hover:bg-[#F4F4F5] text-[#52525B] hover:text-[#18181B] border border-[#E4E4E7] cursor-pointer">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
         </button>
       </div>
 
-      <form id="itemForm" onsubmit="saveItemForm(event)" class="p-5 space-y-3.5 bg-[#AAACB8]">
+      <form id="itemForm" onsubmit="saveItemForm(event)" class="p-5 space-y-3.5 bg-white">
         <input type="hidden" id="editOriginalCode" value="">
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-semibold text-[#111111] mb-1">สาขา (Discipline) *</label>
-            <select id="formDiscipline" onchange="onFormDisciplineChange()" required="" class="w-full py-2 px-3 text-sm bg-[#AAACB8] border border-[#7A7C8C] rounded-lg text-[#111111] focus:outline-none focus:border-[#18181B]"></select>
+            <label class="block text-xs font-medium text-[#18181B] mb-1">สาขา (Discipline) <span class="text-[#7C5C42]">*</span></label>
+            <select id="formDiscipline" onchange="onFormDisciplineChange()" required="" class="w-full py-2 px-3 text-sm bg-white border border-[#D4D4D8] rounded-lg text-[#18181B] focus:outline-none focus:border-[#7C5C42]"></select>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-[#111111] mb-1">หมวดย่อย (Subcategory) *</label>
-            <select id="formSubcat" onchange="onFormSubcatChange()" required="" class="w-full py-2 px-3 text-sm bg-[#AAACB8] border border-[#7A7C8C] rounded-lg text-[#111111] focus:outline-none focus:border-[#18181B]"></select>
+            <label class="block text-xs font-medium text-[#18181B] mb-1">หมวดย่อย (Subcategory) <span class="text-[#7C5C42]">*</span></label>
+            <select id="formSubcat" onchange="onFormSubcatChange()" required="" class="w-full py-2 px-3 text-sm bg-white border border-[#D4D4D8] rounded-lg text-[#18181B] focus:outline-none focus:border-[#7C5C42]"></select>
           </div>
         </div>
 
         <!-- เลือกโซน -->
-        <div id="formZoneWrapper" class="hidden p-3 rounded-lg bg-[#AAACB8] border border-[#848696]">
-          <label class="block text-xs font-semibold text-[#111111] mb-1.5">เลือกโซนพื้นที่ *</label>
+        <div id="formZoneWrapper" class="hidden p-3 rounded-lg bg-white border border-[#E4E4E7]">
+          <label class="block text-xs font-medium text-[#7C5C42] mb-1.5">เลือกโซนพื้นที่ *</label>
           <div id="formZoneGrid" class="grid grid-cols-3 gap-2">
             <label id="formZoneOpt1" class="cursor-pointer">
               <input type="radio" name="formZone" value="1" onchange="autoGenerateNextCode()" class="peer sr-only" checked="">
-              <div id="formZoneLabel1" class="text-center py-1.5 px-2 rounded-md border border-[#7A7C8C] bg-[#AAACB8] text-xs font-semibold text-[#111111] peer-checked:bg-[#18181B] peer-checked:text-white peer-checked:border-[#18181B] transition">
+              <div id="formZoneLabel1" class="text-center py-1.5 px-2 rounded-md border border-[#D4D4D8] bg-white text-xs font-medium text-[#18181B] peer-checked:bg-[#18181B] peer-checked:text-white peer-checked:border-[#18181B] transition">
                 โซน 1 ภายนอก
               </div>
             </label>
             <label id="formZoneOpt2" class="cursor-pointer">
               <input type="radio" name="formZone" value="2" onchange="autoGenerateNextCode()" class="peer sr-only">
-              <div id="formZoneLabel2" class="text-center py-1.5 px-2 rounded-md border border-[#7A7C8C] bg-[#AAACB8] text-xs font-semibold text-[#111111] peer-checked:bg-[#18181B] peer-checked:text-white peer-checked:border-[#18181B] transition">
+              <div id="formZoneLabel2" class="text-center py-1.5 px-2 rounded-md border border-[#D4D4D8] bg-white text-xs font-medium text-[#18181B] peer-checked:bg-[#18181B] peer-checked:text-white peer-checked:border-[#18181B] transition">
                 โซน 2 ภายในแห้ง
               </div>
             </label>
             <label id="formZoneOpt3" class="cursor-pointer">
               <input type="radio" name="formZone" value="3" onchange="autoGenerateNextCode()" class="peer sr-only">
-              <div id="formZoneLabel3" class="text-center py-1.5 px-2 rounded-md border border-[#7A7C8C] bg-[#AAACB8] text-xs font-semibold text-[#111111] peer-checked:bg-[#18181B] peer-checked:text-white peer-checked:border-[#18181B] transition">
+              <div id="formZoneLabel3" class="text-center py-1.5 px-2 rounded-md border border-[#D4D4D8] bg-white text-xs font-medium text-[#18181B] peer-checked:bg-[#18181B] peer-checked:text-white peer-checked:border-[#18181B] transition">
                 โซน 3 ห้องน้ำ
               </div>
             </label>
@@ -363,99 +363,99 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-semibold text-[#111111] mb-1">กลุ่มรหัสหลักร้อย (Series)</label>
-            <select id="formRange" onchange="autoGenerateNextCode()" class="w-full py-2 px-3 text-sm bg-[#AAACB8] border border-[#7A7C8C] rounded-lg text-[#111111] focus:outline-none focus:border-[#18181B]"></select>
+            <label class="block text-xs font-medium text-[#18181B] mb-1">กลุ่มรหัสหลักร้อย (Series)</label>
+            <select id="formRange" onchange="autoGenerateNextCode()" class="w-full py-2 px-3 text-sm bg-white border border-[#D4D4D8] rounded-lg text-[#18181B] focus:outline-none focus:border-[#7C5C42]"></select>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-[#111111] mb-1">รหัส Keynote (แก้ไขเองได้) *</label>
-            <input id="formCode" type="text" required="" placeholder="เช่น A-FL1-203" class="w-full py-2 px-3 text-sm font-mono-code font-bold text-[#111111] bg-[#AAACB8] border border-[#7A7C8C] rounded-lg focus:outline-none focus:border-[#18181B] uppercase">
-            <p id="codeErrorMsg" class="hidden text-[11px] text-[#3F2D1E] mt-1 font-semibold"></p>
+            <label class="block text-xs font-medium text-[#18181B] mb-1">รหัส Keynote (แก้ไขเองได้) <span class="text-[#7C5C42]">*</span></label>
+            <input id="formCode" type="text" required="" placeholder="เช่น A-FL1-203" class="w-full py-2 px-3 text-sm font-mono-code font-bold text-[#7C5C42] bg-white border border-[#D4D4D8] rounded-lg focus:outline-none focus:border-[#7C5C42] uppercase">
+            <p id="codeErrorMsg" class="hidden text-[11px] text-[#7C5C42] mt-1 font-medium"></p>
           </div>
         </div>
 
         <div>
           <div class="flex items-center justify-between gap-2 mb-1">
-            <label class="block text-xs font-semibold text-[#111111]">คำบรรยายวัสดุ (ภาษาไทย) *</label>
-            <span id="smartPrefixBadge" class="text-[10px] text-[#3F2D1E] font-semibold">ขึ้นต้นหมวดอัตโนมัติ</span>
+            <label class="block text-xs font-medium text-[#18181B]">คำบรรยายวัสดุ (ภาษาไทย) <span class="text-[#7C5C42]">*</span></label>
+            <span id="smartPrefixBadge" class="text-[10px] text-[#7C5C42] font-medium">ขึ้นต้นหมวดอัตโนมัติ</span>
           </div>
-          <input id="formNameTh" type="text" required="" placeholder="เช่น พื้นกระเบื้องพอร์ซเลน ผิวด้าน ขนาด 60x60 ซม." class="w-full py-2 px-3 text-sm bg-[#AAACB8] border border-[#7A7C8C] rounded-lg text-[#111111] placeholder:text-[#3F3F48] focus:outline-none focus:border-[#18181B]">
+          <input id="formNameTh" type="text" required="" placeholder="เช่น พื้นกระเบื้องพอร์ซเลน ผิวด้าน ขนาด 60x60 ซม." class="w-full py-2 px-3 text-sm bg-white border border-[#D4D4D8] rounded-lg text-[#18181B] placeholder:text-zinc-400 focus:outline-none focus:border-[#7C5C42]">
           <div id="smartQuickChips" class="flex flex-wrap items-center gap-1 mt-1.5">
-            <button type="button" onclick="appendSpecChip(' ขนาด  ซม.')" class="px-2 py-0.5 rounded bg-[#AAACB8] hover:bg-[#18181B] text-[#18181B] hover:text-white border border-[#7A7C8C] text-[10px] font-medium transition cursor-pointer">+ ขนาด ... ซม.</button>
-            <button type="button" onclick="appendSpecChip(' หนา  มม.')" class="px-2 py-0.5 rounded bg-[#AAACB8] hover:bg-[#18181B] text-[#18181B] hover:text-white border border-[#7A7C8C] text-[10px] font-medium transition cursor-pointer">+ หนา ... มม.</button>
-            <button type="button" onclick="appendSpecChip(' ผิวด้าน')" class="px-2 py-0.5 rounded bg-[#AAACB8] hover:bg-[#18181B] text-[#18181B] hover:text-white border border-[#7A7C8C] text-[10px] font-medium transition cursor-pointer">+ ผิวด้าน</button>
-            <button type="button" onclick="appendSpecChip(' สี')" class="px-2 py-0.5 rounded bg-[#AAACB8] hover:bg-[#18181B] text-[#18181B] hover:text-white border border-[#7A7C8C] text-[10px] font-medium transition cursor-pointer">+ สี...</button>
+            <button type="button" onclick="appendSpecChip(' ขนาด  ซม.')" class="px-2 py-0.5 rounded bg-white hover:bg-[#18181B] text-[#52525B] hover:text-white border border-[#D4D4D8] text-[10px] transition cursor-pointer">+ ขนาด ... ซม.</button>
+            <button type="button" onclick="appendSpecChip(' หนา  มม.')" class="px-2 py-0.5 rounded bg-white hover:bg-[#18181B] text-[#52525B] hover:text-white border border-[#D4D4D8] text-[10px] transition cursor-pointer">+ หนา ... มม.</button>
+            <button type="button" onclick="appendSpecChip(' ผิวด้าน')" class="px-2 py-0.5 rounded bg-white hover:bg-[#18181B] text-[#52525B] hover:text-white border border-[#D4D4D8] text-[10px] transition cursor-pointer">+ ผิวด้าน</button>
+            <button type="button" onclick="appendSpecChip(' สี')" class="px-2 py-0.5 rounded bg-white hover:bg-[#18181B] text-[#52525B] hover:text-white border border-[#D4D4D8] text-[10px] transition cursor-pointer">+ สี...</button>
           </div>
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-[#111111] mb-1">คำบรรยายวัสดุ (ภาษาอังกฤษ)</label>
-          <input id="formNameEn" type="text" placeholder="เช่น Matte Porcelain Floor Tile 60x60 cm" class="w-full py-2 px-3 text-sm bg-[#AAACB8] border border-[#7A7C8C] rounded-lg text-[#111111] placeholder:text-[#3F3F48] focus:outline-none focus:border-[#18181B]">
+          <label class="block text-xs font-medium text-[#18181B] mb-1">คำบรรยายวัสดุ (ภาษาอังกฤษ)</label>
+          <input id="formNameEn" type="text" placeholder="เช่น Matte Porcelain Floor Tile 60x60 cm" class="w-full py-2 px-3 text-sm bg-white border border-[#D4D4D8] rounded-lg text-[#18181B] placeholder:text-zinc-400 focus:outline-none focus:border-[#7C5C42]">
         </div>
 
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
           <div>
-            <label class="block text-xs font-semibold text-[#111111] mb-1">ยี่ห้อ / แบรนด์</label>
-            <input id="formBrand" type="text" placeholder="เช่น COTTO, SCG" class="w-full py-2 px-2.5 text-xs sm:text-sm bg-[#AAACB8] border border-[#7A7C8C] rounded-lg text-[#111111] placeholder:text-[#3F3F48] focus:outline-none focus:border-[#18181B]">
+            <label class="block text-xs font-medium text-[#18181B] mb-1">ยี่ห้อ / แบรนด์</label>
+            <input id="formBrand" type="text" placeholder="เช่น COTTO, SCG" class="w-full py-2 px-2.5 text-xs sm:text-sm bg-white border border-[#D4D4D8] rounded-lg text-[#18181B] placeholder:text-zinc-400 focus:outline-none focus:border-[#7C5C42]">
           </div>
           <div>
-            <label class="block text-xs font-semibold text-[#111111] mb-1">รุ่น / รหัสสินค้า</label>
-            <input id="formModel" type="text" placeholder="เช่น GP6012" class="w-full py-2 px-2.5 text-xs sm:text-sm bg-[#AAACB8] border border-[#7A7C8C] rounded-lg text-[#111111] placeholder:text-[#3F3F48] focus:outline-none focus:border-[#18181B]">
+            <label class="block text-xs font-medium text-[#18181B] mb-1">รุ่น / รหัสสินค้า</label>
+            <input id="formModel" type="text" placeholder="เช่น GP6012" class="w-full py-2 px-2.5 text-xs sm:text-sm bg-white border border-[#D4D4D8] rounded-lg text-[#18181B] placeholder:text-zinc-400 focus:outline-none focus:border-[#7C5C42]">
           </div>
           <div>
-            <label class="block text-xs font-semibold text-[#111111] mb-1">หน่วย</label>
-            <input id="formUnit" type="text" placeholder="เช่น ตร.ม., ชุด" class="w-full py-2 px-2.5 text-xs sm:text-sm bg-[#AAACB8] border border-[#7A7C8C] rounded-lg text-[#111111] placeholder:text-[#3F3F48] focus:outline-none focus:border-[#18181B]">
+            <label class="block text-xs font-medium text-[#18181B] mb-1">หน่วย</label>
+            <input id="formUnit" type="text" placeholder="เช่น ตร.ม., ชุด" class="w-full py-2 px-2.5 text-xs sm:text-sm bg-white border border-[#D4D4D8] rounded-lg text-[#18181B] placeholder:text-zinc-400 focus:outline-none focus:border-[#7C5C42]">
           </div>
           <div>
-            <label class="block text-xs font-semibold text-[#111111] mb-1">ราคาต่อหน่วย (บาท)</label>
-            <input id="formPrice" type="text" inputmode="decimal" placeholder="เช่น 850" class="w-full py-2 px-2.5 text-xs sm:text-sm bg-[#AAACB8] border border-[#7A7C8C] rounded-lg text-[#111111] placeholder:text-[#3F3F48] focus:outline-none focus:border-[#18181B]">
+            <label class="block text-xs font-medium text-[#18181B] mb-1">ราคาต่อหน่วย (บาท)</label>
+            <input id="formPrice" type="text" inputmode="decimal" placeholder="เช่น 850" class="w-full py-2 px-2.5 text-xs sm:text-sm bg-white border border-[#D4D4D8] rounded-lg text-[#18181B] placeholder:text-zinc-400 focus:outline-none focus:border-[#7C5C42]">
           </div>
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-[#111111] mb-1">รายละเอียดสินค้า / สเปก / ขนาด / สี</label>
-          <input id="formSpec" type="text" placeholder="ระบุยี่ห้อ รุ่น สี หรือหมายเหตุสั้นๆ..." class="w-full py-2 px-3 text-sm bg-[#AAACB8] border border-[#7A7C8C] rounded-lg text-[#111111] placeholder:text-[#3F3F48] focus:outline-none focus:border-[#18181B]">
+          <label class="block text-xs font-medium text-[#18181B] mb-1">รายละเอียดสินค้า / สเปก / ขนาด / สี</label>
+          <input id="formSpec" type="text" placeholder="ระบุยี่ห้อ รุ่น สี หรือหมายเหตุสั้นๆ..." class="w-full py-2 px-3 text-sm bg-white border border-[#D4D4D8] rounded-lg text-[#18181B] placeholder:text-zinc-400 focus:outline-none focus:border-[#7C5C42]">
         </div>
 
-        <div class="flex items-center justify-end gap-2 pt-2 border-t border-[#888A9A]">
-          <button type="button" onclick="closeItemModal()" class="px-4 py-2 rounded-lg bg-[#AAACB8] hover:bg-[#9C9EAC] border border-[#7A7C8C] text-[#111111] text-xs sm:text-sm font-semibold cursor-pointer">ยกเลิก</button>
+        <div class="flex items-center justify-end gap-2 pt-2 border-t border-[#E4E4E7]">
+          <button type="button" onclick="closeItemModal()" class="px-4 py-2 rounded-lg bg-white hover:bg-[#F4F4F5] border border-[#D4D4D8] text-[#18181B] text-xs sm:text-sm font-medium cursor-pointer">ยกเลิก</button>
           <button type="submit" class="px-5 py-2 rounded-lg bg-[#18181B] hover:bg-zinc-800 text-white text-xs sm:text-sm font-semibold cursor-pointer">คัดลอกแถว &amp; เปิดชีตเพื่อวาง</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- ==================== MODAL 2: สถานะซิงก์ Google Sheets (พื้นสีเทาเดียวกันทั้งหมด #AAACB8) ==================== -->
+  <!-- ==================== MODAL 2: สถานะซิงก์ Google Sheets (พื้นหลังสีขาวสะอาด #FFFFFF) ==================== -->
   <div id="syncModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-3 sm:p-4 overflow-y-auto">
-    <div class="bg-[#AAACB8] text-[#111111] rounded-xl shadow-2xl border border-[#848696] w-full max-w-xl overflow-hidden my-auto max-h-[92vh] flex flex-col">
-      <div class="bg-[#AAACB8] text-[#111111] px-5 py-3.5 flex items-center justify-between border-b border-[#888A9A] shrink-0">
+    <div class="bg-white text-[#18181B] rounded-xl shadow-2xl border border-[#D4D4D8] w-full max-w-xl overflow-hidden my-auto max-h-[92vh] flex flex-col">
+      <div class="bg-white text-[#18181B] px-5 py-3.5 flex items-center justify-between border-b border-[#E4E4E7] shrink-0">
         <div>
-          <h2 class="text-sm sm:text-base font-bold text-[#111111]">ซิงก์ข้อมูลกับ Google Sheets</h2>
-          <p class="text-[11px] text-[#27272A] mt-0.5">ยึดชีตในโฟลเดอร์ Google Drive เป็นฐานข้อมูลหลักทั้ง 8 สาขา</p>
+          <h2 class="text-sm sm:text-base font-bold text-[#18181B]">ซิงก์ข้อมูลกับ Google Sheets</h2>
+          <p class="text-[11px] text-[#71717A] mt-0.5">ยึดชีตในโฟลเดอร์ Google Drive เป็นฐานข้อมูลหลักทั้ง 8 สาขา</p>
         </div>
-        <button onclick="closeSyncModal()" class="p-1.5 rounded-lg bg-[#AAACB8] hover:bg-[#9C9EAC] text-[#18181B] border border-[#848696] cursor-pointer">
+        <button onclick="closeSyncModal()" class="p-1.5 rounded-lg bg-white hover:bg-[#F4F4F5] text-[#52525B] hover:text-[#18181B] border border-[#E4E4E7] cursor-pointer">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
         </button>
       </div>
-      <div class="p-4 overflow-y-auto flex-1 space-y-3 bg-[#AAACB8]">
-        <div class="p-3 rounded-lg bg-[#AAACB8] border border-[#848696] flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="p-4 overflow-y-auto flex-1 space-y-3 bg-white">
+        <div class="p-3 rounded-lg bg-white border border-[#E4E4E7] flex flex-wrap items-center justify-between gap-2 text-xs">
           <div class="flex items-center gap-2">
-            <span id="syncStatusDot" class="w-2 h-2 rounded-full bg-[#18181B]"></span>
-            <span id="syncStatusText" class="font-semibold text-[#111111]">กำลังตรวจสอบ...</span>
+            <span id="syncStatusDot" class="w-2 h-2 rounded-full bg-[#7C5C42]"></span>
+            <span id="syncStatusText" class="font-medium text-[#18181B]">กำลังตรวจสอบ...</span>
           </div>
-          <div class="text-[#27272A]">ซิงก์ล่าสุด: <span id="lastSyncTime" class="font-mono-code font-semibold text-[#111111]">-</span></div>
+          <div class="text-[#71717A]">ซิงก์ล่าสุด: <span id="lastSyncTime" class="font-mono-code font-medium text-[#18181B]">-</span></div>
         </div>
 
-        <div class="p-3 rounded-lg bg-[#AAACB8] border border-[#848696] text-xs text-[#1F1F23] leading-relaxed">
-          <strong class="text-[#111111]">วิธีทำงาน:</strong> แก้ไขหรือเพิ่มข้อมูลในไฟล์ Google Sheets แล้วแอปจะดึงข้อมูลใหม่ให้เองทุกครั้งที่เปิดหรือสลับกลับมา · ปุ่ม "แก้ไข / ลบในชีต" จะพาไปยังแถวของรหัสนั้นทันที
+        <div class="p-3 rounded-lg bg-white border border-[#E4E4E7] text-xs text-[#3F3F46] leading-relaxed">
+          <strong class="text-[#18181B]">วิธีทำงาน:</strong> แก้ไขหรือเพิ่มข้อมูลในไฟล์ Google Sheets แล้วแอปจะดึงข้อมูลใหม่ให้เองทุกครั้งที่เปิดหรือสลับกลับมา · ปุ่ม "แก้ไข / ลบในชีต" จะพาไปยังแถวของรหัสนั้นทันที
         </div>
 
-        <div class="p-3 rounded-lg bg-[#AAACB8] border border-[#848696] space-y-2 text-xs">
+        <div class="p-3 rounded-lg bg-white border border-[#E4E4E7] space-y-2 text-xs">
           <div id="syncSourcesList" class="space-y-1"></div>
         </div>
 
-        <label class="flex items-start gap-2 cursor-pointer select-none text-xs p-3 rounded-lg bg-[#AAACB8] border border-[#848696]">
+        <label class="flex items-start gap-2 cursor-pointer select-none text-xs p-3 rounded-lg bg-white border border-[#E4E4E7]">
           <input id="autoPullCheckbox" type="checkbox" onchange="onAutoSyncSettingChange()" class="mt-0.5 accent-[#18181B]">
-          <span class="text-[#1F1F23]"><strong class="text-[#111111]">ดึงข้อมูลอัตโนมัติ</strong> เมื่อเปิดหน้าเว็บและเมื่อสลับกลับมาที่แอป</span>
+          <span class="text-[#3F3F46]"><strong class="text-[#18181B]">ดึงข้อมูลอัตโนมัติ</strong> เมื่อเปิดหน้าเว็บและเมื่อสลับกลับมาที่แอป</span>
         </label>
 
         <button id="btnPullSheets" onclick="pullFromGoogleSheets()" class="w-full py-2.5 px-4 rounded-lg bg-[#18181B] hover:bg-[#27272A] text-white text-sm font-semibold flex items-center justify-center gap-2 transition cursor-pointer">
@@ -466,169 +466,169 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL 3: ส่งออกไฟล์ (พื้นสีเทาเดียวกันทั้งหมด #AAACB8) ==================== -->
+  <!-- ==================== MODAL 3: ส่งออกไฟล์ (พื้นหลังสีขาวสะอาด #FFFFFF) ==================== -->
   <div id="exportModal" class="fixed inset-0 z-50 items-center justify-center bg-black/60 backdrop-blur-xs p-3 sm:p-4 hidden">
-    <div class="bg-[#AAACB8] text-[#111111] rounded-xl shadow-2xl border border-[#848696] w-full max-w-md overflow-hidden">
-      <div class="bg-[#AAACB8] text-[#111111] px-5 py-3.5 flex items-center justify-between border-b border-[#888A9A]">
+    <div class="bg-white text-[#18181B] rounded-xl shadow-2xl border border-[#D4D4D8] w-full max-w-md overflow-hidden">
+      <div class="bg-white text-[#18181B] px-5 py-3.5 flex items-center justify-between border-b border-[#E4E4E7]">
         <div>
-          <h2 class="text-sm sm:text-base font-bold text-[#111111]">ส่งออกไฟล์ฐานข้อมูล Keynote</h2>
-          <p class="text-[11px] text-[#27272A] mt-0.5">Revit (.txt) · Excel (.csv) · AutoCAD VANASOM Style (.scr / .dxf)</p>
+          <h2 class="text-sm sm:text-base font-bold text-[#18181B]">ส่งออกไฟล์ฐานข้อมูล Keynote</h2>
+          <p class="text-[11px] text-[#71717A] mt-0.5">Revit (.txt) · Excel (.csv) · AutoCAD VANASOM Style (.scr / .dxf)</p>
         </div>
-        <button onclick="closeExportModal()" class="p-1.5 rounded-lg bg-[#AAACB8] hover:bg-[#9C9EAC] text-[#18181B] border border-[#848696] cursor-pointer">
+        <button onclick="closeExportModal()" class="p-1.5 rounded-lg bg-white hover:bg-[#F4F4F5] text-[#52525B] hover:text-[#18181B] border border-[#E4E4E7] cursor-pointer">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
         </button>
       </div>
 
-      <div class="p-5 space-y-3.5 bg-[#AAACB8]">
-        <div class="p-3 rounded-lg bg-[#AAACB8] border border-[#848696] space-y-2">
-          <label class="block text-xs font-semibold text-[#111111]">เลือกขอบเขตข้อมูลที่ต้องการส่งออก</label>
+      <div class="p-5 space-y-3.5 bg-white">
+        <div class="p-3 rounded-lg bg-white border border-[#E4E4E7] space-y-2">
+          <label class="block text-xs font-medium text-[#71717A]">เลือกขอบเขตข้อมูลที่ต้องการส่งออก</label>
           <div class="flex flex-col sm:flex-row gap-2 text-xs">
-            <label class="flex-1 flex items-center gap-2 p-2 rounded-md border border-[#7A7C8C] bg-[#AAACB8] text-[#111111] font-medium cursor-pointer">
+            <label class="flex-1 flex items-center gap-2 p-2 rounded-md border border-[#E4E4E7] bg-white text-[#18181B] cursor-pointer">
               <input type="radio" name="exportScope" value="all" checked="" class="accent-[#18181B]">
               <span>ทั้งหมด (<strong id="expCountAll" class="font-mono-code">808</strong>)</span>
             </label>
-            <label class="flex-1 flex items-center gap-2 p-2 rounded-md border border-[#7A7C8C] bg-[#AAACB8] text-[#111111] font-medium cursor-pointer">
+            <label class="flex-1 flex items-center gap-2 p-2 rounded-md border border-[#E4E4E7] bg-white text-[#18181B] cursor-pointer">
               <input type="radio" name="exportScope" value="filtered" class="accent-[#18181B]">
-              <span>ที่กรองอยู่ (<strong id="expCountFiltered" class="font-mono-code text-[#3F2D1E]">808</strong>)</span>
+              <span>ที่กรองอยู่ (<strong id="expCountFiltered" class="font-mono-code text-[#7C5C42]">808</strong>)</span>
             </label>
           </div>
         </div>
 
         <div class="space-y-2">
-          <button onclick="exportRevitTxt()" class="w-full p-3 rounded-lg bg-[#AAACB8] border border-[#848696] hover:border-[#18181B] hover:bg-[#9E9FAE] flex items-center justify-between text-left transition cursor-pointer">
+          <button onclick="exportRevitTxt()" class="w-full p-3 rounded-lg bg-white border border-[#E4E4E7] hover:border-[#7C5C42] hover:bg-[#FAFAFA] flex items-center justify-between text-left transition cursor-pointer">
             <div>
-              <div class="text-xs sm:text-sm font-bold text-[#111111]">1. Revit Keynote (.txt UTF-8)</div>
-              <div class="text-[11px] text-[#27272A]">Tab-Delimited พร้อมโครงสร้าง Parent-Child</div>
+              <div class="text-xs sm:text-sm font-semibold text-[#18181B]">1. Revit Keynote (.txt UTF-8)</div>
+              <div class="text-[11px] text-[#71717A]">Tab-Delimited พร้อมโครงสร้าง Parent-Child</div>
             </div>
             <span class="px-2 py-0.5 rounded bg-[#18181B] text-white text-[11px] font-mono-code">.TXT</span>
           </button>
 
-          <button onclick="exportCsvBom()" class="w-full p-3 rounded-lg bg-[#AAACB8] border border-[#848696] hover:border-[#18181B] hover:bg-[#9E9FAE] flex items-center justify-between text-left transition cursor-pointer">
+          <button onclick="exportCsvBom()" class="w-full p-3 rounded-lg bg-white border border-[#E4E4E7] hover:border-[#7C5C42] hover:bg-[#FAFAFA] flex items-center justify-between text-left transition cursor-pointer">
             <div>
-              <div class="text-xs sm:text-sm font-bold text-[#111111]">2. Excel / CSV (.csv UTF-8 BOM)</div>
-              <div class="text-[11px] text-[#27272A]">เปิดใน Excel ภาษาไทยไม่เพี้ยน ครบทุกคอลัมน์</div>
+              <div class="text-xs sm:text-sm font-semibold text-[#18181B]">2. Excel / CSV (.csv UTF-8 BOM)</div>
+              <div class="text-[11px] text-[#71717A]">เปิดใน Excel ภาษาไทยไม่เพี้ยน ครบทุกคอลัมน์</div>
             </div>
             <span class="px-2 py-0.5 rounded bg-[#18181B] text-white text-[11px] font-mono-code">.CSV</span>
           </button>
 
-          <button onclick="exportAutocadScr()" class="w-full p-3 rounded-lg bg-[#AAACB8] border border-[#848696] hover:border-[#18181B] hover:bg-[#9E9FAE] flex items-center justify-between text-left transition cursor-pointer">
+          <button onclick="exportAutocadScr()" class="w-full p-3 rounded-lg bg-white border border-[#E4E4E7] hover:border-[#7C5C42] hover:bg-[#FAFAFA] flex items-center justify-between text-left transition cursor-pointer">
             <div>
-              <div class="text-xs sm:text-sm font-bold text-[#111111]">3. AutoCAD VANASOM Script (.scr)</div>
-              <div class="text-[11px] text-[#27272A]">สร้างเลเยอร์มาตรฐาน VANASOM (G-TXT-PLN / G-DIM-LDR) + วาดตาราง Keynote</div>
+              <div class="text-xs sm:text-sm font-semibold text-[#18181B]">3. AutoCAD VANASOM Script (.scr)</div>
+              <div class="text-[11px] text-[#71717A]">สร้างเลเยอร์มาตรฐาน VANASOM (G-TXT-PLN / G-DIM-LDR) + วาดตาราง Keynote</div>
             </div>
             <span class="px-2 py-0.5 rounded bg-[#18181B] text-white text-[11px] font-mono-code">.SCR</span>
           </button>
 
-          <button onclick="exportAutocadDxf()" class="w-full p-3 rounded-lg bg-[#AAACB8] border border-[#848696] hover:border-[#18181B] hover:bg-[#9E9FAE] flex items-center justify-between text-left transition cursor-pointer">
+          <button onclick="exportAutocadDxf()" class="w-full p-3 rounded-lg bg-white border border-[#E4E4E7] hover:border-[#7C5C42] hover:bg-[#FAFAFA] flex items-center justify-between text-left transition cursor-pointer">
             <div>
-              <div class="text-xs sm:text-sm font-bold text-[#111111]">4. AutoCAD VANASOM Legend (.dxf — แนะนำ)</div>
-              <div class="text-[11px] text-[#27272A]">เปิดใช้งานได้เลย เลเยอร์ G-TXT-PLN (ACI 2) + ตารางสารบัญสเกล 1:100 (หน่วยเมตร)</div>
+              <div class="text-xs sm:text-sm font-semibold text-[#18181B]">4. AutoCAD VANASOM Legend (.dxf — แนะนำ)</div>
+              <div class="text-[11px] text-[#71717A]">เปิดใช้งานได้เลย เลเยอร์ G-TXT-PLN (ACI 2) + ตารางสารบัญสเกล 1:100 (หน่วยเมตร)</div>
             </div>
-            <span class="px-2 py-0.5 rounded bg-[#5C4330] text-white text-[11px] font-mono-code font-semibold">.DXF</span>
+            <span class="px-2 py-0.5 rounded bg-[#7C5C42] text-white text-[11px] font-mono-code font-semibold">.DXF</span>
           </button>
 
-          <button onclick="exportSelfHtml()" class="w-full p-3 rounded-lg bg-[#AAACB8] border border-[#848696] hover:border-[#18181B] hover:bg-[#9E9FAE] flex items-center justify-between text-left transition cursor-pointer">
+          <button onclick="exportSelfHtml()" class="w-full p-3 rounded-lg bg-white border border-[#E4E4E7] hover:border-[#7C5C42] hover:bg-[#FAFAFA] flex items-center justify-between text-left transition cursor-pointer">
             <div>
-              <div class="text-xs sm:text-sm font-bold text-[#111111]">5. บันทึกหน้าเว็บแอป (index.html)</div>
-              <div class="text-[11px] text-[#27272A]">เก็บไว้ในโฟลเดอร์ Google Drive หรือวางใน Apps Script</div>
+              <div class="text-xs sm:text-sm font-semibold text-[#18181B]">5. บันทึกหน้าเว็บแอป (index.html)</div>
+              <div class="text-[11px] text-[#7C5C42]">เก็บไว้ในโฟลเดอร์ Google Drive หรือวางใน Apps Script</div>
             </div>
-            <span class="px-2 py-0.5 rounded bg-[#5C4330] text-white text-[11px] font-mono-code font-semibold">.HTML</span>
+            <span class="px-2 py-0.5 rounded bg-[#7C5C42] text-white text-[11px] font-mono-code font-semibold">.HTML</span>
           </button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ==================== MODAL 4: ยืนยันการลบ (พื้นสีเทาเดียวกันทั้งหมด #AAACB8) ==================== -->
+  <!-- ==================== MODAL 4: ยืนยันการลบ (พื้นหลังสีขาวสะอาด #FFFFFF) ==================== -->
   <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-4">
-    <div class="bg-[#AAACB8] text-[#111111] rounded-xl shadow-2xl border border-[#848696] w-full max-w-sm overflow-hidden p-5">
-      <h3 id="confirmTitle" class="text-sm font-bold text-[#111111]">ยืนยันการดำเนินการ</h3>
-      <p id="confirmMessage" class="text-xs text-[#1F1F23] mt-1.5 leading-relaxed"></p>
+    <div class="bg-white text-[#18181B] rounded-xl shadow-2xl border border-[#D4D4D8] w-full max-w-sm overflow-hidden p-5">
+      <h3 id="confirmTitle" class="text-sm font-bold text-[#18181B]">ยืนยันการดำเนินการ</h3>
+      <p id="confirmMessage" class="text-xs text-[#52525B] mt-1.5 leading-relaxed"></p>
       <div class="flex items-center justify-end gap-2 mt-5">
-        <button onclick="closeConfirmModal()" class="px-3.5 py-1.5 rounded-lg bg-[#AAACB8] border border-[#7A7C8C] text-[#111111] hover:bg-[#9C9EAC] text-xs font-semibold cursor-pointer">ยกเลิก</button>
+        <button onclick="closeConfirmModal()" class="px-3.5 py-1.5 rounded-lg bg-white border border-[#D4D4D8] text-[#18181B] hover:bg-[#F4F4F5] text-xs font-medium cursor-pointer">ยกเลิก</button>
         <button id="confirmActionBtn" class="px-3.5 py-1.5 rounded-lg bg-[#18181B] hover:bg-[#27272A] text-white text-xs font-semibold cursor-pointer">ยืนยันการลบ</button>
       </div>
     </div>
   </div>
 
-  <!-- ==================== MODAL 5: หน้าต่างลอยรายละเอียดวัสดุ (พื้นหลังสีเทา #AAACB8 เดียวกันทั้งหมด 100%) ==================== -->
+  <!-- ==================== MODAL 5: หน้าต่างลอยรายละเอียดวัสดุ (พื้นหลังสีขาวสะอาด #FFFFFF ทั้งแผ่น) ==================== -->
   <div id="detailModal" onclick="if(event.target===this) closeDetailModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-3 sm:p-4 overflow-y-auto">
-    <div class="bg-[#AAACB8] text-[#111111] rounded-xl shadow-2xl border border-[#848696] w-full max-w-xl overflow-hidden my-auto">
-      <div class="px-4 py-4 sm:px-5 sm:py-5 space-y-3 bg-[#AAACB8]">
+    <div class="bg-white text-[#18181B] rounded-xl shadow-2xl border border-[#D4D4D8] w-full max-w-xl overflow-hidden my-auto">
+      <div class="px-4 py-4 sm:px-5 sm:py-5 space-y-3 bg-white">
         <!-- แถวบน: Breadcrumb + รหัส + ป้าย BIM Keynote + ปุ่มปิด -->
         <div class="flex items-start justify-between gap-3">
           <div class="min-w-0 space-y-1 flex-1">
-            <div id="detailBreadcrumb" class="text-[11px] sm:text-xs text-[#27272A] font-medium flex flex-wrap items-center gap-1.5"></div>
+            <div id="detailBreadcrumb" class="text-[11px] sm:text-xs text-[#52525B] flex flex-wrap items-center gap-1.5"></div>
             <div class="flex flex-wrap items-center gap-2.5 pt-0.5">
-              <span id="detailCode" class="font-mono-code text-2xl sm:text-3xl font-bold text-[#111111] tracking-wide leading-tight"></span>
-              <span id="detailStatusBadge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full"></span>
+              <span id="detailCode" class="font-mono-code text-2xl sm:text-3xl font-bold text-[#18181B] tracking-wide leading-tight"></span>
+              <span id="detailStatusBadge" class="text-[11px] font-medium px-2.5 py-0.5 rounded-full"></span>
             </div>
           </div>
-          <button onclick="closeDetailModal()" title="ปิดหน้าต่าง (Esc)" class="p-1.5 rounded-lg bg-[#AAACB8] hover:bg-[#9C9EAC] text-[#18181B] border border-[#848696] shrink-0 transition cursor-pointer">
+          <button onclick="closeDetailModal()" title="ปิดหน้าต่าง (Esc)" class="p-1.5 rounded-lg bg-white hover:bg-[#F4F4F5] text-[#52525B] hover:text-[#18181B] border border-[#E4E4E7] shrink-0 transition cursor-pointer">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
           </button>
         </div>
 
-        <!-- กล่องคำศัพท์ ภาษาไทย และ ภาษาอังกฤษ (พื้นสีเทาเดียวกัน แบ่งด้วยเส้นขอบบางคมชัด) -->
+        <!-- กล่องคำศัพท์ ภาษาไทย และ ภาษาอังกฤษ (พื้นสีขาวสะอาดเดียวกัน แบ่งด้วยเส้นขอบบาง) -->
         <div class="grid grid-cols-1 gap-2">
-          <div class="rounded-lg bg-[#AAACB8] border border-[#888A9A] px-3.5 py-2.5">
-            <div class="text-[10px] font-bold uppercase tracking-wider text-[#3F2D1E]">ชื่อวัสดุ / รายการ (ภาษาไทย)</div>
-            <h2 id="detailNameTh" class="text-base sm:text-lg font-bold text-[#111111] leading-snug mt-0.5"></h2>
+          <div class="rounded-lg bg-white border border-[#E4E4E7] px-3.5 py-2.5">
+            <div class="text-[10px] font-semibold uppercase tracking-wider text-[#7C5C42]">ชื่อวัสดุ / รายการ (ภาษาไทย)</div>
+            <h2 id="detailNameTh" class="text-base sm:text-lg font-bold text-[#18181B] leading-snug mt-0.5"></h2>
           </div>
 
-          <div class="rounded-lg bg-[#AAACB8] border border-[#888A9A] px-3.5 py-2">
-            <div class="text-[10px] font-bold uppercase tracking-wider text-[#2E2E34]">Material Description (English)</div>
-            <p id="detailNameEn" class="text-xs sm:text-sm font-semibold text-[#1F1F23] leading-snug mt-0.5"></p>
+          <div class="rounded-lg bg-white border border-[#E4E4E7] px-3.5 py-2">
+            <div class="text-[10px] font-semibold uppercase tracking-wider text-[#71717A]">Material Description (English)</div>
+            <p id="detailNameEn" class="text-xs sm:text-sm font-medium text-[#3F3F46] leading-snug mt-0.5"></p>
           </div>
         </div>
 
-        <!-- ส่วนรายละเอียดสินค้า & สเปกวัสดุ (พื้นสีเทาเดียวกันทั้งหมด) -->
-        <div id="detailProductBox" class="rounded-lg bg-[#AAACB8] border border-[#888A9A] p-3.5 space-y-2.5">
+        <!-- ส่วนรายละเอียดสินค้า & สเปกวัสดุ (พื้นสีขาวสะอาดเดียวกัน) -->
+        <div id="detailProductBox" class="rounded-lg bg-white border border-[#E4E4E7] p-3.5 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
-            <div id="detailSectionTitle" class="text-[11px] font-bold uppercase tracking-wider text-[#3F2D1E]">รายละเอียดสินค้า &amp; สเปกวัสดุ</div>
-            <button id="detailCopySpecBtn" class="px-2.5 py-1 rounded bg-[#AAACB8] hover:bg-[#9C9EAC] text-[#111111] text-[11px] font-semibold border border-[#7A7C8C] transition cursor-pointer">คัดลอกสเปกสินค้า</button>
+            <div id="detailSectionTitle" class="text-[11px] font-semibold uppercase tracking-wider text-[#7C5C42]">รายละเอียดสินค้า &amp; สเปกวัสดุ</div>
+            <button id="detailCopySpecBtn" class="px-2.5 py-1 rounded bg-white hover:bg-[#F4F4F5] text-[#18181B] text-[11px] font-medium border border-[#D4D4D8] transition cursor-pointer">คัดลอกสเปกสินค้า</button>
           </div>
 
           <div id="detailMetricsGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
-            <div class="rounded-md bg-[#AAACB8] border border-[#888A9A] px-2.5 py-1.5">
-              <div id="detailLabelBrand" class="text-[10px] font-medium text-[#2E2E34]">ยี่ห้อ / แบรนด์</div>
-              <div id="detailBrand" class="text-xs font-bold text-[#111111] mt-0.5 break-words">-</div>
+            <div class="rounded-md bg-white border border-[#E4E4E7] px-2.5 py-1.5">
+              <div id="detailLabelBrand" class="text-[10px] text-[#71717A]">ยี่ห้อ / แบรนด์</div>
+              <div id="detailBrand" class="text-xs font-semibold text-[#18181B] mt-0.5 break-words">-</div>
             </div>
-            <div class="rounded-md bg-[#AAACB8] border border-[#888A9A] px-2.5 py-1.5">
-              <div id="detailLabelModel" class="text-[10px] font-medium text-[#2E2E34]">รุ่น / รหัสสินค้า</div>
-              <div id="detailModel" class="font-mono-code text-xs font-bold text-[#111111] mt-0.5 break-words">-</div>
+            <div class="rounded-md bg-white border border-[#E4E4E7] px-2.5 py-1.5">
+              <div id="detailLabelModel" class="text-[10px] text-[#71717A]">รุ่น / รหัสสินค้า</div>
+              <div id="detailModel" class="font-mono-code text-xs font-semibold text-[#18181B] mt-0.5 break-words">-</div>
             </div>
-            <div class="rounded-md bg-[#AAACB8] border border-[#888A9A] px-2.5 py-1.5">
-              <div id="detailLabelUnit" class="text-[10px] font-medium text-[#2E2E34]">หน่วยนับ</div>
-              <div id="detailUnit" class="text-xs font-bold text-[#111111] mt-0.5 break-words">-</div>
+            <div class="rounded-md bg-white border border-[#E4E4E7] px-2.5 py-1.5">
+              <div id="detailLabelUnit" class="text-[10px] text-[#71717A]">หน่วยนับ</div>
+              <div id="detailUnit" class="text-xs font-semibold text-[#18181B] mt-0.5 break-words">-</div>
             </div>
-            <div class="rounded-md bg-[#AAACB8] border border-[#888A9A] px-2.5 py-1.5">
-              <div id="detailLabelPrice" class="text-[10px] font-medium text-[#2E2E34]">ราคาต่อหน่วย</div>
-              <div id="detailPrice" class="font-mono-code text-xs font-bold text-[#3F2D1E] mt-0.5 break-words">-</div>
+            <div class="rounded-md bg-white border border-[#E4E4E7] px-2.5 py-1.5">
+              <div id="detailLabelPrice" class="text-[10px] text-[#71717A]">ราคาต่อหน่วย</div>
+              <div id="detailPrice" class="font-mono-code text-xs font-semibold text-[#7C5C42] mt-0.5 break-words">-</div>
             </div>
           </div>
 
           <div class="space-y-1.5 pt-0.5">
-            <p id="detailSpecNote" class="hidden text-xs text-[#111111] bg-[#AAACB8] border border-[#888A9A] rounded-md px-2.5 py-2 leading-relaxed font-medium"></p>
-            <p id="detailUsageText" class="text-xs text-[#242429] leading-relaxed"></p>
+            <p id="detailSpecNote" class="hidden text-xs text-[#27272A] bg-white border border-[#E4E4E7] rounded-md px-2.5 py-2 leading-relaxed"></p>
+            <p id="detailUsageText" class="text-xs text-[#52525B] leading-relaxed"></p>
           </div>
 
-          <div class="flex items-center justify-between gap-2 pt-2 border-t border-[#888A9A] text-[11px] text-[#2E2E34]">
+          <div class="flex items-center justify-between gap-2 pt-2 border-t border-[#E4E4E7] text-[11px] text-[#71717A]">
             <span>อัปเดตข้อมูลล่าสุด</span>
-            <span id="detailUpdatedAt" class="text-[#111111] font-semibold"></span>
+            <span id="detailUpdatedAt" class="text-[#3F3F46] font-medium"></span>
           </div>
         </div>
 
-        <!-- แถวปุ่มคัดลอกรหัสคู่ภาษา + แก้ไข + เปิดชีต (พื้นสีเทาเดียวกัน ยกเว้นปุ่มหลักสีดำเข้ม) -->
-        <div class="flex flex-wrap items-center gap-1.5 pt-2.5 border-t border-[#888A9A]">
+        <!-- แถวปุ่มคัดลอกรหัสคู่ภาษา + แก้ไข + เปิดชีต -->
+        <div class="flex flex-wrap items-center gap-1.5 pt-2.5 border-t border-[#E4E4E7]">
           <button id="detailCopyCodeBtn" class="px-3.5 py-2 rounded-lg bg-[#18181B] hover:bg-[#27272A] text-white text-xs sm:text-[13px] font-semibold transition cursor-pointer">คัดลอกรหัส</button>
-          <button id="detailCopyCodeThBtn" class="px-3 py-2 rounded-lg bg-[#AAACB8] hover:bg-[#9C9EAC] text-[#111111] text-xs sm:text-[13px] font-semibold border border-[#7A7C8C] transition cursor-pointer">รหัส + ไทย</button>
-          <button id="detailCopyCodeEnBtn" class="px-3 py-2 rounded-lg bg-[#AAACB8] hover:bg-[#9C9EAC] text-[#1F1F23] text-xs sm:text-[13px] font-semibold border border-[#7A7C8C] transition cursor-pointer">รหัส + EN</button>
-          <a id="detailOpenSheetLink" href="#" target="_blank" rel="noopener" class="px-3 py-2 rounded-lg bg-[#AAACB8] hover:bg-[#9C9EAC] text-[#3F2D1E] text-xs font-semibold border border-[#7A7C8C] transition">เปิดชีต</a>
+          <button id="detailCopyCodeThBtn" class="px-3 py-2 rounded-lg bg-white hover:bg-[#F4F4F5] text-[#18181B] text-xs sm:text-[13px] font-medium border border-[#D4D4D8] transition cursor-pointer">รหัส + ไทย</button>
+          <button id="detailCopyCodeEnBtn" class="px-3 py-2 rounded-lg bg-white hover:bg-[#F4F4F5] text-[#52525B] text-xs sm:text-[13px] font-medium border border-[#D4D4D8] transition cursor-pointer">รหัส + EN</button>
+          <a id="detailOpenSheetLink" href="#" target="_blank" rel="noopener" class="px-3 py-2 rounded-lg bg-white hover:bg-[#FAF7F4] text-[#7C5C42] text-xs font-medium border border-[#D4D4D8] transition">เปิดชีต</a>
 
           <div id="detailCustomActions" class="ml-auto flex items-center gap-1.5">
-            <button id="detailEditBtn" class="px-3 py-2 rounded-lg bg-[#AAACB8] hover:bg-[#18181B] text-[#111111] hover:text-white text-xs font-semibold border border-[#7A7C8C] transition cursor-pointer">แก้ไข</button>
-            <button id="detailDeleteBtn" class="hidden px-2.5 py-2 rounded-lg bg-[#AAACB8] hover:bg-[#18181B] text-[#1F1F23] hover:text-white text-xs font-semibold border border-[#7A7C8C] transition cursor-pointer">ลบ</button>
+            <button id="detailEditBtn" class="px-3 py-2 rounded-lg bg-white hover:bg-[#18181B] text-[#18181B] hover:text-white text-xs font-medium border border-[#D4D4D8] transition cursor-pointer">แก้ไข</button>
+            <button id="detailDeleteBtn" class="hidden px-2.5 py-2 rounded-lg bg-white hover:bg-[#18181B] text-[#52525B] hover:text-white text-xs font-medium border border-[#D4D4D8] transition cursor-pointer">ลบ</button>
           </div>
         </div>
       </div>
@@ -1330,7 +1330,7 @@
         ? `<span class="inline-block w-1.5 h-1.5 rounded-full bg-[#5C4330] ml-1 align-middle" title="รายการที่แก้ไขเพิ่มเติม"></span>`
         : '';
 
-      // Level 4 (ข้อมูลลึกสุด): สีเทาเข้มขึ้น (#AAACB8) สีเดียวกับพื้นหน้าป๊อปอัป 100%
+      // Level 4 (ข้อมูลลึกสุด): สีเทาเข้มชัดเจน (#AAACB8)
       return `<div class="tree-node">
         <span class="tree-dot"></span>
         <div onclick="openDetailModal('${codeEsc}')" class="group flex items-center gap-1.5 sm:gap-2.5 px-2 sm:px-3.5 py-1.5 rounded-lg bg-[#AAACB8] hover:bg-[#9FA1AE] border border-[#8E909E] transition cursor-pointer">
@@ -1689,19 +1689,19 @@
       if (!item.isSeriesCode) {
         crumbs.push(`${seriesKey} ${seriesInfo ? seriesInfo.th : ''}`);
       }
-      document.getElementById('detailBreadcrumb').innerHTML = crumbs.map(escapeHtml).join(' <span class="text-[#52525B]">/</span> ');
+      document.getElementById('detailBreadcrumb').innerHTML = crumbs.map(escapeHtml).join(' <span class="text-[#A1A1AA]">/</span> ');
 
       document.getElementById('detailCode').textContent = item.code;
       const badge = document.getElementById('detailStatusBadge');
       if (item.isSeriesCode) {
         badge.textContent = 'BIM Keynote · รหัสตั้งต้นหลักร้อย';
-        badge.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#AAACB8] text-[#3F2D1E] border border-[#7A7C8C]';
+        badge.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white text-[#7C5C42] border border-[#D4C5B6]';
       } else if (item.isCustom) {
         badge.textContent = 'BIM Keynote · แก้ไขเพิ่มเติม';
-        badge.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#AAACB8] text-[#3F2D1E] border border-[#7A7C8C]';
+        badge.className = 'text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-white text-[#7C5C42] border border-[#DFD6CC]';
       } else {
         badge.textContent = 'BIM Keynote';
-        badge.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#AAACB8] text-[#18181B] border border-[#7A7C8C]';
+        badge.className = 'text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-white text-[#3F3F46] border border-[#D4D4D8]';
       }
 
       document.getElementById('detailNameTh').textContent = item.nameTh;
@@ -1743,7 +1743,7 @@
         const unitEl = document.getElementById('detailUnit');
         const unitVal = String(item.unit || '').trim();
         if (/^https?:\/\//i.test(unitVal)) {
-          unitEl.innerHTML = `<a href="${escapeAttr(unitVal)}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-xs font-bold text-[#3F2D1E] hover:text-[#111111] underline">เปิดเอกสารอ้างอิง ↗</a>`;
+          unitEl.innerHTML = `<a href="${escapeAttr(unitVal)}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-xs font-semibold text-[#7C5C42] hover:text-[#5C4330] underline">เปิดเอกสารอ้างอิง ↗</a>`;
         } else {
           unitEl.textContent = unitVal || '-';
         }
@@ -2857,36 +2857,36 @@
       } catch (e) {}
 
       const headerLinks = `
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#888A9A]">
-          <span class="font-bold text-[#111111]">ไฟล์ต้นฉบับในโฟลเดอร์ BIM Keynote (00_MASTER + 8 สาขา)</span>
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#E4E4E7]">
+          <span class="font-semibold text-[#18181B]">ไฟล์ต้นฉบับในโฟลเดอร์ BIM Keynote (00_MASTER + 8 สาขา)</span>
           <div class="flex items-center gap-2">
             <a href="${escapeAttr(masterUrl)}" target="_blank" rel="noopener" class="px-2 py-1 rounded bg-[#18181B] text-white hover:bg-zinc-800 text-[11px] font-medium">เปิด 00_MASTER</a>
-            <a href="${escapeAttr(folderUrl)}" target="_blank" rel="noopener" class="px-2 py-1 rounded border border-[#7A7C8C] bg-[#AAACB8] hover:bg-[#9C9EAC] text-[#111111] text-[11px] font-semibold">เปิดโฟลเดอร์</a>
+            <a href="${escapeAttr(folderUrl)}" target="_blank" rel="noopener" class="px-2 py-1 rounded border border-[#D4D4D8] bg-white hover:bg-[#F4F4F5] text-[#18181B] text-[11px] font-medium">เปิดโฟลเดอร์</a>
           </div>
         </div>`;
 
       if (sources.length === 0) {
-        box.innerHTML = headerLinks + '<p class="text-[11px] text-[#27272A] pt-2">กดดึงข้อมูลล่าสุดจากชีตเพื่อแสดงสถานะและลิงก์ตรงของแต่ละสาขา</p>';
+        box.innerHTML = headerLinks + '<p class="text-[11px] text-[#71717A] pt-2">กดดึงข้อมูลล่าสุดจากชีตเพื่อแสดงสถานะและลิงก์ตรงของแต่ละสาขา</p>';
         return;
       }
 
       const rows = sources.map(s => {
         const isOk = s.ok !== false && (s.rowCount || 0) > 0;
         const badgeCls = isOk
-          ? 'bg-[#AAACB8] text-[#111111] border-[#7A7C8C]'
-          : 'bg-[#AAACB8] text-[#2E2E34] border-[#7A7C8C]';
+          ? 'bg-white text-[#18181B] border-[#D4D4D8]'
+          : 'bg-white text-[#52525B] border-[#D4D4D8]';
         const openBtn = s.url
-          ? `<a href="${escapeAttr(s.url)}" target="_blank" rel="noopener" class="text-[#3F2D1E] hover:underline font-semibold shrink-0">เปิดชีต</a>`
-          : '<span class="text-[#2E2E34] shrink-0">-</span>';
+          ? `<a href="${escapeAttr(s.url)}" target="_blank" rel="noopener" class="text-[#7C5C42] hover:underline font-medium shrink-0">เปิดชีต</a>`
+          : '<span class="text-zinc-400 shrink-0">-</span>';
         return `
-          <div class="flex items-center justify-between gap-2 py-1.5 border-b border-[#9496A4] last:border-0 text-[11px]">
+          <div class="flex items-center justify-between gap-2 py-1.5 border-b border-[#F2F2F4] last:border-0 text-[11px]">
             <div class="flex items-center gap-2 min-w-0">
-              <span class="font-mono-code font-bold text-[#111111] w-4">${escapeHtml(s.disc)}</span>
+              <span class="font-mono-code font-semibold text-[#18181B] w-4">${escapeHtml(s.disc)}</span>
               <span class="px-1.5 py-0.5 rounded border text-[10px] font-semibold ${badgeCls}">${escapeHtml(s.version || (isOk ? 'พร้อมซิงก์' : 'ออฟไลน์'))}</span>
-              <span class="truncate text-[#1F1F23] font-medium" title="${escapeAttr(s.name)}">${escapeHtml(s.name)}</span>
+              <span class="truncate text-[#3F3F46]" title="${escapeAttr(s.name)}">${escapeHtml(s.name)}</span>
             </div>
             <div class="flex items-center gap-3 shrink-0">
-              <span class="text-[#24242A] font-mono-code font-medium">${s.rowCount || 0} รายการ</span>
+              <span class="text-[#71717A] font-mono-code">${s.rowCount || 0} รายการ</span>
               ${openBtn}
             </div>
           </div>`;
@@ -2943,8 +2943,8 @@
     function showSyncResult(msg, isError = false) {
       const el = document.getElementById('syncResultBox');
       if (!el) return;
-      el.classList.remove('hidden', 'bg-[#AAACB8]', 'text-[#111111]', 'text-[#5C1A1A]', 'border-[#7A7C8C]');
-      el.classList.add('bg-[#AAACB8]', 'border-[#7A7C8C]', isError ? 'text-[#5C1A1A]' : 'text-[#111111]');
+      el.classList.remove('hidden', 'bg-white', 'text-[#5C4330]', 'text-rose-800', 'border-[#E2D9D0]', 'border-rose-300');
+      el.classList.add('bg-white', isError ? 'text-rose-800' : 'text-[#5C4330]', isError ? 'border-rose-300' : 'border-[#E2D9D0]');
       el.textContent = msg;
     }
 
