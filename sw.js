@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vanasom-bim-keynote-v4.3';
+const CACHE_NAME = 'vanasom-bim-keynote-v4.4';
 const CORE_ASSETS = [
   './',
   './index.html',
