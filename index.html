@@ -107,10 +107,14 @@
           <span>+ เพิ่มวัสดุ</span>
         </button>
 
-        <button id="headerSyncBtn" onclick="openSyncModal()" title="ยังไม่ได้เชื่อมต่อ Google Sheets (ทำงานแบบ LocalStorage)" class="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-zinc-200 hover:text-white text-xs sm:text-sm font-medium border border-white/10 transition cursor-pointer">
+        <button id="headerRefreshBtn" onclick="pullFromGoogleSheets({ silent: false, fromHeader: true })" title="ดึงข้อมูลล่าสุดจาก Google Sheets ทั้ง 8 สาขาเดี๋ยวนี้" class="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-zinc-200 hover:text-white text-xs sm:text-sm font-medium border border-white/10 transition cursor-pointer">
           <svg id="headerSyncIcon" class="w-3.5 h-3.5 text-[#C9A96E] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+          <span class="hidden md:inline">รีเฟรชชีต</span>
+        </button>
+
+        <button id="headerSyncBtn" onclick="openSyncModal()" title="ตั้งค่าการเชื่อมต่อ Google Sheets" class="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-zinc-200 hover:text-white text-xs sm:text-sm font-medium border border-white/10 transition cursor-pointer">
+          <span id="headerSyncDot" class="w-2 h-2 rounded-full bg-zinc-500 shrink-0"></span>
           <span class="hidden sm:inline">ซิงค์ Sheets</span>
-          <span id="headerSyncDot" class="w-1.5 h-1.5 rounded-full bg-zinc-500 shrink-0"></span>
         </button>
 
         <button onclick="openExportModal()" class="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-zinc-200 hover:text-white text-xs sm:text-sm font-medium border border-white/10 transition cursor-pointer">
@@ -209,7 +213,7 @@
   <footer class="bg-white border-t border-[#E5E5E3] py-3.5 mt-6">
     <div class="max-w-6xl mx-auto px-3 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-1.5 text-[11px] text-[#71717A]">
       <p><strong class="text-[#18181B]">VANA SOM</strong> — BIM Keynote Explorer &amp; Material Manager</p>
-      <p class="font-mono-code">v1.1 · 7 Disciplines · 36 Subcategories · Auto-Sync Ready</p>
+      <p class="font-mono-code">v4.3 · 8 Disciplines · 41 Subcategories · Live Sheet Sync</p>
     </div>
   </footer>
 
@@ -340,11 +344,12 @@
       <div class="p-5 overflow-y-auto flex-1 space-y-4">
         <div id="syncTabConnect" class="space-y-4">
           <div>
-            <label class="block text-xs font-medium text-[#18181B] mb-1">Google Apps Script Web App URL</label>
+            <label class="block text-xs font-medium text-[#18181B] mb-1">Write-Back API URL (Apps Script / Cloud API สำหรับส่งข้อมูลจากแอปกลับเข้าชีต)</label>
             <div class="flex flex-col sm:flex-row gap-2">
-              <input id="gasUrlInput" type="url" placeholder="https://script.google.com/macros/s/AKfycb.../exec" class="flex-1 py-2 px-3 text-xs sm:text-sm font-mono-code bg-[#FAFAFA] border border-[#E5E5E3] rounded-lg focus:outline-none focus:border-[#C5A46D] focus:bg-white">
+              <input id="gasUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec หรือ https://your-api.workers.dev" class="flex-1 py-2 px-3 text-xs sm:text-sm font-mono-code bg-[#FAFAFA] border border-[#E5E5E3] rounded-lg focus:outline-none focus:border-[#C5A46D] focus:bg-white">
               <button onclick="saveGasUrl()" class="px-4 py-2 rounded-lg bg-[#18181B] hover:bg-zinc-800 text-[#E5C88F] text-xs sm:text-sm font-medium shrink-0 cursor-pointer">บันทึก URL</button>
             </div>
+            <p class="text-[11px] text-[#71717A] mt-1">ขาเข้า (ชีต → แอป) ทำงานอัตโนมัติทันทีไม่ต้องใส่ URL • ใส่ URL นี้เฉพาะเมื่อต้องการเปิดขาออก (แอป → ชีต) แบบ 2 ทาง</p>
           </div>
 
           <div class="p-3 rounded-lg bg-[#FAFAFA] border border-[#E5E5E3] flex flex-wrap items-center justify-between gap-2 text-xs">
@@ -631,6 +636,9 @@
     const STORAGE_KEY_AUTO_PUSH = 'vanasom_bim_auto_push_v2';
     const STORAGE_KEY_SHEET_VERSION = 'vanasom_bim_sheet_version_v2';
     const STORAGE_KEY_SOURCES = 'vanasom_bim_sources_v2';
+    const STORAGE_KEY_SHEET_CACHE = 'vanasom_bim_sheet_cache_v4';
+    const STORAGE_KEY_SHEET_SERIES = 'vanasom_bim_sheet_series_v4';
+    const STORAGE_KEY_SHEET_OK_DISCS = 'vanasom_bim_sheet_ok_discs_v4';
     const DEFAULT_DRIVE_FOLDER_URL = 'https://drive.google.com/drive/folders/1926UiVt7rVO0bFfCPd7BPahl8PjfMYJA';
     const DEFAULT_MASTER_URL = 'https://docs.google.com/spreadsheets/d/1rlOF9-HIFEOsaRWLskjm0fMUJqBBPC9X_hO53sZgfd4/edit';
     const DEFAULT_UPDATED_AT = '2026-12-26T08:00:00+07:00';
@@ -666,7 +674,7 @@
       { code: 'A-FL', disc: 'A', nameTh: 'งานพื้นและวัสดุปูพื้น', nameEn: 'Flooring & Floor Finishes', hasZones: true, minRange: 100, maxRange: 900, usage: 'ใช้ระบุวัสดุปูผิวพื้นในแบบแปลนพื้น (Floor Finishes Plan) และตาราง Finish Schedule' },
       { code: 'A-WL', disc: 'A', nameTh: 'งานผนังและวัสดุกรุผิว', nameEn: 'Walls & Wall Finishes', hasZones: true, minRange: 100, maxRange: 900, usage: 'ใช้ระบุโครงสร้างผนังก่อ ผนังเบา งานฉาบ ทาสี และวัสดุกรุผิวผนังในแปลนและรูปด้าน' },
       { code: 'A-CL', disc: 'A', nameTh: 'งานฝ้าเพดาน', nameEn: 'Ceilings & Soffits', hasZones: true, minRange: 100, maxRange: 900, usage: 'ใช้ระบุชนิดฝ้าเพดาน โครงคร่าว หลืบไฟ และช่องเซอร์วิสในแบบแปลนฝ้า (RCP)' },
-      { code: 'A-RF', disc: 'A', nameTh: 'งานหลังคา ฉนวน และกันซึมดาดฟ้า', nameEn: 'Roofing & Waterproofing', hasZones: false, minRange: 100, maxRange: 600, usage: 'ใช้ระบุวัสดุมุงหลังคา ระบบกันซึมดาดฟ้า ฉนวน เชิงชาย และรางน้ำฝนในแปลนหลังคา' },
+      { code: 'A-RF', disc: 'A', nameTh: 'งานหลังคา ฉนวน และกันซึมดาดฟ้า', nameEn: 'Roofing & Waterproofing', hasZones: false, minRange: 100, maxRange: 900, usage: 'ใช้ระบุวัสดุมุงหลังคา ระบบกันซึมดาดฟ้า ฉนวน เชิงชาย และรางน้ำฝนในแปลนหลังคา' },
       { code: 'A-DR', disc: 'A', nameTh: 'งานประตู วงกบ และอุปกรณ์บานประตู', nameEn: 'Doors, Frames & Hardware', hasZones: false, minRange: 100, maxRange: 600, usage: 'ใช้ระบุชนิดประตู วงกบ และอุปกรณ์ฮาร์ดแวร์ในแปลนและแบบขยายประตู (Door Schedule)' },
       { code: 'A-WN', disc: 'A', nameTh: 'งานหน้าต่าง ช่องแสง และฟาซาดกระจก', nameEn: 'Windows, Glazing & Facades', hasZones: false, minRange: 100, maxRange: 600, usage: 'ใช้ระบุกรอบหน้าต่าง กระจก Curtain Wall และฟินบังแดดในรูปด้านและ Window Schedule' },
       { code: 'A-ST', disc: 'A', nameTh: 'งานบันได ราวกันตก และราวจับ', nameEn: 'Stairs, Railings & Handrails', hasZones: false, minRange: 100, maxRange: 600, usage: 'ใช้ระบุวัสดุปิดผิวลูกนอน-ลูกตั้ง ราวกันตก และราวจับในแบบขยายบันได' },
@@ -1114,7 +1122,11 @@
     // =========================================================================
     // 3. สถานะแอปพลิเคชัน (State) และการจัดการข้อมูล LocalStorage
     // =========================================================================
+    let sheetItems = loadSheetCache();
+    let sheetOkDiscs = loadSheetOkDiscs();
+    loadSheetSeriesCache();
     let customItems = loadCustomItems();
+    let lastAutoPullTs = 0;
 
     const state = {
       search: '',
@@ -1165,13 +1177,61 @@
       };
     }
 
+    function loadSheetCache() {
+      try {
+        const raw = safeStorageGet(STORAGE_KEY_SHEET_CACHE);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed)) return [];
+        return parsed.map(x => normalizeItem(Object.assign({}, x, { isCustom: false })));
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveSheetCache() {
+      try {
+        safeStorageSet(STORAGE_KEY_SHEET_CACHE, JSON.stringify(sheetItems));
+        safeStorageSet(STORAGE_KEY_SHEET_OK_DISCS, JSON.stringify(Array.from(sheetOkDiscs)));
+      } catch (e) {}
+    }
+
+    function loadSheetOkDiscs() {
+      try {
+        const raw = safeStorageGet(STORAGE_KEY_SHEET_OK_DISCS);
+        if (!raw) return new Set();
+        const parsed = JSON.parse(raw);
+        return new Set(Array.isArray(parsed) ? parsed : []);
+      } catch (e) {
+        return new Set();
+      }
+    }
+
+    function loadSheetSeriesCache() {
+      try {
+        const raw = safeStorageGet(STORAGE_KEY_SHEET_SERIES);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          Object.keys(parsed).forEach(k => {
+            if (parsed[k] && parsed[k].th) SERIES_TITLES[k] = parsed[k];
+          });
+        }
+      } catch (e) {}
+    }
+
     function loadCustomItems() {
       try {
         const raw = safeStorageGet(STORAGE_KEY_CUSTOM);
         if (!raw) return [];
         const parsed = JSON.parse(raw);
         if (!Array.isArray(parsed)) return [];
-        return parsed.map(normalizeItem);
+        // กรองรายการที่เคยถูกดึงมาจากชีตในเวอร์ชันเก่า (isCustom: false) ออก เพื่อไม่ให้ทับข้อมูลสดจากชีต
+        const cleaned = parsed.filter(x => x && x.isCustom === true).map(normalizeItem);
+        if (cleaned.length !== parsed.length) {
+          safeStorageSet(STORAGE_KEY_CUSTOM, JSON.stringify(cleaned));
+        }
+        return cleaned;
       } catch (e) {
         return [];
       }
@@ -1186,9 +1246,16 @@
     }
 
     function getAllItems() {
-      // รวมรายการตั้งต้น + รายการจากชีต/เพิ่มเอง โดยให้รหัสที่แก้ไขหรือซิงก์ล่าสุดทับค่าตั้งต้นได้
+      // ชั้น 1: ค่าตั้งต้นออฟไลน์ (เฉพาะสาขาที่ยังไม่เคยซิงก์สำเร็จจากชีต)
+      // ชั้น 2: ข้อมูลสดจาก Google Sheets (ยึดเป็นข้อมูลหลัก 100% — แก้/เคลียร์/ลบในชีตมีผลทันที)
+      // ชั้น 3: รายการที่ผู้ใช้เพิ่ม/แก้ไขเองในแอป (Local Draft หรือรอส่งกลับชีต)
       const itemMap = new Map();
-      DEFAULT_ITEMS.forEach(it => itemMap.set(it.code, it));
+      DEFAULT_ITEMS.forEach(it => {
+        if (!sheetOkDiscs.has(it.disc)) {
+          itemMap.set(it.code, it);
+        }
+      });
+      sheetItems.forEach(it => itemMap.set(it.code, it));
       customItems.forEach(it => itemMap.set(it.code, it));
       const combined = Array.from(itemMap.values());
       const discOrder = {};
@@ -1737,17 +1804,17 @@
       ];
       if (item.zone && ZONES[item.zone]) crumbs.push(ZONES[item.zone].short);
       crumbs.push(`${seriesKey} ${seriesInfo ? seriesInfo.th : ''}`);
-      document.getElementById('detailBreadcrumb').innerHTML = crumbs.map(escapeHtml).join(' <span class="text-[#C9B99A]">/</span> ');
+      document.getElementById('detailBreadcrumb').innerHTML = crumbs.map(escapeHtml).join(' <span class="text-[#C5B69C]">/</span> ');
 
       // รหัส สถานะ ชื่อไทย-อังกฤษ
       document.getElementById('detailCode').textContent = item.code;
       const badge = document.getElementById('detailStatusBadge');
       if (item.isCustom) {
         badge.textContent = 'รายการที่เพิ่มเอง';
-        badge.className = 'text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-[#C5A46D]/15 text-[#7A5D2E] border border-[#C5A46D]/40';
+        badge.className = 'text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-[#C5A46D]/20 text-[#7A5D2E] border border-[#DFD2B8]';
       } else {
         badge.textContent = 'มาตรฐานตั้งต้น VANA SOM';
-        badge.className = 'text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-[#F4EDE0] text-[#5C4B32] border border-[#DFD2B8]';
+        badge.className = 'text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-[#F1E9DA] text-[#6B5B45] border border-[#DFD2B8]';
       }
 
       document.getElementById('detailNameTh').textContent = item.nameTh;
@@ -2111,8 +2178,12 @@
       autoExpandMatchingBranches([newItem]);
       closeItemModal();
       refreshAllUI();
-      showToast(editOriginal ? `อัปเดตรายการ ${code} เรียบร้อยแล้ว` : `เพิ่มวัสดุ ${code} เรียบร้อยแล้ว`, 'success');
-      maybeAutoPush();
+      if (hasWriteEndpoint()) {
+        showToast(editOriginal ? `อัปเดต ${code} แล้ว — กำลังส่งขึ้น Google Sheets...` : `เพิ่ม ${code} แล้ว — กำลังส่งขึ้น Google Sheets...`, 'success');
+        maybeAutoPushItem('upsert', newItem);
+      } else {
+        showToast(`บันทึก ${code} ไว้ในเครื่องนี้แล้ว (ยังไม่ได้เชื่อมต่อตัวเขียนกลับ Google Sheets)`, 'success');
+      }
     }
 
     function confirmDeleteItem(code) {
@@ -2123,8 +2194,26 @@
           customItems = customItems.filter(i => i.code !== code);
           saveCustomItems();
           refreshAllUI();
-          showToast(`ลบรายการ ${code} แล้ว`, 'success');
-          maybeAutoPush();
+          if (hasWriteEndpoint()) {
+            showToast(`ลบ ${code} แล้ว — กำลังอัปเดตใน Google Sheets...`, 'success');
+            maybeAutoPushItem('delete', { code });
+          } else {
+            showToast(`ลบรายการ ${code} ออกจากเครื่องนี้แล้ว`, 'success');
+          }
+        }
+      );
+    }
+
+    function openConfirmClearCustom() {
+      if (customItems.length === 0) return;
+      openConfirmModal(
+        'ล้างรายการที่เพิ่มเองในเครื่องนี้',
+        `ต้องการล้างรายการที่เพิ่มเองทั้งหมด ${customItems.length} รายการออกจากเบราว์เซอร์นี้ใช่หรือไม่? (ข้อมูลใน Google Sheets จะไม่ถูกลบ)`,
+        () => {
+          customItems = [];
+          saveCustomItems();
+          refreshAllUI();
+          showToast('ล้างรายการที่เพิ่มเองในเครื่องนี้แล้ว', 'success');
         }
       );
     }
@@ -2133,7 +2222,7 @@
     // =========================================================================
     // 9. เชื่อมต่อ Google Sheets (Two-Way Sync v2.0 + เชื่อมครบทั้ง 14 ไฟล์ในโฟลเดอร์)
     // =========================================================================
-    const GAS_CODE_TEMPLATE = "/**\n * =========================================================================\n * VANA SOM — BIM Keynote Hub (All-in-One Folder Web App & Two-Way Sync)\n * =========================================================================\n * เวอร์ชัน: 2.0 (เชื่อมครบทั้ง 14 ไฟล์ในโฟลเดอร์ Google Drive เดียวกัน)\n * - ค้นหาไฟล์อัตโนมัติในโฟลเดอร์เดียวกัน (หรือใช้ FOLDER_ID_DEFAULT เป็น Fallback)\n * - รองรับเลือกเวอร์ชัน: 'auto' (ใช้ _V2 ถ้ามี, สาขา A ใช้ไฟล์หลัก), 'v2', 'v1'\n * - อ่านได้ทุกโครงสร้างแท็บจริง: Keynote_Export, WebApp_Sync_Data, แท็บหมวดย่อย\n * - เขียนกลับครบทั้ง: WebApp_Sync_Data + Keynote_Export (รายสาขา) + 00_MASTER Revit_Keynote_Export\n * - รองรับรันเป็น Web App (doGet / doPost) ทั้งแบบฝังและแบบเรียกผ่าน API URL\n */\n\nconst FOLDER_ID_DEFAULT = '1926UiVt7rVO0bFfCPd7BPahl8PjfMYJA';\nconst MASTER_SHEET_ID_DEFAULT = '1rlOF9-HIFEOsaRWLskjm0fMUJqBBPC9X_hO53sZgfd4';\n\nconst DEFAULT_SHEET_IDS_V1 = {\n  G: '1sLXVLnTpQU_bnqM9bLT7QvalmoXxUgkJ3fzYHw5H--Y',\n  A: '1v_4eOAjRBiMBJM-1Nf8N64hEagPpmmyDnYvAK5uzXt8',\n  S: '1yPrUaFMrQ74qkgf8bk9JX-hsBUk70Wt73pY7TE8DMm0',\n  E: '1o6X8bnFKjlvrlzhV_V63j4ZVRSkCnQnMgsIzZ1tDSVY',\n  P: '13tYHSYJReDJwAdPbxYAgHbJv23kk4KLMr60dC52lGaI',\n  M: '1qQI0ZYLJ_DMpI_DNHWRi84ZxCP1bg5HklCioIiuiSZo',\n  L: '1bZWXBuCmV4XkxLHW5ohCh1RfdyMmffL_m9qOv9l2vB0'\n};\n\nconst DEFAULT_SHEET_IDS_V2 = {\n  G: '13vKUPK3n94JFJoEX9Sf2TTd9uCYkPfQmERPM5mk7f14',\n  A: '', // ยังไม่มีไฟล์ V2 — โหมด auto จะใช้ไฟล์หลักอัตโนมัติ\n  S: '1FErSpq_BLwAqyHv9Q9gp8HfMEN8ZurgMVlxPxl1TO2M',\n  E: '1-jGBm5h9EcU9cHnUTfyz0Qz1oQPM-IDtR77EKBIjRw4',\n  P: '1J2t74uWwNeT0lrcfrUDNsIVtE7z1aJAtXaH2dP1sKWM',\n  M: '1Y3dgMeQcErO4zi14QPlrBdm0DcXogX6A-aAtzCdX-V8',\n  L: '1lVdzA3Q9ZO0x6lZ1zmTzumnILb9BCiMzPN5puGMeLfI'\n};\n\nconst FILE_PREFIXES = {\n  G: '01_G_',\n  A: '02_A_',\n  S: '03_S_',\n  E: '04_E_',\n  P: '05_P_',\n  M: '06_M_',\n  L: '07_L_'\n};\n\nconst DISC_ORDER = ['G', 'A', 'S', 'E', 'P', 'M', 'L'];\nconst SYNC_TAB_NAME = 'WebApp_Sync_Data';\nconst EXPORT_TAB_NAME = 'Keynote_Export';\nconst MASTER_EXPORT_TAB_NAME = 'Revit_Keynote_Export';\n\n/**\n * คืนค่าโฟลเดอร์กลาง + ID ของไฟล์ Master และไฟล์แยก 7 สาขา\n * (auto-discover ในโฟลเดอร์ก่อน ถ้าไม่พบใช้ ID ค่าเริ่มต้น)\n */\nfunction resolveFolderAndSheets(preferredVersion) {\n  const mode = (preferredVersion || 'auto').toLowerCase();\n  const discoveredV1 = {};\n  const discoveredV2 = {};\n  let masterId = MASTER_SHEET_ID_DEFAULT;\n  let folderId = FOLDER_ID_DEFAULT;\n\n  try {\n    let folder = null;\n    try {\n      const activeSs = SpreadsheetApp.getActiveSpreadsheet();\n      if (activeSs) {\n        const parents = DriveApp.getFileById(activeSs.getId()).getParents();\n        if (parents.hasNext()) {\n          folder = parents.next();\n          folderId = folder.getId();\n        }\n      }\n    } catch (e) {\n      // ไม่ได้รันแบบ bound script\n    }\n    if (!folder && FOLDER_ID_DEFAULT) {\n      folder = DriveApp.getFolderById(FOLDER_ID_DEFAULT);\n    }\n\n    if (folder) {\n      const files = folder.getFilesByType(MimeType.GOOGLE_SHEETS);\n      while (files.hasNext()) {\n        const f = files.next();\n        const name = f.getName();\n        const fid = f.getId();\n        if (name.indexOf('00_MASTER') === 0) {\n          masterId = fid;\n          continue;\n        }\n        DISC_ORDER.forEach(function (disc) {\n          if (name.indexOf(FILE_PREFIXES[disc]) === 0) {\n            if (name.toUpperCase().indexOf('_V2') !== -1) {\n              discoveredV2[disc] = { id: fid, name: name, version: 'V2' };\n            } else {\n              discoveredV1[disc] = { id: fid, name: name, version: 'V1' };\n            }\n          }\n        });\n      }\n    }\n  } catch (err) {\n    // Fallback ไปใช้ DEFAULT_SHEET_IDS_* ด้านล่าง\n  }\n\n  const sheets = {};\n  DISC_ORDER.forEach(function (disc) {\n    const v2 = discoveredV2[disc] || (DEFAULT_SHEET_IDS_V2[disc] ? { id: DEFAULT_SHEET_IDS_V2[disc], name: FILE_PREFIXES[disc] + 'V2', version: 'V2' } : null);\n    const v1 = discoveredV1[disc] || (DEFAULT_SHEET_IDS_V1[disc] ? { id: DEFAULT_SHEET_IDS_V1[disc], name: FILE_PREFIXES[disc] + 'Keynote', version: 'V1' } : null);\n\n    if (mode === 'v1') {\n      sheets[disc] = v1 || v2;\n    } else if (mode === 'v2') {\n      sheets[disc] = v2 || v1;\n    } else {\n      // auto: เลือก V2 ก่อนเสมอ (ถ้าไม่มี เช่น 02_A จะใช้ V1 อัตโนมัติ)\n      sheets[disc] = v2 || v1;\n    }\n  });\n\n  return {\n    folderId: folderId,\n    folderUrl: 'https://drive.google.com/drive/folders/' + folderId,\n    masterId: masterId,\n    masterUrl: 'https://docs.google.com/spreadsheets/d/' + masterId + '/edit',\n    version: mode,\n    sheets: sheets\n  };\n}\n\n/**\n * แยกข้อความ 2 ภาษา รองรับทั้ง \"ไทย / English\" และ \"ไทย (English)\"\n */\nfunction splitBilingualText(text) {\n  const raw = String(text || '').trim();\n  if (!raw) return { th: '', en: '' };\n  if (raw.indexOf(' / ') !== -1) {\n    const parts = raw.split(' / ');\n    return { th: parts[0].trim(), en: parts.slice(1).join(' / ').trim() };\n  }\n  const m = raw.match(/^(.*?)\\s*\\(([^()]*[A-Za-z][^()]*)\\)\\s*$/);\n  if (m) {\n    return { th: m[1].trim(), en: m[2].trim() };\n  }\n  return { th: raw, en: '' };\n}\n\n/**\n * แปลงรหัสเป็น { disc, subcat, zone, series }\n */\nfunction parseCodeMeta(code, fallbackDisc) {\n  const clean = String(code || '').trim().toUpperCase();\n  const m = clean.match(/^([A-Z])-([A-Z]{2})([123])?-(\\d{3})$/);\n  if (m) {\n    const num = parseInt(m[4], 10);\n    return {\n      code: clean,\n      disc: m[1],\n      subcat: m[1] + '-' + m[2],\n      zone: m[3] || '',\n      series: num === 0 ? 0 : (Math.floor(num / 100) * 100 || 100)\n    };\n  }\n  return {\n    code: clean,\n    disc: fallbackDisc || clean.charAt(0) || 'A',\n    subcat: '',\n    zone: '',\n    series: 100\n  };\n}\n\n/**\n * อ่านข้อมูลจากแท็บเดียว รองรับทั้ง Schema A (Key Value / Keynote Text / Parent Key)\n * และ Schema B (รหัส / ไทย / อังกฤษ)\n */\nfunction readRowsFlexible(sheet, fallbackDisc) {\n  if (!sheet) return [];\n  const values = sheet.getDataRange().getValues();\n  if (values.length < 2) return [];\n\n  const header = values[0].map(function (h) { return String(h || '').trim().toLowerCase(); });\n  const isBilingualCols = (header[0].indexOf('รหัส') !== -1) ||\n    (header[1] && header[1].indexOf('ไทย') !== -1) ||\n    (header[2] && header[2].indexOf('อังกฤษ') !== -1);\n\n  const out = [];\n  for (let i = 1; i < values.length; i++) {\n    const row = values[i];\n    const code = String(row[0] || '').trim().toUpperCase();\n    if (!code || code.indexOf('-') === -1) continue;\n\n    // ข้ามแถวหัวหมวด/หัวโซน (-000) ไม่ให้ไปปนเป็นวัสดุจริง แต่เก็บ Series 100+ ทั้งหมด\n    const meta = parseCodeMeta(code, fallbackDisc);\n    let nameTh = '';\n    let nameEn = '';\n    let spec = '';\n\n    if (isBilingualCols) {\n      nameTh = String(row[1] || '').trim();\n      nameEn = String(row[2] || '').trim();\n      spec = String(row[3] || '').trim();\n    } else {\n      const split = splitBilingualText(row[1]);\n      nameTh = split.th;\n      nameEn = split.en;\n      // คอลัมน์ C มักเป็น Parent Key (เช่น S-FD-100) ไม่ใช่ spec\n      if (row[3] && header[3] && header[3].indexOf('spec') !== -1) {\n        spec = String(row[3]).trim();\n      }\n    }\n\n    if (!nameTh && !nameEn) continue;\n    // เก็บเฉพาะรายการที่มีเลขท้าย > 0 (หรือข้ามแถวโซน -000)\n    if (/-000$/.test(code)) continue;\n\n    out.push({\n      code: meta.code,\n      disc: meta.disc,\n      subcat: meta.subcat,\n      zone: meta.zone,\n      series: meta.series || 100,\n      nameTh: nameTh || nameEn,\n      nameEn: nameEn,\n      spec: spec,\n      updatedAt: '',\n      isCustom: true,\n      sourceTab: sheet.getName()\n    });\n  }\n  return out;\n}\n\n/**\n * อ่านข้อมูลแบบ structured จากแท็บ WebApp_Sync_Data\n */\nfunction readStructuredSyncTab(ss, fallbackDisc) {\n  const sheet = ss.getSheetByName(SYNC_TAB_NAME);\n  if (!sheet) return [];\n  const values = sheet.getDataRange().getValues();\n  if (values.length < 2) return [];\n  const out = [];\n  for (let i = 1; i < values.length; i++) {\n    const row = values[i];\n    const code = String(row[0] || '').trim().toUpperCase();\n    if (!code) continue;\n    const meta = parseCodeMeta(code, fallbackDisc);\n    out.push({\n      code: meta.code,\n      disc: String(row[1] || meta.disc || '').trim().toUpperCase(),\n      subcat: String(row[2] || meta.subcat || '').trim().toUpperCase(),\n      zone: String(row[3] || meta.zone || '').trim(),\n      series: Number(row[4]) || meta.series || 100,\n      nameTh: String(row[5] || '').trim(),\n      nameEn: String(row[6] || '').trim(),\n      spec: String(row[7] || '').trim(),\n      updatedAt: String(row[8] || '').trim(),\n      isCustom: true,\n      sourceTab: SYNC_TAB_NAME\n    });\n  }\n  return out;\n}\n\n/**\n * คำนวณ Parent Key มาตรฐาน Revit จากรหัส\n */\nfunction computeParentKey(item) {\n  const code = String(item.code || '').toUpperCase();\n  const m = code.match(/^([A-Z])-([A-Z]{2})([123])?-(\\d{3})$/);\n  if (!m) return item.subcat || item.disc || '';\n  const prefix = m[1] + '-' + m[2] + (m[3] || '');\n  const num = parseInt(m[4], 10);\n  if (num === 0) return m[1] + '-' + m[2];\n  if (num % 100 === 0) return prefix + '-000';\n  const series = Math.floor(num / 100) * 100;\n  return prefix + '-' + String(series).padStart(3, '0');\n}\n\n/**\n * ดึงข้อมูลจากทั้ง 7 สาขาในโฟลเดอร์ Google Drive\n */\nfunction pullItemsFromDriveFolder(preferredVersion) {\n  const resolved = resolveFolderAndSheets(preferredVersion);\n  const merged = {};\n  const sources = [];\n\n  DISC_ORDER.forEach(function (disc) {\n    const info = resolved.sheets[disc];\n    if (!info || !info.id) {\n      sources.push({ disc: disc, name: '-', id: '', url: '', version: '-', rowCount: 0, tabUsed: 'missing' });\n      return;\n    }\n\n    try {\n      const ss = SpreadsheetApp.openById(info.id);\n      const exportSheet = ss.getSheetByName(EXPORT_TAB_NAME);\n      const syncItems = readStructuredSyncTab(ss, disc);\n      const exportItems = exportSheet ? readRowsFlexible(exportSheet, disc) : [];\n\n      // รวมข้อมูลโดยให้ WebApp_Sync_Data ทับรายละเอียด (spec/updatedAt) ถ้ามีรหัสเดียวกัน\n      const discMap = {};\n      exportItems.forEach(function (it) { discMap[it.code] = it; });\n      syncItems.forEach(function (it) {\n        if (discMap[it.code]) {\n          discMap[it.code] = Object.assign({}, discMap[it.code], it);\n        } else {\n          discMap[it.code] = it;\n        }\n      });\n\n      let count = Object.keys(discMap).length;\n      let tabUsed = exportItems.length > 0 && syncItems.length > 0\n        ? (EXPORT_TAB_NAME + ' + ' + SYNC_TAB_NAME)\n        : (exportItems.length > 0 ? EXPORT_TAB_NAME : (syncItems.length > 0 ? SYNC_TAB_NAME : 'none'));\n\n      // ถ้า Keynote_Export และ WebApp_Sync_Data ยังว่าง ให้กวาดแท็บหมวดย่อยทั้งหมด\n      if (count === 0) {\n        const allTabs = ss.getSheets();\n        const usedTabs = [];\n        allTabs.forEach(function (sh) {\n          const tn = sh.getName();\n          if (tn === EXPORT_TAB_NAME || tn === SYNC_TAB_NAME) return;\n          const rows = readRowsFlexible(sh, disc);\n          if (rows.length > 0) {\n            usedTabs.push(tn);\n            rows.forEach(function (it) { discMap[it.code] = it; });\n          }\n        });\n        count = Object.keys(discMap).length;\n        tabUsed = usedTabs.length ? usedTabs.join(', ') : 'empty';\n      }\n\n      Object.keys(discMap).forEach(function (k) { merged[k] = discMap[k]; });\n      sources.push({\n        disc: disc,\n        name: ss.getName(),\n        id: info.id,\n        url: 'https://docs.google.com/spreadsheets/d/' + info.id + '/edit',\n        version: info.version,\n        rowCount: count,\n        tabUsed: tabUsed\n      });\n    } catch (err) {\n      sources.push({\n        disc: disc,\n        name: info.name,\n        id: info.id,\n        url: 'https://docs.google.com/spreadsheets/d/' + info.id + '/edit',\n        version: info.version,\n        rowCount: 0,\n        tabUsed: 'error: ' + err.message\n      });\n    }\n  });\n\n  const items = Object.keys(merged).sort().map(function (k) { return merged[k]; });\n  return {\n    status: 'ok',\n    version: resolved.version,\n    folderId: resolved.folderId,\n    folderUrl: resolved.folderUrl,\n    masterId: resolved.masterId,\n    masterUrl: resolved.masterUrl,\n    sources: sources,\n    count: items.length,\n    items: items,\n    updatedAt: new Date().toISOString()\n  };\n}\n\n/**\n * บันทึกข้อมูลจากเว็บแอปกลับลงไฟล์ชีตทั้ง 7 สาขา + อัปเดต 00_MASTER Revit_Keynote_Export\n */\nfunction pushItemsToDriveFolder(items, preferredVersion) {\n  const list = Array.isArray(items) ? items : [];\n  const resolved = resolveFolderAndSheets(preferredVersion);\n  const grouped = {};\n  DISC_ORDER.forEach(function (d) { grouped[d] = []; });\n\n  list.forEach(function (raw) {\n    if (!raw || !raw.code) return;\n    const meta = parseCodeMeta(raw.code, raw.disc);\n    const d = DISC_ORDER.indexOf(meta.disc) !== -1 ? meta.disc : 'A';\n    grouped[d].push({\n      code: meta.code,\n      disc: d,\n      subcat: String(raw.subcat || meta.subcat || '').toUpperCase(),\n      zone: String(raw.zone || meta.zone || ''),\n      series: Number(raw.series) || meta.series || 100,\n      nameTh: String(raw.nameTh || '').trim(),\n      nameEn: String(raw.nameEn || '').trim(),\n      spec: String(raw.spec || '').trim(),\n      updatedAt: String(raw.updatedAt || new Date().toISOString())\n    });\n  });\n\n  let writtenSheets = 0;\n  let writtenRows = 0;\n  const masterRows = [['Key Value', 'Keynote Text', 'Parent Key']];\n\n  DISC_ORDER.forEach(function (disc) {\n    const discItems = grouped[disc].sort(function (a, b) { return a.code.localeCompare(b.code); });\n    if (discItems.length === 0) return;\n\n    const info = resolved.sheets[disc];\n    if (!info || !info.id) return;\n\n    try {\n      const ss = SpreadsheetApp.openById(info.id);\n\n      // 1) อัปเดตแท็บ WebApp_Sync_Data (metadata ครบถ้วน)\n      let syncSheet = ss.getSheetByName(SYNC_TAB_NAME);\n      if (!syncSheet) syncSheet = ss.insertSheet(SYNC_TAB_NAME);\n      syncSheet.clearContents();\n      const syncRows = [['code', 'disc', 'subcat', 'zone', 'series', 'nameTh', 'nameEn', 'spec', 'updatedAt']];\n      discItems.forEach(function (it) {\n        syncRows.push([it.code, it.disc, it.subcat, it.zone, it.series, it.nameTh, it.nameEn, it.spec, it.updatedAt]);\n      });\n      syncSheet.getRange(1, 1, syncRows.length, 9).setValues(syncRows);\n\n      // 2) อัปเดตแท็บ Keynote_Export (Revit 3 คอลัมน์)\n      let expSheet = ss.getSheetByName(EXPORT_TAB_NAME);\n      if (!expSheet) expSheet = ss.insertSheet(EXPORT_TAB_NAME);\n      const existingHeader = expSheet.getLastRow() >= 1\n        ? expSheet.getRange(1, 1, 1, 3).getValues()[0]\n        : ['Key Value', 'Keynote Text', 'Parent Key'];\n      const h0 = String(existingHeader[0] || '').trim() || 'Key Value';\n      const h1 = String(existingHeader[1] || '').trim() || 'Keynote Text';\n      const h2 = String(existingHeader[2] || '').trim() || 'Parent Key';\n      const useSlash = (h1.toLowerCase().indexOf('description') !== -1);\n\n      const expRows = [[h0, h1, h2]];\n      discItems.forEach(function (it) {\n        const text = it.nameEn\n          ? (useSlash ? (it.nameTh + ' / ' + it.nameEn) : (it.nameTh + ' (' + it.nameEn + ')'))\n          : it.nameTh;\n        const parentKey = computeParentKey(it);\n        expRows.push([it.code, text, parentKey]);\n        masterRows.push([it.code, it.nameEn ? (it.nameTh + ' (' + it.nameEn + ')') : it.nameTh, parentKey]);\n      });\n\n      expSheet.clearContents();\n      expSheet.getRange(1, 1, expRows.length, 3).setValues(expRows);\n\n      writtenSheets++;\n      writtenRows += discItems.length;\n    } catch (err) {\n      // ข้ามไฟล์ที่สิทธิ์ไม่พอแล้วดำเนินการสาขาถัดไป\n    }\n  });\n\n  // 3) อัปเดตรวมลง 00_MASTER_BIM_Keynote_Hub -> Revit_Keynote_Export\n  let masterUpdated = false;\n  if (resolved.masterId && masterRows.length > 1) {\n    try {\n      const masterSs = SpreadsheetApp.openById(resolved.masterId);\n      let mSheet = masterSs.getSheetByName(MASTER_EXPORT_TAB_NAME);\n      if (!mSheet) mSheet = masterSs.insertSheet(MASTER_EXPORT_TAB_NAME);\n      mSheet.clearContents();\n      mSheet.getRange(1, 1, masterRows.length, 3).setValues(masterRows);\n      masterUpdated = true;\n    } catch (err) {\n      masterUpdated = false;\n    }\n  }\n\n  return {\n    status: 'ok',\n    writtenSheets: writtenSheets,\n    writtenRows: writtenRows,\n    masterUpdated: masterUpdated,\n    masterUrl: resolved.masterUrl,\n    version: resolved.version,\n    updatedAt: new Date().toISOString()\n  };\n}\n\n/**\n * Web App GET Handler\n * - ไม่มี action: แสดงหน้าเว็บแอป index.html\n * - ?action=pull&version=auto|v2|v1 : ส่ง JSON กลับไปให้เว็บแอป\n */\nfunction doGet(e) {\n  const params = (e && e.parameter) || {};\n  if (params.action === 'pull') {\n    const result = pullItemsFromDriveFolder(params.version || 'auto');\n    return ContentService\n      .createTextOutput(JSON.stringify(result))\n      .setMimeType(ContentService.MimeType.JSON);\n  }\n\n  return HtmlService\n    .createHtmlOutputFromFile('index')\n    .setTitle('VANA SOM — BIM Keynote Explorer & Material Manager')\n    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);\n}\n\n/**\n * Web App POST Handler (Push ข้อมูลกลับขึ้น Google Sheets)\n */\nfunction doPost(e) {\n  try {\n    const payload = JSON.parse((e && e.postData && e.postData.contents) || '{}');\n    const result = pushItemsToDriveFolder(payload.items || [], payload.version || 'auto');\n    return ContentService\n      .createTextOutput(JSON.stringify(result))\n      .setMimeType(ContentService.MimeType.JSON);\n  } catch (err) {\n    return ContentService\n      .createTextOutput(JSON.stringify({ status: 'error', message: err.message }))\n      .setMimeType(ContentService.MimeType.JSON);\n  }\n}\n";
+    const GAS_CODE_TEMPLATE = "/**\n * =========================================================================\n * VANA SOM — BIM Keynote Hub (Two-Way Sync Bridge v4.3 — 8 Disciplines A:H)\n * =========================================================================\n * อัปเกรด v4.3:\n * - รองรับครบทั้ง 8 สาขา (01_G ถึง 08_I_Interior_Keynote)\n * - เขียนข้อมูลกลับลง \"แท็บหมวดย่อย\" (คอลัมน์ A:H) โดยตรง — ไม่ไปทับสูตร =LET(...) ใน Keynote_Export!\n * - รองรับทั้ง:\n *   1) GET  ?action=pull              -> ดึงข้อมูลล่าสุดครบ 8 สาขา + ชื่อ Series (-X00)\n *   2) POST {action:'upsert', item}   -> เพิ่ม/แก้ไขรายตัวแบบเร็วทันทีลงแท็บหมวดย่อย\n *   3) POST {action:'delete', code}   -> ล้างข้อมูลคอลัมน์ B:H ของรหัสนั้นในแท็บหมวดย่อย (คงรหัส A ไว้)\n *   4) POST {action:'push', items:[]} -> ส่งข้อมูลชุดใหญ่ขึ้นแท็บหมวดย่อยครบทุกสาขา\n */\n\nconst FOLDER_ID_DEFAULT = '1926UiVt7rVO0bFfCPd7BPahl8PjfMYJA';\nconst MASTER_SHEET_ID_DEFAULT = '1rlOF9-HIFEOsaRWLskjm0fMUJqBBPC9X_hO53sZgfd4';\n\nconst SHEET_IDS_V4 = {\n  G: '1sLXVLnTpQU_bnqM9bLT7QvalmoXxUgkJ3fzYHw5H--Y',\n  A: '1v_4eOAjRBiMBJM-1Nf8N64hEagPpmmyDnYvAK5uzXt8',\n  S: '1yPrUaFMrQ74qkgf8bk9JX-hsBUk70Wt73pY7TE8DMm0',\n  E: '1o6X8bnFKjlvrlzhV_V63j4ZVRSkCnQnMgsIzZ1tDSVY',\n  P: '13tYHSYJReDJwAdPbxYAgHbJv23kk4KLMr60dC52lGaI',\n  M: '1qQI0ZYLJ_DMpI_DNHWRi84ZxCP1bg5HklCioIiuiSZo',\n  L: '1bZWXBuCmV4XkxLHW5ohCh1RfdyMmffL_m9qOv9l2vB0',\n  I: '16z9FyXYCDS4IBHWziO1ksFxWKu52lYZ8Pw4Ajw8oDVE'\n};\n\nconst DISC_ORDER = ['G', 'A', 'S', 'E', 'P', 'M', 'L', 'I'];\nconst EXPORT_TAB_NAME = 'Keynote_Export';\n\nfunction splitBilingualText(text) {\n  const raw = String(text || '').trim();\n  if (!raw) return { th: '', en: '' };\n  if (raw.slice(-1) === ')') {\n    let depth = 0;\n    for (let i = raw.length - 1; i >= 0; i--) {\n      const ch = raw.charAt(i);\n      if (ch === ')') depth++;\n      else if (ch === '(') {\n        depth--;\n        if (depth === 0) {\n          const inside = raw.slice(i + 1, raw.length - 1).trim();\n          if (/[A-Za-z]/.test(inside) && i > 0) {\n            return { th: raw.slice(0, i).trim(), en: inside };\n          }\n          break;\n        }\n      }\n    }\n  }\n  if (raw.indexOf(' / ') !== -1) {\n    const parts = raw.split(' / ');\n    return { th: parts[0].trim(), en: parts.slice(1).join(' / ').trim() };\n  }\n  return { th: raw, en: '' };\n}\n\nfunction parseCodeMeta(code, fallbackDisc) {\n  const clean = String(code || '').trim().toUpperCase();\n  const m = clean.match(/^([A-Z])-([A-Z]{2})([123])?-(\\d{3})$/);\n  if (m) {\n    const num = parseInt(m[4], 10);\n    return {\n      code: clean,\n      disc: m[1],\n      subcat: m[1] + '-' + m[2],\n      zone: m[3] || '',\n      series: num === 0 ? 0 : (Math.floor(num / 100) * 100 || 100)\n    };\n  }\n  return {\n    code: clean,\n    disc: fallbackDisc || clean.charAt(0) || 'A',\n    subcat: '',\n    zone: '',\n    series: 100\n  };\n}\n\nfunction findSubcatSheet(ss, subcat) {\n  const sheets = ss.getSheets();\n  const prefix = String(subcat || '').toUpperCase() + '_';\n  for (let i = 0; i < sheets.length; i++) {\n    const name = sheets[i].getName();\n    if (name.toUpperCase().indexOf(prefix) === 0 || name.toUpperCase() === String(subcat || '').toUpperCase()) {\n      return sheets[i];\n    }\n  }\n  return null;\n}\n\nfunction pullItemsFromDriveFolder() {\n  const items = [];\n  const seriesTitles = {};\n  const sources = [];\n\n  DISC_ORDER.forEach(function (disc) {\n    const sid = SHEET_IDS_V4[disc];\n    const url = 'https://docs.google.com/spreadsheets/d/' + sid + '/edit';\n    try {\n      const ss = SpreadsheetApp.openById(sid);\n      const exp = ss.getSheetByName(EXPORT_TAB_NAME);\n      if (!exp) {\n        sources.push({ disc: disc, name: ss.getName(), id: sid, url: url, version: 'ไม่พบแท็บ', rowCount: 0, ok: false });\n        return;\n      }\n      const values = exp.getDataRange().getValues();\n      let count = 0;\n      for (let i = 1; i < values.length; i++) {\n        const r = values[i];\n        const code = String(r[0] || '').trim().toUpperCase();\n        if (!code || code.indexOf('-') === -1 || /-000$/.test(code)) continue;\n        const sp = splitBilingualText(r[1]);\n        const nameTh = sp.th;\n        const nameEn = sp.en;\n        if (!nameTh && !nameEn) continue;\n\n        const m = code.match(/-(\\d{3})$/);\n        if (m && parseInt(m[1], 10) % 100 === 0) {\n          seriesTitles[code] = { th: nameTh || nameEn, en: nameEn };\n          continue;\n        }\n        const meta = parseCodeMeta(code, disc);\n        items.push({\n          code: meta.code,\n          disc: meta.disc,\n          subcat: meta.subcat,\n          zone: meta.zone,\n          series: meta.series,\n          nameTh: nameTh || nameEn,\n          nameEn: nameEn,\n          brand: String(r[3] || '').trim(),\n          model: String(r[4] || '').trim(),\n          spec: String(r[5] || '').trim(),\n          unit: String(r[6] || '').trim(),\n          price: String(r[7] || '').trim(),\n          isCustom: false\n        });\n        count++;\n      }\n      sources.push({ disc: disc, name: ss.getName(), id: sid, url: url, version: 'ซิงก์ 2 ทาง', rowCount: count, ok: true });\n    } catch (err) {\n      sources.push({ disc: disc, name: disc, id: sid, url: url, version: 'ผิดพลาด', rowCount: 0, ok: false, error: err.message });\n    }\n  });\n\n  return {\n    status: 'ok',\n    mode: 'gas_two_way_v4',\n    folderUrl: 'https://drive.google.com/drive/folders/' + FOLDER_ID_DEFAULT,\n    masterUrl: 'https://docs.google.com/spreadsheets/d/' + MASTER_SHEET_ID_DEFAULT + '/edit',\n    sources: sources,\n    seriesTitles: seriesTitles,\n    count: items.length,\n    items: items,\n    updatedAt: new Date().toISOString()\n  };\n}\n\nfunction upsertItemsToSubcatTabs(itemList) {\n  const list = Array.isArray(itemList) ? itemList : [];\n  const byDisc = {};\n  list.forEach(function (raw) {\n    if (!raw || !raw.code) return;\n    const meta = parseCodeMeta(raw.code, raw.disc);\n    if (!SHEET_IDS_V4[meta.disc]) return;\n    if (!byDisc[meta.disc]) byDisc[meta.disc] = [];\n    byDisc[meta.disc].push({\n      code: meta.code,\n      disc: meta.disc,\n      subcat: String(raw.subcat || meta.subcat).toUpperCase(),\n      nameTh: String(raw.nameTh || '').trim(),\n      nameEn: String(raw.nameEn || '').trim(),\n      brand: String(raw.brand || '').trim(),\n      model: String(raw.model || '').trim(),\n      spec: String(raw.spec || '').trim(),\n      unit: String(raw.unit || '').trim(),\n      price: String(raw.price || '').trim()\n    });\n  });\n\n  let writtenSheets = 0;\n  let writtenRows = 0;\n  const errors = [];\n\n  Object.keys(byDisc).forEach(function (disc) {\n    try {\n      const ss = SpreadsheetApp.openById(SHEET_IDS_V4[disc]);\n      const bySub = {};\n      byDisc[disc].forEach(function (it) {\n        if (!bySub[it.subcat]) bySub[it.subcat] = [];\n        bySub[it.subcat].push(it);\n      });\n\n      Object.keys(bySub).forEach(function (subcat) {\n        const sh = findSubcatSheet(ss, subcat);\n        if (!sh) {\n          errors.push('ไม่พบแท็บหมวดย่อย ' + subcat + ' ในสาขา ' + disc);\n          return;\n        }\n        const lastRow = Math.max(sh.getLastRow(), 1);\n        const colA = sh.getRange(1, 1, lastRow, 1).getValues();\n        const rowIndexMap = {};\n        for (let i = 1; i < colA.length; i++) {\n          const k = String(colA[i][0] || '').trim().toUpperCase();\n          if (k) rowIndexMap[k] = i + 1;\n        }\n\n        const toAppend = [];\n        bySub[subcat].forEach(function (it) {\n          const rowVals = [it.code, it.nameTh, it.nameEn, it.brand, it.model, it.spec, it.unit, it.price];\n          if (rowIndexMap[it.code]) {\n            sh.getRange(rowIndexMap[it.code], 1, 1, 8).setValues([rowVals]);\n          } else {\n            toAppend.push(rowVals);\n          }\n          writtenRows++;\n        });\n        if (toAppend.length > 0) {\n          sh.getRange(sh.getLastRow() + 1, 1, toAppend.length, 8).setValues(toAppend);\n        }\n      });\n      writtenSheets++;\n    } catch (err) {\n      errors.push(disc + ': ' + err.message);\n    }\n  });\n\n  return {\n    status: errors.length === 0 || writtenRows > 0 ? 'ok' : 'error',\n    writtenSheets: writtenSheets,\n    writtenRows: writtenRows,\n    errors: errors,\n    updatedAt: new Date().toISOString()\n  };\n}\n\nfunction clearCodeInSubcatTab(code) {\n  const meta = parseCodeMeta(code, '');\n  if (!SHEET_IDS_V4[meta.disc]) return { status: 'error', message: 'ไม่พบสาขาของรหัส ' + code };\n  const ss = SpreadsheetApp.openById(SHEET_IDS_V4[meta.disc]);\n  const sh = findSubcatSheet(ss, meta.subcat);\n  if (!sh) return { status: 'error', message: 'ไม่พบแท็บ ' + meta.subcat };\n  const colA = sh.getRange(1, 1, Math.max(sh.getLastRow(), 1), 1).getValues();\n  for (let i = 1; i < colA.length; i++) {\n    if (String(colA[i][0] || '').trim().toUpperCase() === meta.code) {\n      sh.getRange(i + 1, 2, 1, 7).clearContent();\n      return { status: 'ok', clearedCode: meta.code, updatedAt: new Date().toISOString() };\n    }\n  }\n  return { status: 'ok', clearedCode: meta.code, note: 'ไม่พบรหัสในชีต' };\n}\n\nfunction doGet(e) {\n  const params = (e && e.parameter) || {};\n  if (params.action === 'pull') {\n    return ContentService\n      .createTextOutput(JSON.stringify(pullItemsFromDriveFolder()))\n      .setMimeType(ContentService.MimeType.JSON);\n  }\n  return ContentService\n    .createTextOutput(JSON.stringify({ status: 'ok', service: 'VANA SOM BIM Keynote Two-Way API v4.3' }))\n    .setMimeType(ContentService.MimeType.JSON);\n}\n\nfunction doPost(e) {\n  try {\n    const payload = JSON.parse((e && e.postData && e.postData.contents) || '{}');\n    let result;\n    if (payload.action === 'upsert' && payload.item) {\n      result = upsertItemsToSubcatTabs([payload.item]);\n    } else if (payload.action === 'delete' && payload.code) {\n      result = clearCodeInSubcatTab(payload.code);\n    } else {\n      result = upsertItemsToSubcatTabs(payload.items || []);\n    }\n    return ContentService\n      .createTextOutput(JSON.stringify(result))\n      .setMimeType(ContentService.MimeType.JSON);\n  } catch (err) {\n    return ContentService\n      .createTextOutput(JSON.stringify({ status: 'error', message: err.message }))\n      .setMimeType(ContentService.MimeType.JSON);\n  }\n}\n";
 
 
     // === Direct Google Sheets Live Pull v4.0 (ครบทั้ง 8 สาขา + รายละเอียดสินค้า A:H + Offline Cache) ===
@@ -2174,10 +2263,7 @@
     function splitBilingualDirect(text) {
       const raw = String(text || '').trim();
       if (!raw) return { th: '', en: '' };
-      if (raw.includes(' / ')) {
-        const parts = raw.split(' / ');
-        return { th: parts[0].trim(), en: parts.slice(1).join(' / ').trim() };
-      }
+      // 1) เช็กวงเล็บภาษาอังกฤษปิดท้ายก่อนเสมอ เช่น "หินควอตซ์ (20 mm Engineered Quartz / Natural Marble Slab)"
       if (raw.endsWith(')')) {
         let depth = 0;
         for (let i = raw.length - 1; i >= 0; i--) {
@@ -2194,12 +2280,18 @@
           }
         }
       }
+      // 2) ถ้าไม่มีวงเล็บอังกฤษปิดท้าย ค่อยแยกด้วย " / "
+      if (raw.includes(' / ')) {
+        const parts = raw.split(' / ');
+        return { th: parts[0].trim(), en: parts.slice(1).join(' / ').trim() };
+      }
       return { th: raw, en: '' };
     }
 
     async function pullDirectFromPublicSheets() {
       const discs = ['G', 'A', 'S', 'E', 'P', 'M', 'L', 'I'];
       const merged = new Map();
+      const seriesTitles = {};
       const sources = [];
 
       await Promise.all(discs.map(async (disc) => {
@@ -2208,22 +2300,30 @@
         const sheetUrl = `https://docs.google.com/spreadsheets/d/${info.id}/edit`;
         const csvUrl = `https://docs.google.com/spreadsheets/d/${info.id}/gviz/tq?tqx=out:csv&sheet=Keynote_Export&_t=${Date.now()}`;
         try {
-          const res = await fetch(csvUrl, { method: 'GET' });
+          const res = await fetch(csvUrl, { method: 'GET', cache: 'no-store' });
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const csvText = await res.text();
+          if (csvText.trim().startsWith('<!DOCTYPE') || csvText.trim().startsWith('<html')) {
+            throw new Error('ชีตไม่ได้เปิดสิทธิ์อ่านผ่านลิงก์');
+          }
           const rows = parseCsvRows(csvText);
           let itemCount = 0;
           for (let i = 1; i < rows.length; i++) {
             const r = rows[i];
             const code = String(r[0] || '').trim().toUpperCase();
             if (!code || !code.includes('-') || /-000$/.test(code)) continue;
-            const numMatch = code.match(/-(\d{3})$/);
-            if (numMatch && parseInt(numMatch[1], 10) % 100 === 0) continue;
 
             const sp = splitBilingualDirect(r[1]);
             const nameTh = sp.th;
             const nameEn = sp.en;
             if (!nameTh && !nameEn) continue;
+
+            // เก็บชื่อหัวกลุ่มหลักร้อย (-100, -200, ..., -700, -800) จากชีตด้วย!
+            const numMatch = code.match(/-(\d{3})$/);
+            if (numMatch && parseInt(numMatch[1], 10) % 100 === 0) {
+              seriesTitles[code] = { th: nameTh || nameEn, en: nameEn };
+              continue;
+            }
 
             const brand = String(r[3] || '').trim();
             const model = String(r[4] || '').trim();
@@ -2234,9 +2334,9 @@
             merged.set(code, { code, disc, nameTh: nameTh || nameEn, nameEn, brand, model, spec, unit, price, isCustom: false });
             itemCount++;
           }
-          sources.push({ disc, name: info.name, id: info.id, url: sheetUrl, version: 'พร้อมซิงก์', rowCount: itemCount });
+          sources.push({ disc, name: info.name, id: info.id, url: sheetUrl, version: 'อ่านสด', rowCount: itemCount, ok: true });
         } catch (err) {
-          sources.push({ disc, name: info.name, id: info.id, url: sheetUrl, version: 'ออฟไลน์', rowCount: 0 });
+          sources.push({ disc, name: info.name, id: info.id, url: sheetUrl, version: 'ออฟไลน์', rowCount: 0, ok: false, error: err.message });
         }
       }));
 
@@ -2247,6 +2347,7 @@
         masterUrl: DEFAULT_MASTER_URL,
         folderUrl: DEFAULT_DRIVE_FOLDER_URL,
         sources,
+        seriesTitles,
         items: Array.from(merged.values())
       };
     }
@@ -2255,8 +2356,17 @@
       return Boolean(window.google && window.google.script && window.google.script.run);
     }
 
+    function getWriteEndpointUrl() {
+      const urlEl = document.getElementById('gasUrlInput');
+      return ((urlEl ? urlEl.value : '') || safeStorageGet(STORAGE_KEY_GAS_URL) || '').trim();
+    }
+
+    function hasWriteEndpoint() {
+      return isGasEmbedded() || Boolean(getWriteEndpointUrl());
+    }
+
     function hasSyncConnection() {
-      return true; // รองรับดึงข้อมูลสดตรงจาก Google Sheets ทั้ง 14 ไฟล์โดยไม่ต้องตั้งค่า Apps Script!
+      return true;
     }
 
     function getAutoPullEnabled() {
@@ -2273,11 +2383,40 @@
       return safeStorageGet(STORAGE_KEY_SHEET_VERSION) || 'v1';
     }
 
-    function onSheetVersionChange() {
-      const sel = document.getElementById('sheetVersionSelect');
-      if (!sel) return;
-      safeStorageSet(STORAGE_KEY_SHEET_VERSION, sel.value);
-      showToast(`สลับแหล่งข้อมูลเป็นโหมด ${sel.options[sel.selectedIndex].text}`, 'success');
+    function openSyncModal() {
+      updateSyncStatusUI();
+      const modal = document.getElementById('syncModal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeSyncModal() {
+      const modal = document.getElementById('syncModal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function switchSyncTab(tab) {
+      const cTab = document.getElementById('syncTabConnect');
+      const sTab = document.getElementById('syncTabScript');
+      const cBtn = document.getElementById('syncTabBtnConnect');
+      const sBtn = document.getElementById('syncTabBtnScript');
+      if (!cTab || !sTab || !cBtn || !sBtn) return;
+      if (tab === 'script') {
+        cTab.classList.add('hidden');
+        sTab.classList.remove('hidden');
+        sBtn.className = 'px-4 py-2 text-xs sm:text-sm font-semibold border-b-2 border-[#18181B] text-[#18181B] cursor-pointer';
+        cBtn.className = 'px-4 py-2 text-xs sm:text-sm font-medium border-b-2 border-transparent text-[#71717A] hover:text-[#18181B] cursor-pointer';
+      } else {
+        sTab.classList.add('hidden');
+        cTab.classList.remove('hidden');
+        cBtn.className = 'px-4 py-2 text-xs sm:text-sm font-semibold border-b-2 border-[#18181B] text-[#18181B] cursor-pointer';
+        sBtn.className = 'px-4 py-2 text-xs sm:text-sm font-medium border-b-2 border-transparent text-[#71717A] hover:text-[#18181B] cursor-pointer';
+      }
     }
 
     function onAutoSyncSettingChange() {
@@ -2296,22 +2435,49 @@
 
       icon.classList.remove('animate-spin');
       if (mode === 'syncing') {
-        dot.className = 'w-1.5 h-1.5 rounded-full bg-[#E5C88F] animate-pulse shrink-0';
+        dot.className = 'w-2 h-2 rounded-full bg-[#E5C88F] animate-pulse shrink-0';
         icon.classList.add('animate-spin');
-      } else if (mode === 'connected') {
-        dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0';
+      } else if (mode === 'two_way') {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400 shrink-0';
+      } else if (mode === 'read_only') {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400 shrink-0';
       } else if (mode === 'error') {
-        dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0';
+        dot.className = 'w-2 h-2 rounded-full bg-rose-400 shrink-0';
       } else {
-        dot.className = 'w-1.5 h-1.5 rounded-full bg-zinc-500 shrink-0';
+        dot.className = 'w-2 h-2 rounded-full bg-zinc-500 shrink-0';
       }
       if (tooltipText) btn.title = tooltipText;
     }
 
-    function maybeAutoPush() {
-      const hasWriteEndpoint = isGasEmbedded() || Boolean((safeStorageGet(STORAGE_KEY_GAS_URL) || '').trim());
-      if (getAutoPushEnabled() && hasWriteEndpoint) {
-        pushToGoogleSheets({ silent: true });
+    async function maybeAutoPushItem(action, payloadObj) {
+      if (!getAutoPushEnabled() || !hasWriteEndpoint()) return;
+      const url = getWriteEndpointUrl();
+      if (isGasEmbedded()) {
+        const runner = window.google.script.run
+          .withSuccessHandler(() => {
+            showToast('บันทึกข้อมูลลง Google Sheets สำเร็จ', 'success');
+            pullFromGoogleSheets({ silent: true });
+          })
+          .withFailureHandler(err => showToast(`ส่งขึ้นชีตไม่สำเร็จ: ${err.message || err}`, 'error'));
+        if (action === 'delete') runner.clearCodeInSubcatTab(payloadObj.code);
+        else runner.upsertItemsToSubcatTabs([payloadObj]);
+        return;
+      }
+      try {
+        const body = action === 'delete'
+          ? { action: 'delete', code: payloadObj.code }
+          : { action: 'upsert', item: payloadObj };
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(body)
+        });
+        const data = await res.json();
+        if (data.status !== 'ok') throw new Error(data.message || 'ส่งข้อมูลไม่สำเร็จ');
+        showToast('บันทึกข้อมูลลง Google Sheets สำเร็จ', 'success');
+        pullFromGoogleSheets({ silent: true });
+      } catch (err) {
+        showToast(`ส่งขึ้นชีตไม่สำเร็จ: ${err.message}`, 'error');
       }
     }
 
@@ -2345,9 +2511,10 @@
       }
 
       const rows = sources.map(s => {
-        const badgeCls = s.version === 'V2'
+        const isOk = s.ok !== false && (s.rowCount || 0) > 0;
+        const badgeCls = isOk
           ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-          : (s.version === 'V1' ? 'bg-amber-50 text-amber-700 border-amber-200' : 'bg-zinc-100 text-zinc-500 border-zinc-200');
+          : 'bg-rose-50 text-rose-700 border-rose-200';
         const openBtn = s.url
           ? `<a href="${escapeAttr(s.url)}" target="_blank" rel="noopener" class="text-[#8A6D3B] hover:underline font-medium shrink-0">เปิดชีต</a>`
           : '<span class="text-zinc-400 shrink-0">-</span>';
@@ -2355,7 +2522,7 @@
           <div class="flex items-center justify-between gap-2 py-1.5 border-b border-[#F2F2F0] last:border-0 text-[11px]">
             <div class="flex items-center gap-2 min-w-0">
               <span class="font-mono-code font-semibold text-[#18181B] w-4">${escapeHtml(s.disc)}</span>
-              <span class="px-1.5 py-0.5 rounded border text-[10px] font-semibold ${badgeCls}">${escapeHtml(s.version)}</span>
+              <span class="px-1.5 py-0.5 rounded border text-[10px] font-semibold ${badgeCls}">${escapeHtml(s.version || (isOk ? 'พร้อมซิงก์' : 'ออฟไลน์'))}</span>
               <span class="truncate text-[#3F3F46]" title="${escapeAttr(s.name)}">${escapeHtml(s.name)}</span>
             </div>
             <div class="flex items-center gap-3 shrink-0">
@@ -2376,27 +2543,25 @@
       const timeEl = document.getElementById('lastSyncTime');
       const pullCb = document.getElementById('autoPullCheckbox');
       const pushCb = document.getElementById('autoPushCheckbox');
-      const verSel = document.getElementById('sheetVersionSelect');
 
       if (input) input.value = url;
       if (timeEl) timeEl.textContent = lastSync;
       if (pullCb) pullCb.checked = getAutoPullEnabled();
       if (pushCb) pushCb.checked = getAutoPushEnabled();
-      if (verSel) verSel.value = getPreferredSheetVersion();
 
       if (dot && txt) {
         if (isGasEmbedded()) {
           dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
-          txt.textContent = 'เชื่อมต่อตรงกับโฟลเดอร์ Google Drive อัตโนมัติ (ไม่ต้องใส่ URL)';
-          setHeaderSyncState('connected', `เชื่อมต่อตรงกับโฟลเดอร์ Drive (ซิงค์ล่าสุด: ${lastSync})`);
+          txt.textContent = 'เชื่อมต่อ 2 ทางตรงกับ Google Sheets (อ่าน+เขียนอัตโนมัติ)';
+          setHeaderSyncState('two_way', `ซิงค์ 2 ทางพร้อมใช้งาน (ล่าสุด: ${lastSync})`);
         } else if (url) {
           dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
-          txt.textContent = 'พร้อมเชื่อมต่อ Google Sheets Web App (v2.0)';
-          setHeaderSyncState('connected', `เชื่อมต่อ Google Sheets แล้ว (ซิงค์ล่าสุด: ${lastSync})`);
+          txt.textContent = 'เชื่อมต่อ 2 ทางผ่าน Write-Back API (อ่าน+เขียนลงชีตได้)';
+          setHeaderSyncState('two_way', `ซิงค์ 2 ทางผ่าน API (ล่าสุด: ${lastSync})`);
         } else {
-          dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
-          txt.textContent = 'เชื่อมต่อสด Google Sheets ครบทั้ง 8 สาขา (รองรับโหมดออฟไลน์) (Direct Sync — ไม่ต้องผ่าน Apps Script)';
-          setHeaderSyncState('connected', `เชื่อมต่อตรง Google Sheets พร้อมใช้งาน (ซิงค์ล่าสุด: ${lastSync})`);
+          dot.className = 'w-2 h-2 rounded-full bg-amber-500';
+          txt.textContent = 'โหมดอ่านสดจากชีต 8 สาขา (ชีต → แอป อัตโนมัติ) · ยังไม่เชื่อมตัวเขียนกลับ (แอป → ชีต)';
+          setHeaderSyncState('read_only', `อ่านสดจากชีต 8 สาขา (ล่าสุด: ${lastSync}) — กดเพื่อตั้งค่าซิงค์ 2 ทาง`);
         }
       }
       renderSyncSourcesPanel();
@@ -2405,14 +2570,14 @@
     function saveGasUrl() {
       const input = document.getElementById('gasUrlInput');
       const url = (input ? input.value : '').trim();
-      if (url && !url.startsWith('https://script.google.com/')) {
-        showSyncResult('URL ต้องขึ้นต้นด้วย https://script.google.com/...', true);
+      if (url && !url.startsWith('https://')) {
+        showSyncResult('URL ต้องขึ้นต้นด้วย https://', true);
         return;
       }
       safeStorageSet(STORAGE_KEY_GAS_URL, url);
       try { updateSyncStatusUI(); } catch (e) { console.warn('Sync UI init skipped:', e); }
-      showSyncResult(url ? 'บันทึก Web App URL เรียบร้อยแล้ว' : 'ล้าง Web App URL แล้ว', false);
-      showToast(url ? 'บันทึก URL เชื่อมต่อ Google Sheets แล้ว' : 'ล้าง URL แล้ว', 'success');
+      showSyncResult(url ? 'บันทึก Write-Back API URL เรียบร้อยแล้ว — สามารถซิงค์ 2 ทางได้ทันที' : 'ล้าง API URL แล้ว (กลับสู่โหมดอ่านสดจากชีต)', false);
+      showToast(url ? 'บันทึก API URL ซิงค์ 2 ทางแล้ว' : 'ล้าง API URL แล้ว', 'success');
     }
 
     function showSyncResult(msg, isError = false) {
@@ -2432,64 +2597,103 @@
         throw new Error((data && data.message) || 'รูปแบบข้อมูลจากชีตไม่ถูกต้อง');
       }
 
-      const defaultMap = new Map();
-      DEFAULT_ITEMS.forEach(i => defaultMap.set(i.code, i));
-      const mergedMap = new Map();
-      customItems.forEach(i => mergedMap.set(i.code, i));
+      // 1) อัปเดตชื่อกลุ่ม Series (-100, -700, -800 ฯลฯ) และขยาย maxRange ของหมวดย่อยอัตโนมัติ
+      if (data.seriesTitles && typeof data.seriesTitles === 'object') {
+        Object.keys(data.seriesTitles).forEach(k => {
+          const info = data.seriesTitles[k];
+          if (info && info.th) {
+            SERIES_TITLES[k] = info;
+            const m = k.match(/^([A-Z]-[A-Z]{2})[123]?-(\d{3})$/);
+            if (m && SUBCAT_MAP[m[1]]) {
+              const serNum = parseInt(m[2], 10);
+              if (serNum > SUBCAT_MAP[m[1]].maxRange) {
+                SUBCAT_MAP[m[1]].maxRange = serNum;
+              }
+            }
+          }
+        });
+        safeStorageSet(STORAGE_KEY_SHEET_SERIES, JSON.stringify(data.seriesTitles));
+      }
 
-      let importedCount = 0;
-      let updatedDefaultCount = 0;
+      // 2) แทนที่ข้อมูล sheetItems สำหรับทุกสาขาที่ดึงสำเร็จ (เพื่อให้การแก้ ลบ เคลียร์ค่าในชีตอัปเดตตรง 100%)
+      const okDiscsNow = new Set();
+      if (Array.isArray(data.sources)) {
+        data.sources.forEach(s => {
+          if (s && s.disc && s.ok !== false && (s.rowCount || 0) > 0) {
+            okDiscsNow.add(s.disc);
+          }
+        });
+      }
+
+      const prevCount = sheetItems.length;
+      const incomingByDisc = new Map();
       data.items.forEach(raw => {
         if (!raw || !raw.code || !(raw.nameTh || raw.nameEn)) return;
-        const norm = normalizeItem(raw);
-        if (!defaultMap.has(norm.code)) {
-          mergedMap.set(norm.code, norm);
-          importedCount++;
-        } else {
-          const def = defaultMap.get(norm.code);
-          const changed = (norm.nameTh && norm.nameTh !== def.nameTh) ||
-            (norm.nameEn && norm.nameEn !== def.nameEn) ||
-            (norm.brand && norm.brand !== (def.brand || '')) ||
-            (norm.model && norm.model !== (def.model || '')) ||
-            (norm.unit && norm.unit !== (def.unit || '')) ||
-            (norm.price && norm.price !== (def.price || '')) ||
-            (norm.spec && norm.spec !== (def.spec || ''));
-          if (changed) {
-            mergedMap.set(norm.code, norm);
-            updatedDefaultCount++;
-          }
+        const norm = normalizeItem(Object.assign({}, raw, { isCustom: false }));
+        if (!incomingByDisc.has(norm.disc)) incomingByDisc.set(norm.disc, []);
+        incomingByDisc.get(norm.disc).push(norm);
+        // ขยาย maxRange หากพบวัสดุอยู่ใน Series สูงกว่าที่ตั้งไว้
+        if (SUBCAT_MAP[norm.subcat] && norm.series > SUBCAT_MAP[norm.subcat].maxRange) {
+          SUBCAT_MAP[norm.subcat].maxRange = norm.series;
         }
+        if (okDiscsNow.size === 0) okDiscsNow.add(norm.disc);
       });
 
-      customItems = Array.from(mergedMap.values());
-      saveCustomItems();
+      // คงข้อมูลเก่าไว้เฉพาะสาขาที่ออฟไลน์รอบนี้ แล้วแทนที่สาขาที่ดึงสำเร็จด้วยข้อมูลสดทั้งหมด
+      const keptOffline = sheetItems.filter(it => !okDiscsNow.has(it.disc));
+      const nextSheetItems = keptOffline.slice();
+      okDiscsNow.forEach(d => {
+        sheetOkDiscs.add(d);
+        const list = incomingByDisc.get(d) || [];
+        list.forEach(it => nextSheetItems.push(it));
+      });
+
+      sheetItems = nextSheetItems;
+      saveSheetCache();
+
+      // หากรายการใน customItems มีรหัสตรงกับในชีตและมีค่าตรงกันแล้ว (เช่นเพิ่ง Push สำเร็จ) ไม่ต้องซ้ำซ้อน
+      const sheetCodeMap = new Map(sheetItems.map(i => [i.code, i]));
+      const beforeCustom = customItems.length;
+      customItems = customItems.filter(ci => {
+        const si = sheetCodeMap.get(ci.code);
+        if (!si) return true;
+        const same = si.nameTh === ci.nameTh &&
+          si.nameEn === ci.nameEn &&
+          (si.brand || '') === (ci.brand || '') &&
+          (si.model || '') === (ci.model || '') &&
+          (si.spec || '') === (ci.spec || '') &&
+          (si.unit || '') === (ci.unit || '') &&
+          (si.price || '') === (ci.price || '');
+        return !same;
+      });
+      if (customItems.length !== beforeCustom) saveCustomItems();
 
       if (Array.isArray(data.sources)) {
         safeStorageSet(STORAGE_KEY_SOURCES, JSON.stringify({
           sources: data.sources,
           masterUrl: data.masterUrl || DEFAULT_MASTER_URL,
-          folderUrl: data.folderUrl || DEFAULT_DRIVE_FOLDER_URL,
-          version: data.version || getPreferredSheetVersion()
+          folderUrl: data.folderUrl || DEFAULT_DRIVE_FOLDER_URL
         }));
       }
 
       const stamp = new Date().toLocaleString('th-TH');
       safeStorageSet(STORAGE_KEY_LAST_SYNC, stamp);
+      lastAutoPullTs = Date.now();
       updateSyncStatusUI();
       refreshAllUI();
 
-      const summary = `ดึงข้อมูลสำเร็จ! พบ ${data.items.length} รายการ (เพิ่มใหม่ ${importedCount}, อัปเดตรายการเดิม ${updatedDefaultCount})`;
+      const okCount = okDiscsNow.size;
+      const summary = `ดึงข้อมูลล่าสุดจาก Google Sheets สำเร็จ! พบทั้งหมด ${sheetItems.length.toLocaleString('th-TH')} รายการ (ครบ ${okCount}/8 สาขา)`;
       if (!silent) {
         showSyncResult(summary, false);
-        showToast('ซิงค์ดึงข้อมูลจาก Google Sheets สำเร็จ', 'success');
-      } else if (importedCount > 0 || updatedDefaultCount > 0) {
-        showToast(`อัปเดตข้อมูลจาก Google Sheets อัตโนมัติ (+${importedCount} / แก้ไข ${updatedDefaultCount})`, 'success');
+        showToast(`อัปเดตจากชีตแล้ว (${sheetItems.length.toLocaleString('th-TH')} รายการ)`, 'success');
+      } else if (prevCount > 0 && prevCount !== sheetItems.length) {
+        showToast(`ซิงค์ข้อมูลล่าสุดจาก Google Sheets (${sheetItems.length.toLocaleString('th-TH')} รายการ)`, 'success');
       }
     }
 
     async function pullFromGoogleSheets(options = {}) {
       const silent = Boolean(options && options.silent);
-      const version = getPreferredSheetVersion();
       const btn = document.getElementById('btnPullSheets');
 
       if (isGasEmbedded()) {
@@ -2521,49 +2725,43 @@
               }
             }
           })
-          .pullItemsFromDriveFolder(version);
+          .pullItemsFromDriveFolder();
         return;
       }
 
-      const urlEl = document.getElementById('gasUrlInput');
-      const url = ((urlEl ? urlEl.value : '') || safeStorageGet(STORAGE_KEY_GAS_URL) || '').trim();
-      if (!url) {
-        setHeaderSyncState('syncing', 'กำลังดึงข้อมูลสดตรงจาก Google Sheets ทั้ง 7 สาขา...');
-        if (!silent && btn) {
-          btn.disabled = true;
-          btn.textContent = 'กำลังดึงข้อมูลสด...';
-        }
-        try {
-          const directData = await pullDirectFromPublicSheets(version);
-          applyPulledSheetData(directData, silent);
-        } catch (err) {
-          setHeaderSyncState('error', `ดึงข้อมูลไม่สำเร็จ: ${err.message}`);
-          if (!silent) showSyncResult(`ไม่สามารถดึงข้อมูลได้: ${err.message}`, true);
-        } finally {
-          if (!silent && btn) {
-            btn.disabled = false;
-            btn.innerHTML = '<span>ดึงข้อมูลลงแอป (Pull)</span>';
-          }
-        }
-        return;
-      }
-      safeStorageSet(STORAGE_KEY_GAS_URL, url);
-
-      setHeaderSyncState('syncing', 'กำลังดึงข้อมูลล่าสุดจาก Google Sheets...');
+      const url = getWriteEndpointUrl();
+      setHeaderSyncState('syncing', 'กำลังดึงข้อมูลล่าสุดจาก Google Sheets ทั้ง 8 สาขา...');
       if (!silent && btn) {
         btn.disabled = true;
-        btn.textContent = 'กำลังดึงข้อมูล...';
+        btn.textContent = 'กำลังดึงข้อมูลสด...';
       }
 
       try {
-        const sep = url.includes('?') ? '&' : '?';
-        const res = await fetch(`${url}${sep}action=pull&version=${encodeURIComponent(version)}&_t=${Date.now()}`, { method: 'GET' });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        applyPulledSheetData(data, silent);
+        let pulled = null;
+        if (url) {
+          try {
+            const sep = url.includes('?') ? '&' : '?';
+            const res = await fetch(`${url}${sep}action=pull&_t=${Date.now()}`, { method: 'GET', cache: 'no-store' });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const apiData = await res.json();
+            if (apiData && apiData.status === 'ok' && Array.isArray(apiData.items)) {
+              pulled = apiData;
+            }
+          } catch (apiErr) {
+            // หาก API URL เก่าพังหรือเข้าถึงไม่ได้ ให้ fallback ไปดึงตรงจาก Google Sheets ทันทีไม่ให้ค้าง!
+            console.warn('Write-Back API pull failed, falling back to direct sheets:', apiErr);
+          }
+        }
+        if (!pulled) {
+          pulled = await pullDirectFromPublicSheets();
+        }
+        applyPulledSheetData(pulled, silent);
       } catch (err) {
         setHeaderSyncState('error', `ดึงข้อมูลไม่สำเร็จ: ${err.message}`);
-        if (!silent) showSyncResult(`ไม่สามารถดึงข้อมูลได้: ${err.message}`, true);
+        if (!silent) {
+          showSyncResult(`ไม่สามารถดึงข้อมูลได้: ${err.message}`, true);
+          showToast(`ดึงข้อมูลจากชีตไม่สำเร็จ: ${err.message}`, 'error');
+        }
       } finally {
         if (!silent && btn) {
           btn.disabled = false;
@@ -2574,12 +2772,11 @@
 
     async function pushToGoogleSheets(options = {}) {
       const silent = Boolean(options && options.silent);
-      const version = getPreferredSheetVersion();
-      const scope = document.querySelector('input[name="pushScope"]:checked')?.value || 'all';
+      const scope = document.querySelector('input[name="pushScope"]:checked')?.value || 'custom';
       const itemsToSend = scope === 'custom' ? customItems : getAllItems();
 
       if (itemsToSend.length === 0) {
-        if (!silent) showSyncResult('ไม่มีรายการสำหรับส่งขึ้นชีต', true);
+        if (!silent) showSyncResult('ไม่มีรายการใหม่ที่รอส่งขึ้นชีต', true);
         return;
       }
 
@@ -2597,14 +2794,14 @@
             safeStorageSet(STORAGE_KEY_LAST_SYNC, stamp);
             updateSyncStatusUI();
             if (!silent) {
-              const masterNote = data.masterUpdated ? ' + อัปเดต 00_MASTER แล้ว' : '';
-              showSyncResult(`ส่งข้อมูลสำเร็จ! บันทึก ${data.writtenRows || itemsToSend.length} รายการ ลง ${data.writtenSheets || 0} สาขา${masterNote}`, false);
+              showSyncResult(`ส่งข้อมูลสำเร็จ! บันทึก ${data.writtenRows || itemsToSend.length} รายการ ลง ${data.writtenSheets || 0} สาขา`, false);
               showToast('ส่งข้อมูลขึ้น Google Sheets สำเร็จ', 'success');
               if (btn) {
                 btn.disabled = false;
                 btn.innerHTML = '<span>ส่งข้อมูลขึ้นชีต (Push)</span>';
               }
             }
+            pullFromGoogleSheets({ silent: true });
           })
           .withFailureHandler(err => {
             setHeaderSyncState('error', `ส่งข้อมูลไม่สำเร็จ: ${err.message || err}`);
@@ -2616,14 +2813,15 @@
               }
             }
           })
-          .pushItemsToDriveFolder(itemsToSend, version);
+          .upsertItemsToSubcatTabs(itemsToSend);
         return;
       }
 
-      const urlEl = document.getElementById('gasUrlInput');
-      const url = ((urlEl ? urlEl.value : '') || safeStorageGet(STORAGE_KEY_GAS_URL) || '').trim();
+      const url = getWriteEndpointUrl();
       if (!url) {
-        if (!silent) showSyncResult('กรุณากรอกและบันทึก Google Apps Script Web App URL ก่อนดำเนินการ', true);
+        if (!silent) {
+          showSyncResult('ยังไม่ได้ใส่ Write-Back API URL — ตอนนี้แอปทำงานแบบอ่านสดจากชีตอย่างเดียว (Read-Only) หากต้องการแก้ในแอปแล้วเด้งเข้าชีต ต้องใส่ URL ของ Apps Script หรือ Cloud API ก่อน', true);
+        }
         return;
       }
       safeStorageSet(STORAGE_KEY_GAS_URL, url);
@@ -2638,7 +2836,7 @@
         const res = await fetch(url, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'push', version, items: itemsToSend })
+          body: JSON.stringify({ action: 'push', items: itemsToSend })
         });
         const data = await res.json();
         if (data.status !== 'ok') throw new Error(data.message || 'ส่งข้อมูลไม่สำเร็จ');
@@ -2648,10 +2846,10 @@
         updateSyncStatusUI();
 
         if (!silent) {
-          const masterNote = data.masterUpdated ? ' + อัปเดต 00_MASTER แล้ว' : '';
-          showSyncResult(`ส่งข้อมูลสำเร็จ! บันทึก ${data.writtenRows || itemsToSend.length} รายการ ลง ${data.writtenSheets || 0} สาขา${masterNote}`, false);
+          showSyncResult(`ส่งข้อมูลสำเร็จ! บันทึก ${data.writtenRows || itemsToSend.length} รายการ ลง ${data.writtenSheets || 0} สาขา`, false);
           showToast('ส่งข้อมูลขึ้น Google Sheets สำเร็จ', 'success');
         }
+        pullFromGoogleSheets({ silent: true });
       } catch (err) {
         setHeaderSyncState('error', `ส่งข้อมูลไม่สำเร็จ: ${err.message}`);
         if (!silent) showSyncResult(`ไม่สามารถส่งข้อมูลได้: ${err.message}`, true);
@@ -2664,7 +2862,7 @@
     }
 
     function copyGasCode() {
-      copyTextToClipboard(GAS_CODE_TEMPLATE, 'คัดลอกโค้ด Code.gs v2.0 เรียบร้อยแล้ว');
+      copyTextToClipboard(GAS_CODE_TEMPLATE, 'คัดลอกโค้ด Code.gs v4.3 (รองรับ 8 สาขา A:H) เรียบร้อยแล้ว');
     }
 
     // =========================================================================
@@ -3075,10 +3273,24 @@
 
       refreshAllUI();
 
+      // ลงทะเบียน Service Worker สำหรับรองรับโหมดออฟไลน์
+      if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+
       // ดึงข้อมูลล่าสุดจาก Google Sheets อัตโนมัติทันทีที่เปิดหน้าเว็บ (Auto-Pull on Load)
       if (getAutoPullEnabled() && hasSyncConnection()) {
         pullFromGoogleSheets({ silent: true });
       }
+
+      // ดึงข้อมูลใหม่ทันทีเมื่อสลับแท็บจาก Google Sheets กลับมาที่แอป (เว้นระยะอย่างน้อย 12 วินาที)
+      const tryRefreshOnReturn = () => {
+        if (document.visibilityState === 'visible' && getAutoPullEnabled() && (Date.now() - lastAutoPullTs > 12000)) {
+          pullFromGoogleSheets({ silent: true });
+        }
+      };
+      document.addEventListener('visibilitychange', tryRefreshOnReturn);
+      window.addEventListener('focus', tryRefreshOnReturn);
     }
 
     if (document.readyState === 'loading') {
