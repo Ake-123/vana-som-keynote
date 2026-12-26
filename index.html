@@ -64,9 +64,83 @@
     .chevron-open {
       transform: rotate(90deg);
     }
-    /* เส้นนำสายตาบางๆ ด้านซ้ายสำหรับระดับย่อย */
-    .guide-line {
-      border-left: 1px solid #E4E4E7;
+    /* เส้นโยงไดอะแกรมแบบที่ 1 (เส้นกิ่งโค้งมน + จุดโหนด) กระชับชิดซ้ายพิเศษสำหรับมือถือ */
+    .tree-branch {
+      position: relative;
+      margin-left: 6px;
+      padding-left: 10px;
+    }
+    .tree-node {
+      position: relative;
+      padding-top: 4px;
+    }
+    .tree-node::before {
+      content: '';
+      position: absolute;
+      left: -10px;
+      top: 0;
+      bottom: 0;
+      width: 1.5px;
+      background-color: #BCBCC6;
+    }
+    .tree-node:last-child::before {
+      display: none;
+    }
+    .tree-node::after {
+      content: '';
+      position: absolute;
+      left: -10px;
+      top: 0;
+      width: 9px;
+      height: 20px;
+      border-left: 1.5px solid #BCBCC6;
+      border-bottom: 1.5px solid #BCBCC6;
+      border-bottom-left-radius: 7px;
+      pointer-events: none;
+    }
+    .tree-dot {
+      position: absolute;
+      left: -2.5px;
+      top: 17.5px;
+      width: 5px;
+      height: 5px;
+      border-radius: 9999px;
+      background-color: #7C5C42;
+      z-index: 2;
+      pointer-events: none;
+    }
+    @media (min-width: 640px) {
+      .tree-branch {
+        margin-left: 11px;
+        padding-left: 14px;
+      }
+      .tree-node::before {
+        left: -14px;
+      }
+      .tree-node::after {
+        left: -14px;
+        width: 13px;
+        height: 21px;
+        border-bottom-left-radius: 8px;
+      }
+      .tree-dot {
+        top: 18.5px;
+      }
+    }
+    /* ล็อกจำนวนบรรทัดอย่างแม่นยำ (ไม่ล้นเป็น 3 บรรทัดบนมือถือ) */
+    .line-1 {
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      word-break: break-word;
+    }
+    .line-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      word-break: break-word;
     }
     /* ไฮไลท์คำค้นหาโทนน้ำตาลอ่อนแซม */
     mark.search-hl {
@@ -196,7 +270,7 @@
   </section>
 
   <!-- ==================== เนื้อหาหลัก (DEPTH-SHADED HIERARCHY & FULL MOBILE TEXT) ==================== -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-2.5 sm:px-6 py-3">
+  <main class="flex-1 max-w-6xl w-full mx-auto px-1.5 sm:px-6 py-2.5">
     <div id="keynoteContainer" class="space-y-2"></div>
 
     <!-- สถานะไม่พบข้อมูล -->
@@ -211,7 +285,7 @@
   <footer class="bg-white border-t border-[#E4E4E7] py-3 mt-4">
     <div class="max-w-6xl mx-auto px-3 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-1 text-[11px] text-[#71717A]">
       <p><strong class="text-[#18181B]">BIM Keynote</strong> — Material &amp; Specification Manager</p>
-      <p class="font-mono-code">v6.1 · 8 Disciplines · 41 Subcategories (7 Zoned) · Sheets-First + Role Access</p>
+      <p class="font-mono-code">v6.2 · 8 Disciplines · 41 Subcategories (7 Zoned) · Tree Diagram UI</p>
     </div>
   </footer>
 
@@ -1246,23 +1320,27 @@
 
     function renderMaterialRow(it, query) {
       const codeEsc = escapeAttr(it.code);
-      const descEn = state.showEn && it.nameEn
-        ? `<div class="text-[11px] sm:text-xs font-medium text-[#52525B] leading-snug break-words">${highlightText(it.nameEn, query)}</div>`
+      const hasEn = Boolean(state.showEn && it.nameEn);
+      const descEn = hasEn
+        ? `<div class="text-[11px] sm:text-xs font-medium text-[#52525B] leading-snug line-1" title="${escapeAttr(it.nameEn)}">${highlightText(it.nameEn, query)}</div>`
         : '';
-      const descTh = `<div class="text-xs sm:text-[13.5px] font-semibold text-[#18181B] leading-snug break-words ${descEn ? 'mt-0.5' : ''}">${highlightText(it.nameTh, query)}</div>`;
+      const thClamp = hasEn ? 'line-1 mt-0.5' : 'line-2';
+      const descTh = `<div class="text-xs sm:text-[13.5px] font-semibold text-[#18181B] leading-snug ${thClamp}" title="${escapeAttr(it.nameTh)}">${highlightText(it.nameTh, query)}</div>`;
       const customDot = it.isCustom
         ? `<span class="inline-block w-1.5 h-1.5 rounded-full bg-[#7C5C42] ml-1 align-middle" title="รายการที่แก้ไขเพิ่มเติม"></span>`
         : '';
 
-      // ข้อมูลลึกสุด: สีเทากลางอ่อนนุ่มนวล (#E3E3E8) เข้มกว่า Level 3 (#ECECF0) เพียง 1 สเต็ปเบาๆ ไม่กระโดด
-      // แสดงแค่ 2 บรรทัด: บรรทัด 1 = English, บรรทัด 2 = ภาษาไทย (สเปกละเอียดคลิกดูด้านใน)
-      return `<div onclick="openDetailModal('${codeEsc}')" class="group flex items-start gap-2.5 px-3 sm:px-4 py-2 bg-[#E3E3E8] hover:bg-[#DADAE1] border-t border-[#D4D4DC] transition cursor-pointer">
-        <button type="button" onclick="event.stopPropagation(); copyKeynoteLine('${codeEsc}')" title="แตะเพื่อคัดลอกรหัส ${codeEsc}" class="shrink-0 font-mono-code text-xs font-semibold px-2 py-0.5 rounded-md bg-white hover:bg-[#18181B] active:scale-95 text-[#18181B] hover:text-white border border-[#C4C4CE] transition cursor-pointer mt-0.5">
-          ${highlightText(it.code, query)}${customDot}
-        </button>
-        <div class="min-w-0 flex-1">
-          ${descEn}
-          ${descTh}
+      // ข้อมูลลึกสุด (Diagram Node): เส้นกิ่งโค้งมน + จุดโหนด กระชับชิดหน้าบนมือถือ และล็อกสูงสุด 2 บรรทัด (1 EN + 1 TH)
+      return `<div class="tree-node">
+        <span class="tree-dot"></span>
+        <div onclick="openDetailModal('${codeEsc}')" class="group flex items-center gap-1.5 sm:gap-2.5 px-2 sm:px-3.5 py-1.5 rounded-lg bg-[#E3E3E8] hover:bg-[#DADAE1] border border-[#CCCcd6] transition cursor-pointer">
+          <button type="button" onclick="event.stopPropagation(); copyKeynoteLine('${codeEsc}')" title="แตะเพื่อคัดลอกรหัส ${codeEsc}" class="shrink-0 font-mono-code text-[11px] sm:text-xs font-semibold px-1.5 sm:px-2 py-0.5 rounded-md bg-white hover:bg-[#18181B] active:scale-95 text-[#18181B] hover:text-white border border-[#C4C4CE] transition cursor-pointer">
+            ${highlightText(it.code, query)}${customDot}
+          </button>
+          <div class="min-w-0 flex-1">
+            ${descEn}
+            ${descTh}
+          </div>
         </div>
       </div>`;
     }
@@ -1285,39 +1363,50 @@
       let rowsHtml = '';
       if (isOpen) {
         if (items.length > 0) {
-          rowsHtml = `<div class="pl-2.5 sm:pl-4 border-l-2 border-[#C8C8D2] bg-[#E3E3E8]">${items.map(it => renderMaterialRow(it, query)).join('')}</div>`;
+          rowsHtml = `<div class="tree-branch">${items.map(it => renderMaterialRow(it, query)).join('')}</div>`;
         } else {
           const noteHint = info.spec && info.spec !== 'หัวหมวดหลัก (กรอกรายการวัสดุในรหัสย่อยด้านล่าง)'
             ? `${escapeHtml(info.spec)} · `
             : '';
-          rowsHtml = `<div class="pl-2.5 sm:pl-4 border-l-2 border-[#C8C8D2] bg-[#E3E3E8]">
-            <div class="px-3 sm:px-4 py-2 text-xs text-[#52525B] border-t border-[#D4D4DC]">
-              ${noteHint}ยังไม่มีรายการย่อยในหมวดนี้ — แตะรหัส <span class="font-mono-code font-semibold text-[#18181B]">${escapeHtml(seriesKey)}</span> เพื่อคัดลอกรหัสหลักร้อยไปใช้เบื้องต้น${canAdd() ? ' หรือกดปุ่ม "เพิ่ม" เพื่อกรอกรายการใหม่ในชีต' : ''}
+          rowsHtml = `<div class="tree-branch">
+            <div class="tree-node">
+              <span class="tree-dot"></span>
+              <div class="px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs text-[#52525B] bg-[#E3E3E8] border border-[#CCCCD6] line-2">
+                ${noteHint}ยังไม่มีรายการย่อย — แตะรหัส <span class="font-mono-code font-semibold text-[#18181B]">${escapeHtml(seriesKey)}</span> เพื่อคัดลอกใช้เบื้องต้น${canAdd() ? ' หรือกด "เพิ่ม"' : ''}
+              </div>
             </div>
           </div>`;
         }
       }
 
-      const boxBase = 'py-1 rounded border text-center text-[10px] leading-none';
+      const boxBase = 'py-0.5 sm:py-1 rounded border text-center text-[9.5px] sm:text-[10px] leading-none';
       const addBox = canAdd()
         ? `<button type="button" onclick="event.stopPropagation(); openAddModal('${discCode}','${subCode}','${zoneCode}',${seriesNum})" title="เพิ่มวัสดุใหม่ในหมวดนี้" class="${boxBase} border-[#CBCBD4] bg-white hover:bg-[#7C5C42] hover:border-[#7C5C42] text-[#18181B] hover:text-white font-semibold transition cursor-pointer">เพิ่ม</button>`
         : '';
 
-      // Level 3: ซ้าย = รหัส + กล่องสี่เหลี่ยมเล็ก 3 ช่องด้านล่าง (ดู / เพิ่ม / จำนวน) · ขวา = ชื่อ EN บน TH ล่าง
-      return `<div class="border-t border-[#DFDFE6]">
-        <div onclick="toggleSeriesNode('${seriesEsc}')" class="flex items-start gap-2 px-3 sm:px-4 py-2 bg-[#ECECF0] hover:bg-[#E4E4EA] transition cursor-pointer select-none">
-          <span class="mt-1.5 shrink-0">${chevronSvg(isOpen)}</span>
-          <div class="shrink-0 flex flex-col gap-1 w-[104px]">
-            <button type="button" onclick="event.stopPropagation(); copyKeynoteLine('${seriesEsc}')" title="แตะเพื่อคัดลอกรหัส ${seriesEsc}" class="w-full font-mono-code text-xs font-bold px-1.5 py-1 rounded-md bg-white hover:bg-[#18181B] active:scale-95 text-[#18181B] hover:text-white border border-[#C6C6D0] transition cursor-pointer">${highlightText(seriesKey, query)}</button>
-            <div class="grid ${canAdd() ? 'grid-cols-3' : 'grid-cols-2'} gap-1">
+      const hasEn = Boolean(state.showEn && info.en);
+      const serEnHtml = hasEn
+        ? `<div class="text-[11px] sm:text-xs text-[#52525B] leading-snug line-1" title="${escapeAttr(info.en)}">${highlightText(info.en, query)}</div>`
+        : '';
+      const serThClamp = hasEn ? 'line-1 mt-0.5' : 'line-2';
+      const serThHtml = `<div class="text-xs sm:text-[13px] font-semibold text-[#18181B] leading-snug ${serThClamp}" title="${escapeAttr(info.th)}">${highlightText(info.th, query)}</div>`;
+
+      // Level 3 (Diagram Node): กระชับด้านซ้ายบนมือถือ (w-[86px] sm:w-[102px]) และล็อกชื่อ 2 บรรทัด (1 EN + 1 TH)
+      return `<div class="tree-node">
+        <span class="tree-dot"></span>
+        <div onclick="toggleSeriesNode('${seriesEsc}')" class="flex items-center gap-1.5 sm:gap-2 px-2 sm:px-3.5 py-1.5 rounded-lg bg-[#ECECF0] hover:bg-[#E4E4EA] border border-[#D5D5DF] transition cursor-pointer select-none">
+          <span class="shrink-0">${chevronSvg(isOpen)}</span>
+          <div class="shrink-0 flex flex-col gap-1 w-[86px] sm:w-[102px]">
+            <button type="button" onclick="event.stopPropagation(); copyKeynoteLine('${seriesEsc}')" title="แตะเพื่อคัดลอกรหัส ${seriesEsc}" class="w-full font-mono-code text-[11px] sm:text-xs font-bold px-1 py-0.5 rounded-md bg-white hover:bg-[#18181B] active:scale-95 text-[#18181B] hover:text-white border border-[#C6C6D0] transition cursor-pointer truncate">${highlightText(seriesKey, query)}</button>
+            <div class="grid ${canAdd() ? 'grid-cols-3' : 'grid-cols-2'} gap-0.5 sm:gap-1">
               <button type="button" onclick="event.stopPropagation(); openDetailModal('${seriesEsc}')" title="ดูรายละเอียดหมวด" class="${boxBase} border-[#CBCBD4] bg-white/90 hover:bg-[#18181B] text-[#3F3F46] hover:text-white font-medium transition cursor-pointer">ดู</button>
               ${addBox}
               <span class="${boxBase} border-[#D4D4DC] bg-[#F7F7F9] text-[#52525B] font-mono-code font-medium">${items.length}</span>
             </div>
           </div>
           <div class="min-w-0 flex-1">
-            ${state.showEn && info.en ? `<div class="text-[11px] text-[#52525B] leading-snug break-words">${highlightText(info.en, query)}</div>` : ''}
-            <div class="text-xs sm:text-[13px] font-semibold text-[#18181B] leading-snug break-words">${highlightText(info.th, query)}</div>
+            ${serEnHtml}
+            ${serThHtml}
           </div>
         </div>
         ${rowsHtml}
@@ -1362,8 +1451,8 @@
           });
 
           const subList = SUBCATS.filter(s => s.disc === d.code && (bySub.has(s.code) || serBySub.has(s.code)));
-          // Level 2 (หมวดย่อย): สีเทาจางอ่อนมาก (#F7F7F9)
-          subcatsHtml = `<div class="pl-2.5 sm:pl-4 guide-line bg-[#F7F7F9]">` + subList.map(sub => {
+          // Level 2 (หมวดย่อย): เส้นกิ่งโค้งมน + จุดโหนด โยงลงมาจากสาขา
+          subcatsHtml = `<div class="tree-branch pb-0.5">` + subList.map(sub => {
             const sItems = bySub.get(sub.code) || [];
             const sSeries = serBySub.get(sub.code) || [];
             const isSubOpen = state.expandedSubcats.has(sub.code);
@@ -1386,7 +1475,7 @@
                 });
 
                 const allowedZones = Array.from(new Set([...(sub.zones || ['1', '2', '3']), ...byZone.keys(), ...serByZone.keys()])).sort();
-                innerHtml = `<div class="pl-2.5 sm:pl-4 guide-line bg-[#F2F2F6]">` + allowedZones.map(z => {
+                innerHtml = `<div class="tree-branch">` + allowedZones.map(z => {
                   const zItems = byZone.get(z) || [];
                   const zSerMeta = serByZone.get(z) || [];
                   if (zItems.length === 0 && zSerMeta.length === 0) return '';
@@ -1404,17 +1493,18 @@
                       bySeries.get(it.series).push(it);
                     });
                     const sortedSeries = Array.from(bySeries.keys()).sort((a, b) => a - b);
-                    seriesHtml = `<div class="pl-2 sm:pl-3.5 guide-line bg-[#ECECF0]">` + sortedSeries.map(ser =>
+                    seriesHtml = `<div class="tree-branch">` + sortedSeries.map(ser =>
                       renderSeriesBlock(d.code, sub.code, z, ser, bySeries.get(ser), query)
                     ).join('') + `</div>`;
                   }
 
-                  return `<div class="border-t border-[#E6E6EC]">
-                    <div onclick="toggleZoneNode('${escapeAttr(zoneKey)}')" class="flex items-center justify-between gap-2 px-3 sm:px-4 min-h-[40px] py-1.5 bg-[#F2F2F6] hover:bg-[#EAEAF0] transition cursor-pointer select-none">
-                      <div class="flex items-center gap-2 min-w-0 flex-1">
+                  return `<div class="tree-node">
+                    <span class="tree-dot"></span>
+                    <div onclick="toggleZoneNode('${escapeAttr(zoneKey)}')" class="flex items-center justify-between gap-1.5 px-2.5 sm:px-3.5 min-h-[36px] py-1.5 rounded-lg bg-[#F2F2F6] hover:bg-[#EAEAF0] border border-[#DDDDE5] transition cursor-pointer select-none">
+                      <div class="flex items-center gap-1.5 min-w-0 flex-1">
                         ${chevronSvg(isZoneOpen)}
                         <span class="font-mono-code text-xs font-bold text-[#18181B] shrink-0">${escapeHtml(zoneKey)}</span>
-                        <span class="text-xs sm:text-[13px] font-medium text-[#27272A] break-words">${escapeHtml(getZoneDisplayLabel(sub.code, z))}</span>
+                        <span class="text-xs sm:text-[13px] font-medium text-[#27272A] line-1">${escapeHtml(getZoneDisplayLabel(sub.code, z))}</span>
                       </div>
                       <span class="font-mono-code text-[11px] font-medium text-[#52525B] shrink-0">${zItems.length}</span>
                     </div>
@@ -1431,18 +1521,19 @@
                   bySeries.get(it.series).push(it);
                 });
                 const sortedSeries = Array.from(bySeries.keys()).sort((a, b) => a - b);
-                innerHtml = `<div class="pl-2.5 sm:pl-4 guide-line bg-[#ECECF0]">` + sortedSeries.map(ser =>
+                innerHtml = `<div class="tree-branch">` + sortedSeries.map(ser =>
                   renderSeriesBlock(d.code, sub.code, '', ser, bySeries.get(ser), query)
                 ).join('') + `</div>`;
               }
             }
 
-            return `<div class="border-t border-[#ECECF0]">
-              <div onclick="toggleSubcatNode('${escapeAttr(sub.code)}')" class="flex items-center justify-between gap-2 px-3 sm:px-4 min-h-[44px] py-2 bg-[#F7F7F9] hover:bg-[#F0F0F4] transition cursor-pointer select-none">
-                <div class="flex items-center gap-2 min-w-0 flex-1">
+            return `<div class="tree-node">
+              <span class="tree-dot"></span>
+              <div onclick="toggleSubcatNode('${escapeAttr(sub.code)}')" class="flex items-center justify-between gap-1.5 px-2.5 sm:px-3.5 min-h-[38px] py-1.5 rounded-lg bg-[#F7F7F9] hover:bg-[#F0F0F4] border border-[#E2E2E8] transition cursor-pointer select-none">
+                <div class="flex items-center gap-1.5 min-w-0 flex-1">
                   ${chevronSvg(isSubOpen)}
                   <span class="font-mono-code text-xs font-bold text-[#18181B] shrink-0">${escapeHtml(sub.code)}</span>
-                  <span class="text-xs sm:text-sm font-medium text-[#18181B] break-words">${escapeHtml(sub.nameTh)}</span>
+                  <span class="text-xs sm:text-sm font-medium text-[#18181B] line-1">${escapeHtml(sub.nameTh)}</span>
                   ${sub.hasZones ? `<span class="hidden md:inline-block shrink-0 text-[10px] px-1.5 py-0.5 rounded bg-white border border-[#E4E4E7] text-[#7C5C42]">${zoneCount} โซน</span>` : ''}
                 </div>
                 <span class="font-mono-code text-xs font-medium text-[#52525B] shrink-0">${sItems.length}</span>
@@ -1452,16 +1543,16 @@
           }).join('') + `</div>`;
         }
 
-        // Level 1 (สาขา): สีขาว #FFFFFF (อ่อนที่สุด)
-        htmlParts.push(`<div class="bg-white border border-[#E4E4E7] rounded-xl overflow-hidden shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
-          <div onclick="toggleDiscNode('${d.code}')" class="flex items-center justify-between gap-3 px-3.5 sm:px-4 min-h-[48px] py-2 bg-white hover:bg-[#FAFAFC] transition cursor-pointer select-none">
-            <div class="flex items-center gap-2.5 min-w-0 flex-1">
+        // Level 1 (สาขา): การ์ดแม่ระดับบนสุด สีขาว #FFFFFF
+        htmlParts.push(`<div>
+          <div onclick="toggleDiscNode('${d.code}')" class="flex items-center justify-between gap-2.5 px-3 sm:px-4 min-h-[44px] py-2 bg-white hover:bg-[#FAFAFC] border border-[#DCDCE2] rounded-xl shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition cursor-pointer select-none">
+            <div class="flex items-center gap-2 min-w-0 flex-1">
               ${chevronSvg(isDiscOpen)}
-              <span class="w-7 h-7 rounded-lg bg-[#18181B] text-white font-mono-code text-xs font-bold flex items-center justify-center shrink-0">${d.code}</span>
-              <span class="text-sm sm:text-[15px] font-semibold text-[#18181B] break-words">${escapeHtml(d.nameTh)}</span>
+              <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-[#18181B] text-white font-mono-code text-xs font-bold flex items-center justify-center shrink-0">${d.code}</span>
+              <span class="text-sm sm:text-[15px] font-semibold text-[#18181B] line-1">${escapeHtml(d.nameTh)}</span>
               <span class="hidden md:inline text-xs text-[#71717A] truncate">${escapeHtml(d.nameEn)}</span>
             </div>
-            <span class="font-mono-code text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#F4F4F5] border border-[#E4E4E7] text-[#18181B] shrink-0">${dItems.length}</span>
+            <span class="font-mono-code text-xs font-semibold px-2 py-0.5 rounded-full bg-[#F4F4F5] border border-[#E4E4E7] text-[#18181B] shrink-0">${dItems.length}</span>
           </div>
           ${subcatsHtml}
         </div>`);
@@ -1484,10 +1575,12 @@
       const rows = displayList.map(it => {
         const codeEsc = escapeAttr(it.code);
         const zoneText = it.zone ? (ZONES[it.zone] ? ZONES[it.zone].short : `โซน ${it.zone}`) : '-';
-        const descEn = state.showEn && it.nameEn
-          ? `<div class="text-[11px] sm:text-xs font-medium text-[#52525B] leading-snug break-words">${highlightText(it.nameEn, query)}</div>`
+        const hasEn = Boolean(state.showEn && it.nameEn);
+        const descEn = hasEn
+          ? `<div class="text-[11px] sm:text-xs font-medium text-[#52525B] leading-snug line-1" title="${escapeAttr(it.nameEn)}">${highlightText(it.nameEn, query)}</div>`
           : '';
-        const descTh = `<div class="text-xs sm:text-[13.5px] font-semibold text-[#18181B] leading-snug break-words ${descEn ? 'mt-0.5' : ''}">${highlightText(it.nameTh, query)}</div>`;
+        const thClamp = hasEn ? 'line-1 mt-0.5' : 'line-2';
+        const descTh = `<div class="text-xs sm:text-[13.5px] font-semibold text-[#18181B] leading-snug ${thClamp}" title="${escapeAttr(it.nameTh)}">${highlightText(it.nameTh, query)}</div>`;
         return `<tr onclick="openDetailModal('${codeEsc}')" class="bg-[#ECECF0]/60 hover:bg-[#E3E3E8] border-t border-[#DFDFE6] transition cursor-pointer">
           <td class="px-3 py-2 whitespace-nowrap align-top">
             <button type="button" onclick="event.stopPropagation(); copyKeynoteLine('${codeEsc}')" title="แตะเพื่อคัดลอกรหัส ${codeEsc}" class="font-mono-code text-xs font-semibold px-2 py-0.5 rounded-md bg-white hover:bg-[#18181B] border border-[#C4C4CE] text-[#18181B] hover:text-white transition cursor-pointer">${highlightText(it.code, query)}</button>
