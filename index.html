@@ -2,13 +2,13 @@
 <html lang="th"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VANA SOM — BIM Keynote Explorer &amp; Material Manager</title>
+  <title>BIM Keynote — Material &amp; Specification Manager</title>
   <meta name="theme-color" content="#111111">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="VANA SOM Keynote">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='24' fill='%23111111'/%3E%3Crect x='8' y='8' width='112' height='112' rx='18' fill='none' stroke='%237C5C42' stroke-width='4'/%3E%3Ctext x='64' y='78' text-anchor='middle' font-family='monospace' font-weight='700' font-size='52' fill='%23FFFFFF'%3EVS%3C/text%3E%3C/svg%3E">
-  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22VANA%20SOM%20BIM%20Keynote%22%2C%22short_name%22%3A%22VS%20Keynote%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23F4F4F5%22%2C%22theme_color%22%3A%22%23111111%22%7D">
+  <meta name="apple-mobile-web-app-title" content="BIM Keynote">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='24' fill='%23111111'/%3E%3Crect x='8' y='8' width='112' height='112' rx='18' fill='none' stroke='%237C5C42' stroke-width='4'/%3E%3Ctext x='64' y='77' text-anchor='middle' font-family='monospace' font-weight='700' font-size='44' fill='%23FFFFFF'%3EBIM%3C/text%3E%3C/svg%3E">
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22BIM%20Keynote%22%2C%22short_name%22%3A%22BIM%20Keynote%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23F4F4F5%22%2C%22theme_color%22%3A%22%23111111%22%7D">
 
   <!-- โหลดฟอนต์ Noto Sans Thai และ JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -87,37 +87,36 @@
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-[#EBE3DA] selection:text-[#18181B]">
 
-  <!-- ==================== ส่วนหัว (HEADER: โทนขาว-เทา-ดำ + น้ำตาลแซมเล็กน้อย) ==================== -->
+  <!-- ==================== ส่วนหัว (HEADER: โลโก้ BIM + ชื่อ BIM Keynote กระชับ) ==================== -->
   <header class="bg-[#111111] text-white border-b border-[#7C5C42]/50 sticky top-0 z-30">
-    <div class="max-w-6xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2">
-      <!-- โลโก้และชื่อระบบ -->
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 h-12 sm:h-13 flex items-center justify-between gap-2">
+      <!-- โลโก้ BIM และชื่อระบบ BIM Keynote -->
       <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-8 h-8 rounded-lg bg-[#1C1C1F] border border-[#7C5C42]/70 flex items-center justify-center shrink-0">
-          <span class="font-mono-code text-xs font-bold text-white tracking-tighter">VS</span>
+        <div class="px-2 h-7 sm:h-8 rounded-lg bg-[#1C1C1F] border border-[#7C5C42]/80 flex items-center justify-center shrink-0">
+          <span class="font-mono-code text-[11px] sm:text-xs font-bold text-white tracking-tight">BIM</span>
         </div>
         <div class="flex items-baseline gap-2 min-w-0 truncate">
-          <h1 class="text-sm sm:text-base font-semibold tracking-wide text-white truncate">VANA SOM</h1>
-          <span class="text-xs text-[#B89F89] hidden sm:inline truncate">BIM Keynote</span>
+          <h1 class="text-sm sm:text-base font-semibold tracking-wide text-white truncate">BIM Keynote</h1>
         </div>
       </div>
 
-      <!-- ปุ่มเครื่องมือหลักบน Header -->
+      <!-- ปุ่มเครื่องมือหลักบน Header (กระชับ) -->
       <div class="flex items-center gap-1.5 shrink-0">
-        <button onclick="openAddModal()" class="inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded-lg bg-[#7C5C42] hover:bg-[#654933] active:scale-[0.98] text-white text-xs sm:text-sm font-semibold transition cursor-pointer">
+        <button onclick="openAddModal()" class="inline-flex items-center justify-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-lg bg-[#7C5C42] hover:bg-[#654933] active:scale-[0.98] text-white text-xs font-semibold transition cursor-pointer">
           <span>+ เพิ่มวัสดุ</span>
         </button>
 
-        <button id="headerRefreshBtn" onclick="pullFromGoogleSheets({ silent: false, fromHeader: true })" title="ดึงข้อมูลล่าสุดจาก Google Sheets ทั้ง 8 สาขาเดี๋ยวนี้" class="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-zinc-200 hover:text-white text-xs sm:text-sm font-medium border border-white/10 transition cursor-pointer">
+        <button id="headerRefreshBtn" onclick="pullFromGoogleSheets({ silent: false, fromHeader: true })" title="ดึงข้อมูลล่าสุดจาก Google Sheets ทั้ง 8 สาขาเดี๋ยวนี้" class="inline-flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-zinc-200 hover:text-white text-xs font-medium border border-white/10 transition cursor-pointer">
           <svg id="headerSyncIcon" class="w-3.5 h-3.5 text-[#B89F89] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
-          <span class="hidden md:inline">รีเฟรชชีต</span>
+          <span class="hidden md:inline">รีเฟรช</span>
         </button>
 
-        <button id="headerSyncBtn" onclick="openSyncModal()" title="ตั้งค่าการเชื่อมต่อ Google Sheets" class="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-zinc-200 hover:text-white text-xs sm:text-sm font-medium border border-white/10 transition cursor-pointer">
+        <button id="headerSyncBtn" onclick="openSyncModal()" title="ตั้งค่าการเชื่อมต่อ Google Sheets" class="inline-flex items-center justify-center gap-1.5 px-2 sm:px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-zinc-200 hover:text-white text-xs font-medium border border-white/10 transition cursor-pointer">
           <span id="headerSyncDot" class="w-2 h-2 rounded-full bg-zinc-500 shrink-0"></span>
-          <span class="hidden sm:inline">ซิงค์ Sheets</span>
+          <span class="hidden sm:inline">ซิงค์</span>
         </button>
 
-        <button onclick="openExportModal()" class="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-zinc-200 hover:text-white text-xs sm:text-sm font-medium border border-white/10 transition cursor-pointer">
+        <button onclick="openExportModal()" class="inline-flex items-center justify-center gap-1 px-2 sm:px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-zinc-200 hover:text-white text-xs font-medium border border-white/10 transition cursor-pointer">
           <svg class="w-3.5 h-3.5 text-zinc-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
           <span class="hidden sm:inline">ส่งออก</span>
         </button>
@@ -125,101 +124,99 @@
     </div>
   </header>
 
-  <!-- ==================== แถบค้นหา ตัวกรอง และปุ่มควบคุม ==================== -->
+  <!-- ==================== แถบค้นหาและตัวกรองแบบกระชับ 2 แถว (COMPACT TOP BAR) ==================== -->
   <section class="bg-white border-b border-[#E4E4E7]">
-    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-3 space-y-2.5">
-      <!-- ช่องค้นหา Real-time -->
-      <div class="relative">
-        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
-          <svg class="w-4 h-4 text-zinc-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2 space-y-1.5">
+      <!-- แถวที่ 1: ค้นหา + หมวดย่อย + โซน + เฉพาะที่แก้ไข ในแถวเดียวแบบกระชับ -->
+      <div class="grid grid-cols-12 gap-1.5 items-center">
+        <div class="col-span-12 sm:col-span-5 relative">
+          <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none">
+            <svg class="w-3.5 h-3.5 text-zinc-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+          </div>
+          <input id="searchInput" type="text" placeholder="ค้นหารหัส (เช่น A-FL1-100, 101), ชื่อวัสดุ หรือสเปก..." class="w-full pl-8 pr-7 py-1.5 text-xs sm:text-sm bg-[#F4F4F5] border border-[#E4E4E7] rounded-lg focus:outline-none focus:ring-1 focus:ring-[#7C5C42] focus:border-[#7C5C42] focus:bg-white transition placeholder:text-zinc-400">
+          <button id="clearSearchBtn" onclick="clearSearch()" title="ล้างคำค้น" class="hidden absolute inset-y-0 right-0 pr-2 flex items-center text-zinc-400 hover:text-zinc-800 cursor-pointer">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+          </button>
         </div>
-        <input id="searchInput" type="text" placeholder="ค้นหารหัส (เช่น A-FL1-101), ชื่อวัสดุภาษาไทย หรือภาษาอังกฤษ..." class="w-full pl-10 pr-9 py-2.5 text-sm bg-[#F4F4F5] border border-[#E4E4E7] rounded-lg focus:outline-none focus:ring-1 focus:ring-[#7C5C42] focus:border-[#7C5C42] focus:bg-white transition placeholder:text-zinc-400">
-        <button id="clearSearchBtn" onclick="clearSearch()" title="ล้างคำค้น" class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-zinc-400 hover:text-zinc-800 cursor-pointer">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
-        </button>
-      </div>
 
-      <!-- ปุ่มกรองสาขาด่วน (Quick Filter Pills โทนขาว-ดำ-ทอง) -->
-      <div class="flex sm:flex-wrap items-center gap-1.5 overflow-x-auto sm:overflow-visible no-scrollbar" id="disciplineTabs"></div>
-
-      <!-- ตัวกรองย่อย (หมวดย่อย / โซน / เฉพาะที่เพิ่มเอง) -->
-      <div class="grid grid-cols-2 sm:grid-cols-12 gap-2">
-        <div class="col-span-2 sm:col-span-5">
-          <select id="subcatFilter" class="w-full py-1.5 px-2.5 text-xs sm:text-sm bg-[#FAFAFA] border border-[#E4E4E7] rounded-lg focus:outline-none focus:border-[#7C5C42] focus:bg-white transition text-[#18181B]"><option value="ALL">ทุกหมวดย่อย (41 หมวด)</option><option value="G-RG">G-RG — กฎหมายและข้อกำหนดควบคุมอาคาร</option><option value="G-AD">G-AD — บริหารโครงการและเอกสารสัญญา</option><option value="G-AN">G-AN — แกนอ้างอิงและสัญลักษณ์กลาง</option><option value="A-FL">A-FL — งานพื้นและวัสดุปูพื้น</option><option value="A-WL">A-WL — งานผนังและวัสดุกรุผิว</option><option value="A-CL">A-CL — งานฝ้าเพดาน</option><option value="A-RF">A-RF — งานหลังคา ฉนวน และกันซึมดาดฟ้า</option><option value="A-DR">A-DR — งานประตู วงกบ และอุปกรณ์บานประตู</option><option value="A-WN">A-WN — งานหน้าต่าง ช่องแสง และฟาซาดกระจก</option><option value="A-ST">A-ST — งานบันได ราวกันตก และราวจับ</option><option value="A-CB">A-CB — งานเฟอร์นิเจอร์บิลท์อินและเคาน์เตอร์</option><option value="A-PT">A-PT — งานฉากกั้นอาบน้ำ กระจกเงา และม่าน</option><option value="A-WP">A-WP — งานกันซึม ฉนวน และรอยต่อสถาปัตยกรรม</option><option value="S-FD">S-FD — ฐานรากและเสาเข็ม</option><option value="S-CO">S-CO — เสาโครงสร้าง</option><option value="S-BM">S-BM — คานโครงสร้าง</option><option value="S-SL">S-SL — พื้นโครงสร้าง</option><option value="S-RB">S-RB — เหล็กเสริมคอนกรีต</option><option value="S-ST">S-ST — เหล็กรูปพรรณโครงสร้าง</option><option value="S-SW">S-SW — ผนังโครงสร้าง ค.ส.ล.</option><option value="E-DB">E-DB — ตู้เมน MDB ตู้ย่อย และหม้อแปลง</option><option value="E-PW">E-PW — เต้ารับและไฟฟ้ากำลัง</option><option value="E-LT">E-LT — ไฟฟ้าแสงสว่าง</option><option value="E-CM">E-CM — ระบบสื่อสาร ข้อมูล และ CCTV</option><option value="E-FA">E-FA — ระบบแจ้งเหตุเพลิงไหม้</option><option value="P-WS">P-WS — ระบบท่อน้ำดีและน้ำร้อน</option><option value="P-DW">P-DW — ระบบท่อน้ำเสียและระบายน้ำ</option><option value="P-FX">P-FX — สุขภัณฑ์ อ่าง และก๊อกน้ำ</option><option value="P-FP">P-FP — ระบบดับเพลิงและตู้สายฉีดน้ำ</option><option value="M-AC">M-AC — เครื่องปรับอากาศและระบบ VRF</option><option value="M-VT">M-VT — ระบบระบายอากาศ</option><option value="M-EQ">M-EQ — ลิฟต์และเครื่องจักรกล</option><option value="L-GR">L-GR — งานปรับระดับดินและงานดิน</option><option value="L-HS">L-HS — งานดาดแข็ง รั้ว และทางเดิน</option><option value="L-SS">L-SS — งานพรรณไม้และสนามหญ้า</option><option value="L-WP">L-WP — งานสระว่ายน้ำและบ่อน้ำ</option></select>
+        <div class="col-span-6 sm:col-span-4">
+          <select id="subcatFilter" class="w-full py-1.5 px-2 text-xs bg-[#FAFAFA] border border-[#E4E4E7] rounded-lg focus:outline-none focus:border-[#7C5C42] focus:bg-white transition text-[#18181B]"><option value="ALL">ทุกหมวดย่อย (41 หมวด)</option></select>
         </div>
-        <div class="col-span-1 sm:col-span-4">
-          <select id="zoneFilter" class="w-full py-1.5 px-2.5 text-xs sm:text-sm bg-[#FAFAFA] border border-[#E4E4E7] rounded-lg focus:outline-none focus:border-[#7C5C42] focus:bg-white transition text-[#18181B]">
-            <option value="ALL">ทุกโซนพื้นที่</option>
-            <option value="1">โซน 1: ภายนอก</option>
-            <option value="2">โซน 2: ภายในแห้ง</option>
-            <option value="3">โซน 3: ห้องน้ำ/เปียก</option>
-            <option value="NONE">ไม่มีโซน</option>
+
+        <div class="col-span-4 sm:col-span-2">
+          <select id="zoneFilter" class="w-full py-1.5 px-2 text-xs bg-[#FAFAFA] border border-[#E4E4E7] rounded-lg focus:outline-none focus:border-[#7C5C42] focus:bg-white transition text-[#18181B]">
+            <option value="ALL">ทุกโซน</option>
+            <option value="1">โซน 1 ภายนอก</option>
+            <option value="2">โซน 2 ภายในแห้ง</option>
+            <option value="3">โซน 3 ห้องน้ำ/เปียก</option>
+            <option value="NONE">ไม่แยกโซน</option>
           </select>
         </div>
-        <div class="col-span-1 sm:col-span-3">
-          <button id="customOnlyBtn" onclick="toggleCustomOnly()" class="w-full py-1.5 px-2.5 rounded-lg border border-[#E4E4E7] bg-[#FAFAFA] hover:bg-[#F4F4F5] text-[#18181B] text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5 transition cursor-pointer">
-            <span id="customOnlyDot" class="w-2 h-2 rounded-full bg-zinc-300"></span>
-            <span class="truncate">เฉพาะที่เพิ่มเอง</span>
+
+        <div class="col-span-2 sm:col-span-1">
+          <button id="customOnlyBtn" onclick="toggleCustomOnly()" title="แสดงเฉพาะรายการที่เพิ่ม/แก้ไขในเครื่อง" class="w-full py-1.5 px-1.5 rounded-lg border border-[#E4E4E7] bg-[#FAFAFA] hover:bg-[#EBEBED] text-[#18181B] text-[11px] font-medium flex items-center justify-center gap-1 transition cursor-pointer">
+            <span id="customOnlyDot" class="w-1.5 h-1.5 rounded-full bg-zinc-300 shrink-0"></span>
+            <span class="truncate">แก้เอง</span>
           </button>
         </div>
       </div>
 
-      <!-- แถบควบคุมมุมมอง + ภาษา + สรุปจำนวน -->
-      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#E4E4E7] text-xs">
-        <div class="flex items-center gap-2 text-[#71717A]">
-          <span>พบ <strong id="shownCount" class="text-[#18181B] font-mono-code">590</strong> / <strong id="totalCount" class="font-mono-code text-[#18181B]">590</strong></span>
-          <span class="text-zinc-300">·</span>
-          <span>เพิ่มเอง <strong id="customCount" class="text-[#7C5C42] font-mono-code">0</strong></span>
-          <button onclick="resetAllFilters()" class="ml-1 text-[#7C5C42] hover:underline font-medium cursor-pointer">ล้างตัวกรอง</button>
-          <button id="clearCustomAllBtn" onclick="openConfirmClearCustom()" class="hidden text-[#7C5C42] hover:underline font-medium cursor-pointer">ล้างที่เพิ่มเอง</button>
-        </div>
+      <!-- แถวที่ 2: แท็บสาขา (เลื่อนแนวนอนบนมือถือ) + สรุปจำนวนและปุ่มพับ/มุมมองแบบกะทัดรัด -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 pt-1 border-t border-[#F1F1F2]">
+        <div class="flex items-center gap-1 overflow-x-auto no-scrollbar py-0.5" id="disciplineTabs"></div>
 
-        <div class="flex flex-wrap items-center gap-1.5">
-          <!-- ปุ่มพับ/ขยาย (แสดงเฉพาะโหมดดรอปดาวน์) -->
-          <div id="treeControlsGroup" class="flex items-center gap-1">
-            <button onclick="collapseAllTree()" class="px-2.5 py-1 rounded-md border border-[#E4E4E7] bg-white hover:bg-[#F4F4F5] text-[#18181B] text-xs transition cursor-pointer">พับทั้งหมด</button>
-            <button onclick="expandToSubcatsTree()" class="px-2.5 py-1 rounded-md border border-[#E4E4E7] bg-white hover:bg-[#F4F4F5] text-[#18181B] text-xs transition cursor-pointer">ขยายถึงหมวดย่อย</button>
-            <button onclick="expandAllTree()" class="px-2.5 py-1 rounded-md border border-[#E4E4E7] bg-white hover:bg-[#FAFAFA] text-[#7C5C42] text-xs font-medium transition cursor-pointer">ขยายทั้งหมด</button>
+        <div class="flex items-center justify-between sm:justify-end gap-1.5 text-[11px] shrink-0">
+          <div class="flex items-center gap-1.5 text-[#71717A]">
+            <span><strong id="shownCount" class="text-[#18181B] font-mono-code">760</strong>/<span id="totalCount" class="font-mono-code">760</span></span>
+            <span id="customCountWrap" class="hidden sm:inline">· แก้เอง <strong id="customCount" class="text-[#7C5C42] font-mono-code">0</strong></span>
+            <button onclick="resetAllFilters()" class="text-[#7C5C42] hover:underline font-medium cursor-pointer">รีเซ็ต</button>
+            <button id="clearCustomAllBtn" onclick="openConfirmClearCustom()" class="hidden text-[#7C5C42] hover:underline font-medium cursor-pointer">ล้างแก้เอง</button>
           </div>
 
-          <!-- ปุ่มสลับภาษา ไทย+EN / ไทยอย่างเดียว -->
-          <button id="langToggleBtn" onclick="toggleLangMode()" class="px-2.5 py-1 rounded-md border border-[#E4E4E7] bg-[#FAFAFA] hover:bg-[#FAFAFA] text-[#18181B] text-xs font-medium transition cursor-pointer" title="สลับการแสดงภาษาอังกฤษในแถววัสดุ">
-            ไทย+EN
-          </button>
+          <div class="flex items-center gap-1">
+            <div id="treeControlsGroup" class="flex items-center gap-1">
+              <button onclick="collapseAllTree()" title="พับทั้งหมด" class="px-2 py-0.5 rounded border border-[#E4E4E7] bg-white hover:bg-[#F4F4F5] text-[#18181B] text-[11px] transition cursor-pointer">พับ</button>
+              <button onclick="expandToSubcatsTree()" title="ขยายถึงหมวดย่อย" class="px-2 py-0.5 rounded border border-[#E4E4E7] bg-white hover:bg-[#F4F4F5] text-[#18181B] text-[11px] transition cursor-pointer">หมวด</button>
+              <button onclick="expandAllTree()" title="ขยายทั้งหมด" class="px-2 py-0.5 rounded border border-[#E4E4E7] bg-white hover:bg-[#FAFAFA] text-[#7C5C42] text-[11px] font-medium transition cursor-pointer">ขยาย</button>
+            </div>
 
-          <!-- สลับมุมมอง ดรอปดาวน์ / ตาราง -->
-          <div class="inline-flex rounded-md bg-[#F4F4F5] p-0.5 border border-[#E4E4E7]">
-            <button id="viewTreeBtn" onclick="setViewMode('tree')" class="px-2.5 py-1 rounded text-xs font-medium bg-[#18181B] text-white transition cursor-pointer">ดรอปดาวน์</button>
-            <button id="viewTableBtn" onclick="setViewMode('table')" class="px-2.5 py-1 rounded text-xs font-medium text-[#71717A] hover:text-[#18181B] transition cursor-pointer">ตาราง</button>
+            <button id="langToggleBtn" onclick="toggleLangMode()" class="px-2 py-0.5 rounded border border-[#E4E4E7] bg-[#FAFAFA] hover:bg-[#F4F4F5] text-[#18181B] text-[11px] font-medium transition cursor-pointer" title="สลับการแสดงภาษาอังกฤษ">
+              ไทย+EN
+            </button>
+
+            <div class="inline-flex rounded bg-[#F4F4F5] p-0.5 border border-[#E4E4E7]">
+              <button id="viewTreeBtn" onclick="setViewMode('tree')" class="px-2 py-0.5 rounded text-[11px] font-medium bg-[#18181B] text-white transition cursor-pointer">ชั้นข้อมูล</button>
+              <button id="viewTableBtn" onclick="setViewMode('table')" class="px-2 py-0.5 rounded text-[11px] font-medium text-[#71717A] hover:text-[#18181B] transition cursor-pointer">ตาราง</button>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== เนื้อหาหลัก (SINGLE-LINE MINIMALIST ACCORDION / TABLE) ==================== -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-4">
+  <!-- ==================== เนื้อหาหลัก (DEPTH-SHADED HIERARCHY & FULL MOBILE TEXT) ==================== -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-2.5 sm:px-6 py-3">
     <div id="keynoteContainer" class="space-y-2"></div>
 
     <!-- สถานะไม่พบข้อมูล -->
     <div id="emptyState" class="hidden bg-white border border-[#E4E4E7] rounded-xl p-10 text-center">
       <p class="text-sm font-semibold text-[#18181B]">ไม่พบรายการวัสดุที่ตรงกับเงื่อนไข</p>
-      <p class="text-xs text-[#71717A] mt-1">ลองเปลี่ยนคำค้นหา หรือกดล้างตัวกรองเพื่อดูข้อมูลทั้งหมด</p>
-      <button onclick="resetAllFilters()" class="mt-4 px-4 py-2 rounded-lg bg-[#18181B] hover:bg-zinc-800 text-white text-xs font-medium transition cursor-pointer">ล้างตัวกรองทั้งหมด</button>
+      <p class="text-xs text-[#71717A] mt-1">ลองเปลี่ยนคำค้นหา หรือกดรีเซ็ตตัวกรองเพื่อดูข้อมูลทั้งหมด</p>
+      <button onclick="resetAllFilters()" class="mt-4 px-4 py-2 rounded-lg bg-[#18181B] hover:bg-zinc-800 text-white text-xs font-medium transition cursor-pointer">รีเซ็ตตัวกรองทั้งหมด</button>
     </div>
   </main>
 
   <!-- ==================== FOOTER ==================== -->
-  <footer class="bg-white border-t border-[#E4E4E7] py-3.5 mt-6">
-    <div class="max-w-6xl mx-auto px-3 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-1.5 text-[11px] text-[#71717A]">
-      <p><strong class="text-[#18181B]">VANA SOM</strong> — BIM Keynote Explorer &amp; Material Manager</p>
-      <p class="font-mono-code">v4.4 · 8 Disciplines · 41 Subcategories · Monochrome Edition</p>
+  <footer class="bg-white border-t border-[#E4E4E7] py-3 mt-4">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-1 text-[11px] text-[#71717A]">
+      <p><strong class="text-[#18181B]">BIM Keynote</strong> — Material &amp; Specification Manager</p>
+      <p class="font-mono-code">v5.0 · 8 Disciplines · 41 Subcategories · Sustainable Two-Way Sync</p>
     </div>
   </footer>
 
   <!-- ==================== MODAL 1: เพิ่ม / แก้ไขวัสดุ ==================== -->
-  <div id="itemModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/55 backdrop-blur-xs p-3 sm:p-4 overflow-y-auto">
-    <div class="bg-white rounded-xl shadow-2xl border border-[#E4E4E7] w-full max-w-lg overflow-hidden my-auto">
+  <div id="itemModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-[#ECECEF] rounded-xl shadow-2xl border border-[#D4D4D8] w-full max-w-lg overflow-hidden my-auto">
       <div class="bg-[#111111] text-white px-5 py-3.5 flex items-center justify-between border-b border-[#7C5C42]/45">
         <div>
           <h2 id="itemModalTitle" class="text-sm sm:text-base font-semibold text-white">เพิ่มวัสดุใหม่</h2>
@@ -282,13 +279,22 @@
         </div>
 
         <div>
-          <label class="block text-xs font-medium text-[#18181B] mb-1">คำบรรยายวัสดุ (ภาษาไทย) <span class="text-rose-500">*</span></label>
-          <input id="formNameTh" type="text" required="" placeholder="เช่น กระเบื้องพอร์ซเลนกันลื่น R11 ขนาด 60x60 ซม." class="w-full py-2 px-3 text-sm bg-[#FAFAFA] border border-[#E4E4E7] rounded-lg focus:outline-none focus:border-[#7C5C42] focus:bg-white">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <label class="block text-xs font-medium text-[#18181B]">คำบรรยายวัสดุ (ภาษาไทย) <span class="text-[#7C5C42]">*</span></label>
+            <span id="smartPrefixBadge" class="text-[10px] text-[#7C5C42] font-medium">ขึ้นต้นหมวดอัตโนมัติ</span>
+          </div>
+          <input id="formNameTh" type="text" required="" placeholder="เช่น พื้นกระเบื้องพอร์ซเลน ผิวด้าน ขนาด 60x60 ซม." class="w-full py-2 px-3 text-sm bg-white border border-[#D4D4D8] rounded-lg focus:outline-none focus:border-[#7C5C42]">
+          <div id="smartQuickChips" class="flex flex-wrap items-center gap-1 mt-1.5">
+            <button type="button" onclick="appendSpecChip(' ขนาด  ซม.')" class="px-2 py-0.5 rounded bg-white hover:bg-[#18181B] text-[#52525B] hover:text-white border border-[#D4D4D8] text-[10px] transition cursor-pointer">+ ขนาด ... ซม.</button>
+            <button type="button" onclick="appendSpecChip(' หนา  มม.')" class="px-2 py-0.5 rounded bg-white hover:bg-[#18181B] text-[#52525B] hover:text-white border border-[#D4D4D8] text-[10px] transition cursor-pointer">+ หนา ... มม.</button>
+            <button type="button" onclick="appendSpecChip(' ผิวด้าน')" class="px-2 py-0.5 rounded bg-white hover:bg-[#18181B] text-[#52525B] hover:text-white border border-[#D4D4D8] text-[10px] transition cursor-pointer">+ ผิวด้าน</button>
+            <button type="button" onclick="appendSpecChip(' สี')" class="px-2 py-0.5 rounded bg-white hover:bg-[#18181B] text-[#52525B] hover:text-white border border-[#D4D4D8] text-[10px] transition cursor-pointer">+ สี...</button>
+          </div>
         </div>
 
         <div>
-          <label class="block text-xs font-medium text-[#18181B] mb-1">คำบรรยายวัสดุ (ภาษาอังกฤษ) <span class="text-rose-500">*</span></label>
-          <input id="formNameEn" type="text" required="" placeholder="เช่น Anti-Slip Porcelain Tile R11 60x60 cm" class="w-full py-2 px-3 text-sm bg-[#FAFAFA] border border-[#E4E4E7] rounded-lg focus:outline-none focus:border-[#7C5C42] focus:bg-white">
+          <label class="block text-xs font-medium text-[#18181B] mb-1">คำบรรยายวัสดุ (ภาษาอังกฤษ)</label>
+          <input id="formNameEn" type="text" placeholder="เช่น Matte Porcelain Floor Tile 60x60 cm" class="w-full py-2 px-3 text-sm bg-white border border-[#D4D4D8] rounded-lg focus:outline-none focus:border-[#7C5C42]">
         </div>
 
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
@@ -324,8 +330,8 @@
   </div>
 
   <!-- ==================== MODAL 2: เชื่อมต่อ Google Sheets (Two-Way Sync) ==================== -->
-  <div id="syncModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/55 backdrop-blur-xs p-3 sm:p-4 overflow-y-auto">
-    <div class="bg-white rounded-xl shadow-2xl border border-[#E4E4E7] w-full max-w-3xl overflow-hidden my-auto max-h-[92vh] flex flex-col">
+  <div id="syncModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-[#ECECEF] rounded-xl shadow-2xl border border-[#D4D4D8] w-full max-w-3xl overflow-hidden my-auto max-h-[92vh] flex flex-col">
       <div class="bg-[#111111] text-white px-5 py-3.5 flex items-center justify-between border-b border-[#7C5C42]/45 shrink-0">
         <div>
           <h2 class="text-sm sm:text-base font-semibold">เชื่อมต่อ Google Sheets (Two-Way Sync)</h2>
@@ -430,8 +436,8 @@
   </div>
 
   <!-- ==================== MODAL 3: ส่งออกไฟล์ (EXPORT) ==================== -->
-  <div id="exportModal" class="fixed inset-0 z-50 items-center justify-center bg-black/55 backdrop-blur-xs p-3 sm:p-4 hidden">
-    <div class="bg-white rounded-xl shadow-2xl border border-[#E4E4E7] w-full max-w-md overflow-hidden">
+  <div id="exportModal" class="fixed inset-0 z-50 items-center justify-center bg-black/60 backdrop-blur-xs p-3 sm:p-4 hidden">
+    <div class="bg-[#ECECEF] rounded-xl shadow-2xl border border-[#D4D4D8] w-full max-w-md overflow-hidden">
       <div class="bg-[#111111] text-white px-5 py-3.5 flex items-center justify-between border-b border-[#7C5C42]/45">
         <div>
           <h2 class="text-sm sm:text-base font-semibold">ส่งออกไฟล์ฐานข้อมูล Keynote</h2>
@@ -503,8 +509,8 @@
   </div>
 
   <!-- ==================== MODAL 4: ยืนยันการลบ (แทน confirm()) ==================== -->
-  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/55 backdrop-blur-xs p-4">
-    <div class="bg-white rounded-xl shadow-2xl border border-[#E4E4E7] w-full max-w-sm overflow-hidden p-5">
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-4">
+    <div class="bg-[#ECECEF] rounded-xl shadow-2xl border border-[#D4D4D8] w-full max-w-sm overflow-hidden p-5">
       <h3 id="confirmTitle" class="text-sm font-semibold text-[#18181B]">ยืนยันการดำเนินการ</h3>
       <p id="confirmMessage" class="text-xs text-[#71717A] mt-1.5 leading-relaxed"></p>
       <div class="flex items-center justify-end gap-2 mt-5">
@@ -514,65 +520,65 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL 5: ป๊อปอัปรายละเอียดวัสดุแบบกะทัดรัด (MONOCHROME + WARM BROWN) ==================== -->
+  <!-- ==================== MODAL 5: หน้าต่างลอยรายละเอียดวัสดุ (พื้นสีเทาอ่อน #ECECEF + การ์ดในสีขาว) ==================== -->
   <div id="detailModal" onclick="if(event.target===this) closeDetailModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-3 sm:p-4 overflow-y-auto">
-    <div class="bg-white text-[#18181B] rounded-xl shadow-2xl border border-[#E4E4E7] w-full max-w-xl overflow-hidden my-auto">
-      <div class="px-5 py-4 sm:px-5 sm:py-5 space-y-3.5">
+    <div class="bg-[#ECECEF] text-[#18181B] rounded-xl shadow-2xl border border-[#D4D4D8] w-full max-w-xl overflow-hidden my-auto">
+      <div class="px-4 py-4 sm:px-5 sm:py-5 space-y-3">
         <!-- แถวบน: Breadcrumb + รหัส + ป้าย BIM Keynote + ปุ่มปิด -->
         <div class="flex items-start justify-between gap-3">
           <div class="min-w-0 space-y-1 flex-1">
-            <div id="detailBreadcrumb" class="text-[11px] sm:text-xs text-[#71717A] flex flex-wrap items-center gap-1.5"></div>
+            <div id="detailBreadcrumb" class="text-[11px] sm:text-xs text-[#52525B] flex flex-wrap items-center gap-1.5"></div>
             <div class="flex flex-wrap items-center gap-2.5 pt-0.5">
-              <span id="detailCode" class="font-mono-code text-2xl sm:text-3xl font-bold text-[#7C5C42] tracking-wide leading-tight"></span>
+              <span id="detailCode" class="font-mono-code text-2xl sm:text-3xl font-bold text-[#18181B] tracking-wide leading-tight"></span>
               <span id="detailStatusBadge" class="text-[11px] font-medium px-2.5 py-0.5 rounded-full"></span>
             </div>
           </div>
-          <button onclick="closeDetailModal()" title="ปิดหน้าต่าง (Esc)" class="p-1.5 rounded-lg hover:bg-[#F4F4F5] text-[#71717A] hover:text-[#18181B] shrink-0 transition cursor-pointer">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+          <button onclick="closeDetailModal()" title="ปิดหน้าต่าง (Esc)" class="p-1.5 rounded-lg bg-white/80 hover:bg-white text-[#52525B] hover:text-[#18181B] border border-[#D4D4D8] shrink-0 transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
           </button>
         </div>
 
-        <!-- กล่องคำศัพท์ ภาษาไทย และ ภาษาอังกฤษ (ตัดปุ่มคัดลอกแยกด้านขวาออกตามคำสั่ง #1) -->
-        <div class="grid grid-cols-1 gap-2.5">
-          <div class="rounded-lg bg-[#FAFAFA] border border-[#E4E4E7] px-3.5 py-3">
+        <!-- กล่องคำศัพท์ ภาษาไทย และ ภาษาอังกฤษ -->
+        <div class="grid grid-cols-1 gap-2">
+          <div class="rounded-lg bg-white border border-[#D4D4D8] px-3.5 py-2.5">
             <div class="text-[10px] font-semibold uppercase tracking-wider text-[#7C5C42]">ชื่อวัสดุ / รายการ (ภาษาไทย)</div>
             <h2 id="detailNameTh" class="text-base sm:text-lg font-bold text-[#18181B] leading-snug mt-0.5"></h2>
           </div>
 
-          <div class="rounded-lg bg-[#FAFAFA] border border-[#E4E4E7] px-3.5 py-2.5">
+          <div class="rounded-lg bg-white border border-[#D4D4D8] px-3.5 py-2">
             <div class="text-[10px] font-semibold uppercase tracking-wider text-[#71717A]">Material Description (English)</div>
             <p id="detailNameEn" class="text-xs sm:text-sm font-medium text-[#3F3F46] leading-snug mt-0.5"></p>
           </div>
         </div>
 
         <!-- ส่วนรายละเอียดสินค้า & สเปกวัสดุ -->
-        <div class="rounded-lg bg-[#FAFAFA] border border-[#E4E4E7] p-3.5 space-y-2.5">
+        <div id="detailProductBox" class="rounded-lg bg-white border border-[#D4D4D8] p-3.5 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
             <div class="text-[11px] font-semibold uppercase tracking-wider text-[#7C5C42]">รายละเอียดสินค้า &amp; สเปกวัสดุ</div>
-            <button id="detailCopySpecBtn" class="px-2.5 py-1 rounded bg-white hover:bg-[#F4F4F5] text-[#18181B] text-[11px] font-medium border border-[#D4D4D8] transition cursor-pointer">คัดลอกสเปกสินค้า</button>
+            <button id="detailCopySpecBtn" class="px-2.5 py-1 rounded bg-[#F4F4F5] hover:bg-[#E4E4E7] text-[#18181B] text-[11px] font-medium border border-[#D4D4D8] transition cursor-pointer">คัดลอกสเปกสินค้า</button>
           </div>
 
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
-            <div class="rounded-md bg-white border border-[#E4E4E7] px-2.5 py-1.5">
+          <div id="detailMetricsGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+            <div class="rounded-md bg-[#F7F7F8] border border-[#E4E4E7] px-2.5 py-1.5">
               <div class="text-[10px] text-[#71717A]">ยี่ห้อ / แบรนด์</div>
               <div id="detailBrand" class="text-xs font-semibold text-[#18181B] mt-0.5 truncate">-</div>
             </div>
-            <div class="rounded-md bg-white border border-[#E4E4E7] px-2.5 py-1.5">
+            <div class="rounded-md bg-[#F7F7F8] border border-[#E4E4E7] px-2.5 py-1.5">
               <div class="text-[10px] text-[#71717A]">รุ่น / รหัสสินค้า</div>
               <div id="detailModel" class="font-mono-code text-xs font-semibold text-[#18181B] mt-0.5 truncate">-</div>
             </div>
-            <div class="rounded-md bg-white border border-[#E4E4E7] px-2.5 py-1.5">
+            <div class="rounded-md bg-[#F7F7F8] border border-[#E4E4E7] px-2.5 py-1.5">
               <div class="text-[10px] text-[#71717A]">หน่วยนับ</div>
               <div id="detailUnit" class="text-xs font-semibold text-[#18181B] mt-0.5">-</div>
             </div>
-            <div class="rounded-md bg-white border border-[#E4E4E7] px-2.5 py-1.5">
+            <div class="rounded-md bg-[#F7F7F8] border border-[#E4E4E7] px-2.5 py-1.5">
               <div class="text-[10px] text-[#71717A]">ราคาต่อหน่วย</div>
               <div id="detailPrice" class="font-mono-code text-xs font-semibold text-[#7C5C42] mt-0.5">-</div>
             </div>
           </div>
 
           <div class="space-y-1.5 pt-0.5">
-            <p id="detailSpecNote" class="hidden text-xs text-[#3F3F46] bg-[#FAF7F4] border border-[#E2D9D0] rounded-md px-2.5 py-2 leading-relaxed"></p>
+            <p id="detailSpecNote" class="hidden text-xs text-[#27272A] bg-[#F7F5F2] border border-[#DFD6CC] rounded-md px-2.5 py-2 leading-relaxed"></p>
             <p id="detailUsageText" class="text-xs text-[#52525B] leading-relaxed"></p>
           </div>
 
@@ -582,16 +588,16 @@
           </div>
         </div>
 
-        <!-- แถวปุ่มคัดลอกรหัสคู่ภาษา และลิงก์เปิดแก้ใน Google Sheets -->
-        <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-[#E4E4E7]">
+        <!-- แถวปุ่มคัดลอกรหัสคู่ภาษา + แก้ไขในแอป + เปิดแก้ในชีต -->
+        <div class="flex flex-wrap items-center gap-1.5 pt-2.5 border-t border-[#D4D4D8]">
           <button id="detailCopyCodeBtn" class="px-3.5 py-2 rounded-lg bg-[#18181B] hover:bg-[#27272A] text-white text-xs sm:text-[13px] font-semibold transition cursor-pointer">คัดลอกรหัส</button>
           <button id="detailCopyCodeThBtn" class="px-3 py-2 rounded-lg bg-white hover:bg-[#F4F4F5] text-[#18181B] text-xs sm:text-[13px] font-medium border border-[#D4D4D8] transition cursor-pointer">รหัส + ไทย</button>
           <button id="detailCopyCodeEnBtn" class="px-3 py-2 rounded-lg bg-white hover:bg-[#F4F4F5] text-[#52525B] text-xs sm:text-[13px] font-medium border border-[#D4D4D8] transition cursor-pointer">รหัส + EN</button>
-          <a id="detailOpenSheetLink" href="#" target="_blank" rel="noopener" class="px-3 py-2 rounded-lg bg-[#FAF7F4] hover:bg-[#F0E9E1] text-[#7C5C42] text-xs font-medium border border-[#E2D9D0] transition">เปิดแก้ในชีต</a>
+          <a id="detailOpenSheetLink" href="#" target="_blank" rel="noopener" class="px-3 py-2 rounded-lg bg-[#FAF7F4] hover:bg-[#EFE8E0] text-[#7C5C42] text-xs font-medium border border-[#DFD6CC] transition">เปิดในชีต</a>
 
-          <div id="detailCustomActions" class="hidden ml-auto flex items-center gap-1.5">
-            <button id="detailEditBtn" class="px-3 py-2 rounded-lg bg-[#F4F4F5] hover:bg-[#E4E4E7] text-[#18181B] text-xs font-medium border border-[#D4D4D8] transition cursor-pointer">แก้ไข</button>
-            <button id="detailDeleteBtn" class="px-3 py-2 rounded-lg bg-white hover:bg-[#18181B] text-[#52525B] hover:text-white text-xs font-medium border border-[#D4D4D8] transition cursor-pointer">ลบ</button>
+          <div id="detailCustomActions" class="ml-auto flex items-center gap-1.5">
+            <button id="detailEditBtn" class="px-3 py-2 rounded-lg bg-white hover:bg-[#18181B] text-[#18181B] hover:text-white text-xs font-medium border border-[#D4D4D8] transition cursor-pointer">แก้ไข</button>
+            <button id="detailDeleteBtn" class="hidden px-2.5 py-2 rounded-lg bg-white hover:bg-[#18181B] text-[#52525B] hover:text-white text-xs font-medium border border-[#D4D4D8] transition cursor-pointer">ลบ</button>
           </div>
         </div>
       </div>
@@ -633,6 +639,9 @@
     const STORAGE_KEY_SHEET_CACHE = 'vanasom_bim_sheet_cache_v4';
     const STORAGE_KEY_SHEET_SERIES = 'vanasom_bim_sheet_series_v4';
     const STORAGE_KEY_SHEET_OK_DISCS = 'vanasom_bim_sheet_ok_discs_v4';
+    const STORAGE_KEY_PENDING_QUEUE = 'bim_keynote_pending_queue_v5';
+    const STORAGE_KEY_DYNAMIC_SHEETS = 'bim_keynote_dynamic_sheets_v5';
+    const MASTER_SHEET_ID = '1rlOF9-HIFEOsaRWLskjm0fMUJqBBPC9X_hO53sZgfd4';
     const DEFAULT_DRIVE_FOLDER_URL = 'https://drive.google.com/drive/folders/1926UiVt7rVO0bFfCPd7BPahl8PjfMYJA';
     const DEFAULT_MASTER_URL = 'https://docs.google.com/spreadsheets/d/1rlOF9-HIFEOsaRWLskjm0fMUJqBBPC9X_hO53sZgfd4/edit';
     const DEFAULT_UPDATED_AT = '2026-12-26T08:00:00+07:00';
@@ -1279,7 +1288,10 @@
         }
         if (state.customOnly && !it.isCustom) return false;
         if (q) {
-          const hay = `${it.code} ${it.nameTh} ${it.nameEn} ${it.brand || ''} ${it.model || ''} ${it.spec || ''}`.toLowerCase();
+          const sPrefix = it.zone ? `${it.subcat}${it.zone}` : it.subcat;
+          const sKey = `${sPrefix}-${it.series}`;
+          const sInfo = SERIES_TITLES[sKey];
+          const hay = `${it.code} ${sKey} ${sInfo ? sInfo.th + ' ' + sInfo.en : ''} ${it.nameTh} ${it.nameEn} ${it.brand || ''} ${it.model || ''} ${it.spec || ''}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -1321,9 +1333,9 @@
         const cls = active
           ? 'bg-[#18181B] text-white border-[#18181B] font-semibold'
           : 'bg-[#FAFAFA] hover:bg-[#F4F4F5] text-[#18181B] border-[#E4E4E7] font-medium';
-        return `<button onclick="selectDiscipline('${t.code}')" class="shrink-0 px-2.5 py-1.5 rounded-lg border text-xs flex items-center gap-1.5 transition cursor-pointer ${cls}">
+        return `<button onclick="selectDiscipline('${t.code}')" class="shrink-0 px-2 py-1 rounded-md border text-[11px] flex items-center gap-1 transition cursor-pointer ${cls}">
           <span>${escapeHtml(t.label)}</span>
-          <span class="font-mono-code text-[10px] ${active ? 'text-[#B89F89]' : 'text-[#71717A]'}">${counts[t.code] || 0}</span>
+          <span class="font-mono-code text-[10px] ${active ? 'text-[#D6C3B3]' : 'text-[#71717A]'}">${counts[t.code] || 0}</span>
         </button>`;
       }).join('');
     }
@@ -1372,12 +1384,12 @@
       const btn = document.getElementById('customOnlyBtn');
       const dot = document.getElementById('customOnlyDot');
       if (state.customOnly) {
-        btn.className = 'w-full py-1.5 px-2.5 rounded-lg border border-[#18181B] bg-[#18181B] text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition cursor-pointer';
-        dot.className = 'w-2 h-2 rounded-full bg-[#7C5C42]';
+        btn.className = 'w-full py-1.5 px-1.5 rounded-lg border border-[#18181B] bg-[#18181B] text-white text-[11px] font-semibold flex items-center justify-center gap-1 transition cursor-pointer';
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-[#B89F89] shrink-0';
         autoExpandMatchingBranches(getFilteredItems());
       } else {
-        btn.className = 'w-full py-1.5 px-2.5 rounded-lg border border-[#E4E4E7] bg-[#FAFAFA] hover:bg-[#F4F4F5] text-[#18181B] text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5 transition cursor-pointer';
-        dot.className = 'w-2 h-2 rounded-full bg-zinc-300';
+        btn.className = 'w-full py-1.5 px-1.5 rounded-lg border border-[#E4E4E7] bg-[#FAFAFA] hover:bg-[#EBEBED] text-[#18181B] text-[11px] font-medium flex items-center justify-center gap-1 transition cursor-pointer';
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-zinc-300 shrink-0';
       }
       renderMainContent();
     }
@@ -1395,8 +1407,8 @@
 
       const btn = document.getElementById('customOnlyBtn');
       const dot = document.getElementById('customOnlyDot');
-      btn.className = 'w-full py-1.5 px-2.5 rounded-lg border border-[#E4E4E7] bg-[#FAFAFA] hover:bg-[#F4F4F5] text-[#18181B] text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5 transition cursor-pointer';
-      dot.className = 'w-2 h-2 rounded-full bg-zinc-300';
+      btn.className = 'w-full py-1.5 px-1.5 rounded-lg border border-[#E4E4E7] bg-[#FAFAFA] hover:bg-[#EBEBED] text-[#18181B] text-[11px] font-medium flex items-center justify-center gap-1 transition cursor-pointer';
+      dot.className = 'w-1.5 h-1.5 rounded-full bg-zinc-300 shrink-0';
 
       collapseAllTree(false);
       if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
@@ -1419,12 +1431,12 @@
       const treeCtrl = document.getElementById('treeControlsGroup');
 
       if (mode === 'tree') {
-        treeBtn.className = 'px-2.5 py-1 rounded text-xs font-medium bg-[#18181B] text-white transition cursor-pointer';
-        tableBtn.className = 'px-2.5 py-1 rounded text-xs font-medium text-[#71717A] hover:text-[#18181B] transition cursor-pointer';
+        treeBtn.className = 'px-2 py-0.5 rounded text-[11px] font-medium bg-[#18181B] text-white transition cursor-pointer';
+        tableBtn.className = 'px-2 py-0.5 rounded text-[11px] font-medium text-[#71717A] hover:text-[#18181B] transition cursor-pointer';
         treeCtrl.classList.remove('hidden');
       } else {
-        tableBtn.className = 'px-2.5 py-1 rounded text-xs font-medium bg-[#18181B] text-white transition cursor-pointer';
-        treeBtn.className = 'px-2.5 py-1 rounded text-xs font-medium text-[#71717A] hover:text-[#18181B] transition cursor-pointer';
+        tableBtn.className = 'px-2 py-0.5 rounded text-[11px] font-medium bg-[#18181B] text-white transition cursor-pointer';
+        treeBtn.className = 'px-2 py-0.5 rounded text-[11px] font-medium text-[#71717A] hover:text-[#18181B] transition cursor-pointer';
         treeCtrl.classList.add('hidden');
       }
       renderMainContent();
@@ -1489,45 +1501,87 @@
     }
 
     // =========================================================================
-    // 5. เรนเดอร์เนื้อหาหลัก (Ultra-Minimal Single-Line Accordion & Table View)
+    // 5. เรนเดอร์เนื้อหาหลัก (Depth-Shaded Gray Levels + Mobile Full-Text Rows + Copyable Series 100/200/300)
+    //    - Level 1 (สาขา): สีขาว #FFFFFF (อ่อนสุด)
+    //    - Level 2 (หมวดย่อย): สีเทาอ่อน #EFEFF2 (เข้มกว่า Level 1)
+    //    - ชั้นโซน (ถ้ามี): สีเทาอ่อนกลาง #E2E2E7
+    //    - Level 3 (กลุ่มหลักร้อย 100/200/300): สีเทากลาง #D2D2D9 (เข้มกว่า Level 2 + กดคัดลอกรหัสตั้งต้นได้ทันที)
+    //    - ข้อมูลลึกสุด (รายการวัสดุ A-FL1-101): สีเทาเข้ม #3A3A40 ตัวอักษรขาวคมชัด แสดงข้อความ+สเปกเต็มความกว้าง ไม่ตัดคำ ไม่รกปุ่มหลัง
     // =========================================================================
+    function buildVirtualSeriesItem(seriesKey) {
+      const m = String(seriesKey || '').toUpperCase().match(/^([A-Z])-([A-Z]{2})([123])?-(\d{3})$/);
+      if (!m) return null;
+      const disc = m[1];
+      const subcat = `${m[1]}-${m[2]}`;
+      const zone = m[3] || '';
+      const series = parseInt(m[4], 10);
+      const info = SERIES_TITLES[seriesKey];
+      if (!info) return null;
+      return {
+        code: seriesKey,
+        disc,
+        subcat,
+        zone,
+        series,
+        nameTh: info.th,
+        nameEn: info.en || '',
+        brand: '',
+        model: '',
+        unit: '',
+        price: '',
+        spec: 'รหัสตั้งต้นหลักร้อยสำหรับระบุประเภทวัสดุเบื้องต้นในแบบก่อสร้าง (ทีมผู้อนุมัติสามารถมารันเลขย่อย -01, -02 ภายหลังได้)',
+        updatedAt: '',
+        isCustom: false,
+        isSeriesCode: true
+      };
+    }
+
+    function findAnyKeynoteItem(code) {
+      const clean = String(code || '').trim().toUpperCase();
+      const found = getAllItems().find(i => i.code === clean);
+      if (found) return found;
+      return buildVirtualSeriesItem(clean);
+    }
+
     function renderMaterialRow(it, query) {
       const codeEsc = escapeAttr(it.code);
       const descTh = highlightText(it.nameTh, query);
       const descEn = state.showEn && it.nameEn
-        ? `<div class="text-[11px] sm:text-xs text-[#71717A] truncate">${highlightText(it.nameEn, query)}</div>`
-        : '';
-      const customBadge = it.isCustom
-        ? `<span class="shrink-0 w-1.5 h-1.5 rounded-full bg-[#7C5C42]" title="รายการที่เพิ่มเอง"></span>`
-        : '';
-      const prodMeta = (it.brand || it.price)
-        ? `<div class="flex flex-wrap items-center gap-1 mt-0.5">
-            ${it.brand ? `<span class="px-1.5 py-0.5 rounded bg-[#F4F4F5] border border-[#E4E4E7] text-[10px] font-medium text-[#3F3F46]">${escapeHtml(it.brand)}${it.model ? ' · ' + escapeHtml(it.model) : ''}</span>` : ''}
-            ${it.price ? `<span class="px-1.5 py-0.5 rounded bg-[#FAFAFA] border border-[#E2D9D0] text-[10px] font-mono-code font-semibold text-[#7C5C42]">${escapeHtml(it.price)}${it.unit ? ' ฿/' + escapeHtml(it.unit) : ' ฿'}</span>` : ''}
-          </div>`
+        ? `<div class="text-[11px] sm:text-xs text-[#D4D4D8] leading-snug break-words mt-0.5">${highlightText(it.nameEn, query)}</div>`
         : '';
 
-      return `<div onclick="openDetailModal('${codeEsc}')" class="group flex items-center justify-between gap-2 px-3 sm:px-4 min-h-[48px] py-2 bg-white hover:bg-[#FAFAFA] border-t border-[#F1F1F2] transition cursor-pointer">
-        <div class="flex items-start sm:items-center gap-2.5 min-w-0 flex-1">
-          <button type="button" onclick="event.stopPropagation(); copyItemCode('${codeEsc}')" title="คลิกเพื่อคัดลอกรหัส" class="shrink-0 font-mono-code text-xs font-semibold px-2 py-0.5 rounded bg-[#F4F4F5] group-hover:bg-[#18181B] text-[#18181B] group-hover:text-white border border-[#E4E4E7] group-hover:border-[#18181B] transition cursor-pointer mt-0.5 sm:mt-0">
-            ${highlightText(it.code, query)}
-          </button>
-          ${customBadge}
-          <div class="min-w-0 flex-1">
-            <div class="text-xs sm:text-[13px] font-medium text-[#18181B] truncate">${descTh}</div>
-            ${descEn}
-            ${prodMeta}
-          </div>
-        </div>
+      const metaTags = [];
+      if (it.unit) {
+        metaTags.push(`<span class="px-1.5 py-0.5 rounded bg-white/10 text-[#F4F4F5] text-[10px] font-medium">${escapeHtml(it.unit)}</span>`);
+      }
+      if (it.brand || it.model) {
+        metaTags.push(`<span class="px-1.5 py-0.5 rounded bg-white/10 text-[#E4E4E7] text-[10px] font-medium">${escapeHtml([it.brand, it.model].filter(Boolean).join(' · '))}</span>`);
+      }
+      if (it.price) {
+        metaTags.push(`<span class="px-1.5 py-0.5 rounded bg-[#7C5C42]/40 border border-[#B89F89]/40 text-[#F5EBE1] text-[10px] font-mono-code font-semibold">${escapeHtml(it.price)}${it.unit ? ' ฿/' + escapeHtml(it.unit) : ' ฿'}</span>`);
+      }
+      if (it.isCustom) {
+        metaTags.push(`<span class="px-1.5 py-0.5 rounded bg-[#7C5C42] text-white text-[10px] font-medium">แก้เอง</span>`);
+      }
 
-        <div onclick="event.stopPropagation()" class="flex items-center gap-1 shrink-0">
-          <button type="button" onclick="copyItemCode('${codeEsc}')" title="คัดลอกเฉพาะรหัส" class="px-2 py-1 rounded border border-[#E4E4E7] bg-white hover:bg-[#18181B] hover:text-white hover:border-[#18181B] text-[11px] font-medium text-[#18181B] transition cursor-pointer">รหัส</button>
-          <button type="button" onclick="copyItemTh('${codeEsc}')" title="คัดลอกคำศัพท์ภาษาไทย" class="px-2 py-1 rounded border border-[#E2D9D0] bg-[#FAFAFA] hover:bg-[#18181B] hover:text-white hover:border-[#18181B] text-[11px] font-semibold text-[#7C5C42] transition cursor-pointer">ไทย</button>
-          ${it.nameEn ? `<button type="button" onclick="copyItemEn('${codeEsc}')" title="คัดลอกคำศัพท์ภาษาอังกฤษ (English)" class="px-2 py-1 rounded border border-[#E4E4E7] bg-white hover:bg-[#18181B] hover:text-white hover:border-[#18181B] text-[11px] font-mono-code font-semibold text-[#3F3F46] transition cursor-pointer">EN</button>` : ''}
-          ${it.isCustom ? `
-            <button type="button" onclick="openEditModal('${codeEsc}')" title="แก้ไขรายการ" class="px-1.5 py-1 rounded border border-[#E2D9D0] bg-[#FAFAFA] hover:bg-[#7C5C42] text-[#7C5C42] hover:text-white text-[11px] font-medium transition cursor-pointer">แก้</button>
-            <button type="button" onclick="confirmDeleteItem('${codeEsc}')" title="ลบรายการ" class="px-1.5 py-1 rounded border border-[#D4D4D8] bg-white hover:bg-[#18181B] text-[#52525B] hover:text-white text-[11px] font-medium transition cursor-pointer">ลบ</button>
-          ` : ''}
+      const cleanSpec = (it.spec || '').trim();
+      const showSpec = cleanSpec && !cleanSpec.startsWith('โซนใช้งาน:');
+      const specHtml = showSpec
+        ? `<div class="text-[11px] text-[#E4E4E7]/90 leading-relaxed break-words mt-1 pl-2 border-l-2 border-[#9B7B60]/70">${highlightText(cleanSpec, query)}</div>`
+        : '';
+      const metaRowHtml = metaTags.length > 0
+        ? `<div class="flex flex-wrap items-center gap-1 mt-1">${metaTags.join('')}</div>`
+        : '';
+
+      return `<div onclick="openDetailModal('${codeEsc}')" class="group flex items-start gap-2.5 px-3 sm:px-4 py-2.5 bg-[#3A3A40] hover:bg-[#45454D] border-t border-[#4E4E57] transition cursor-pointer">
+        <button type="button" onclick="event.stopPropagation(); copyItemCode('${codeEsc}')" title="แตะเพื่อคัดลอกรหัส ${codeEsc}" class="shrink-0 font-mono-code text-xs font-semibold px-2 py-1 rounded-md bg-[#18181B] hover:bg-[#7C5C42] active:scale-95 text-white border border-[#8E6F56]/80 transition cursor-pointer mt-0.5">
+          ${highlightText(it.code, query)}
+        </button>
+        <div class="min-w-0 flex-1">
+          <div class="text-xs sm:text-[13.5px] font-medium text-white leading-snug break-words">${descTh}</div>
+          ${descEn}
+          ${specHtml}
+          ${metaRowHtml}
         </div>
       </div>`;
     }
@@ -1535,23 +1589,30 @@
     function renderSeriesBlock(discCode, subCode, zoneCode, seriesNum, items, query) {
       const prefix = zoneCode ? `${subCode}${zoneCode}` : subCode;
       const seriesKey = `${prefix}-${seriesNum}`;
+      const seriesEsc = escapeAttr(seriesKey);
       const isOpen = state.expandedSeries.has(seriesKey);
       const info = SERIES_TITLES[seriesKey] || { th: `กลุ่มรหัส ${seriesNum}`, en: `Series ${seriesNum}` };
 
       const rowsHtml = isOpen
-        ? `<div class="pl-3 sm:pl-5 guide-line bg-white">${items.map(it => renderMaterialRow(it, query)).join('')}</div>`
+        ? `<div class="pl-2.5 sm:pl-4 border-l-2 border-[#7C5C42]/50 bg-[#3A3A40]">${items.map(it => renderMaterialRow(it, query)).join('')}</div>`
         : '';
 
-      return `<div class="border-t border-[#E4E4E7]">
-        <div onclick="toggleSeriesNode('${escapeAttr(seriesKey)}')" class="flex items-center justify-between gap-2 px-3 sm:px-4 min-h-[44px] py-2 bg-[#FAFAFA] hover:bg-[#F1F1F2] transition cursor-pointer select-none">
-          <div class="flex items-center gap-2 min-w-0 flex-1">
-            ${chevronSvg(isOpen)}
-            <span class="font-mono-code text-xs font-semibold text-[#7C5C42] shrink-0">${escapeHtml(seriesKey)}</span>
-            <span class="text-xs sm:text-[13px] font-medium text-[#18181B] truncate">${escapeHtml(info.th)}</span>
+      return `<div class="border-t border-[#C2C2CC]">
+        <div onclick="toggleSeriesNode('${seriesEsc}')" class="flex items-start sm:items-center justify-between gap-2 px-3 sm:px-4 min-h-[44px] py-2 bg-[#D2D2D9] hover:bg-[#C7C7D0] transition cursor-pointer select-none">
+          <div class="flex items-start sm:items-center gap-2 min-w-0 flex-1">
+            <span class="mt-1 sm:mt-0 shrink-0">${chevronSvg(isOpen)}</span>
+            <button type="button" onclick="event.stopPropagation(); copyItemCode('${seriesEsc}')" title="แตะเพื่อคัดลอกรหัสตั้งต้น ${seriesEsc} ไปวางในแบบก่อสร้าง" class="shrink-0 font-mono-code text-xs font-bold px-2 py-0.5 rounded-md bg-white hover:bg-[#18181B] active:scale-95 text-[#18181B] hover:text-white border border-[#A8A8B3] shadow-2xs transition cursor-pointer">
+              ${highlightText(seriesKey, query)}
+            </button>
+            <div class="min-w-0 flex-1">
+              <div class="text-xs sm:text-[13px] font-semibold text-[#18181B] leading-snug break-words">${highlightText(info.th, query)}</div>
+              ${state.showEn && info.en ? `<div class="text-[11px] text-[#3F3F46] leading-snug break-words">${highlightText(info.en, query)}</div>` : ''}
+            </div>
           </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <button type="button" onclick="event.stopPropagation(); openAddModal('${discCode}','${subCode}','${zoneCode}',${seriesNum})" class="px-2 py-0.5 rounded border border-[#E2D9D0] bg-white hover:bg-[#18181B] hover:text-white hover:border-[#18181B] text-[11px] font-medium text-[#7C5C42] transition cursor-pointer">+ เพิ่มในกลุ่มนี้</button>
-            <span class="font-mono-code text-[11px] text-[#71717A] min-w-[20px] text-right">${items.length}</span>
+          <div class="flex items-center gap-1.5 shrink-0 mt-0.5 sm:mt-0">
+            <button type="button" onclick="event.stopPropagation(); openDetailModal('${seriesEsc}')" title="ดูรายละเอียด / คัดลอกรหัสตั้งต้นพร้อมชื่อ" class="px-1.5 py-0.5 rounded border border-[#AEAEB8] bg-white/80 hover:bg-[#18181B] text-[#3F3F46] hover:text-white text-[10px] font-medium transition cursor-pointer">ดู</button>
+            <button type="button" onclick="event.stopPropagation(); openAddModal('${discCode}','${subCode}','${zoneCode}',${seriesNum})" title="เพิ่มวัสดุใหม่ในหมวดนี้" class="px-2 py-0.5 rounded border border-[#AEAEB8] bg-white hover:bg-[#7C5C42] hover:border-[#7C5C42] text-[#18181B] hover:text-white text-[11px] font-semibold transition cursor-pointer">+ เพิ่ม</button>
+            <span class="font-mono-code text-[11px] font-semibold text-[#3F3F46] min-w-[18px] text-right">${items.length}</span>
           </div>
         </div>
         ${rowsHtml}
@@ -1584,7 +1645,8 @@
           });
 
           const subList = SUBCATS.filter(s => s.disc === d.code && bySub.has(s.code));
-          subcatsHtml = `<div class="pl-3 sm:pl-5 guide-line bg-[#FAFAFA]">` + subList.map(sub => {
+          // Level 2 container: #EFEFF2 (เข้มกว่า Level 1 สีขาว)
+          subcatsHtml = `<div class="pl-2.5 sm:pl-4 guide-line bg-[#EFEFF2]">` + subList.map(sub => {
             const sItems = bySub.get(sub.code);
             const isSubOpen = state.expandedSubcats.has(sub.code);
             let innerHtml = '';
@@ -1598,7 +1660,8 @@
                   byZone.get(zk).push(it);
                 });
 
-                innerHtml = `<div class="pl-3 sm:pl-5 guide-line bg-white">` + ['1', '2', '3'].map(z => {
+                // ชั้นโซน (คั่นระหว่าง Level 2 กับ Level 3): #E2E2E7
+                innerHtml = `<div class="pl-2.5 sm:pl-4 guide-line bg-[#E2E2E7]">` + ['1', '2', '3'].map(z => {
                   const zItems = byZone.get(z);
                   if (!zItems || zItems.length === 0) return '';
                   const zoneKey = `${sub.code}${z}`;
@@ -1612,19 +1675,19 @@
                       bySeries.get(it.series).push(it);
                     });
                     const sortedSeries = Array.from(bySeries.keys()).sort((a, b) => a - b);
-                    seriesHtml = `<div class="pl-3 sm:pl-5 guide-line">` + sortedSeries.map(ser =>
+                    seriesHtml = `<div class="pl-2 sm:pl-3.5 guide-line bg-[#D2D2D9]">` + sortedSeries.map(ser =>
                       renderSeriesBlock(d.code, sub.code, z, ser, bySeries.get(ser), query)
                     ).join('') + `</div>`;
                   }
 
-                  return `<div class="border-t border-[#E4E4E7]">
-                    <div onclick="toggleZoneNode('${escapeAttr(zoneKey)}')" class="flex items-center justify-between gap-2 px-3 sm:px-4 min-h-[44px] py-2 bg-[#F7F7F8] hover:bg-[#EFEFF1] transition cursor-pointer select-none">
+                  return `<div class="border-t border-[#D2D2DA]">
+                    <div onclick="toggleZoneNode('${escapeAttr(zoneKey)}')" class="flex items-center justify-between gap-2 px-3 sm:px-4 min-h-[42px] py-2 bg-[#E2E2E7] hover:bg-[#D8D8DF] transition cursor-pointer select-none">
                       <div class="flex items-center gap-2 min-w-0 flex-1">
                         ${chevronSvg(isZoneOpen)}
-                        <span class="font-mono-code text-xs font-semibold text-[#18181B] shrink-0">${escapeHtml(zoneKey)}</span>
-                        <span class="text-xs sm:text-[13px] font-medium text-[#3F3F46] truncate">${escapeHtml(ZONES[z].label)}</span>
+                        <span class="font-mono-code text-xs font-bold text-[#18181B] shrink-0">${escapeHtml(zoneKey)}</span>
+                        <span class="text-xs sm:text-[13px] font-medium text-[#27272A] break-words">${escapeHtml(ZONES[z].label)}</span>
                       </div>
-                      <span class="font-mono-code text-[11px] text-[#71717A] shrink-0">${zItems.length}</span>
+                      <span class="font-mono-code text-[11px] font-medium text-[#52525B] shrink-0">${zItems.length}</span>
                     </div>
                     ${seriesHtml}
                   </div>`;
@@ -1636,33 +1699,34 @@
                   bySeries.get(it.series).push(it);
                 });
                 const sortedSeries = Array.from(bySeries.keys()).sort((a, b) => a - b);
-                innerHtml = `<div class="pl-3 sm:pl-5 guide-line">` + sortedSeries.map(ser =>
+                innerHtml = `<div class="pl-2.5 sm:pl-4 guide-line bg-[#D2D2D9]">` + sortedSeries.map(ser =>
                   renderSeriesBlock(d.code, sub.code, '', ser, bySeries.get(ser), query)
                 ).join('') + `</div>`;
               }
             }
 
-            return `<div class="border-t border-[#E4E4E7]">
-              <div onclick="toggleSubcatNode('${escapeAttr(sub.code)}')" class="flex items-center justify-between gap-2 px-3 sm:px-4 min-h-[46px] py-2 bg-[#FAFAFA] hover:bg-[#EFEFF1] transition cursor-pointer select-none">
-                <div class="flex items-center gap-2.5 min-w-0 flex-1">
+            return `<div class="border-t border-[#DFDFE5]">
+              <div onclick="toggleSubcatNode('${escapeAttr(sub.code)}')" class="flex items-center justify-between gap-2 px-3 sm:px-4 min-h-[44px] py-2 bg-[#EFEFF2] hover:bg-[#E5E5EA] transition cursor-pointer select-none">
+                <div class="flex items-center gap-2 min-w-0 flex-1">
                   ${chevronSvg(isSubOpen)}
                   <span class="font-mono-code text-xs font-bold text-[#18181B] shrink-0">${escapeHtml(sub.code)}</span>
-                  <span class="text-xs sm:text-sm font-medium text-[#18181B] truncate">${escapeHtml(sub.nameTh)}</span>
-                  ${sub.hasZones ? `<span class="hidden md:inline-block shrink-0 text-[10px] px-1.5 py-0.5 rounded bg-[#FAFAFA] border border-[#E2D9D0] text-[#7C5C42]">3 โซน</span>` : ''}
+                  <span class="text-xs sm:text-sm font-medium text-[#18181B] break-words">${escapeHtml(sub.nameTh)}</span>
+                  ${sub.hasZones ? `<span class="hidden md:inline-block shrink-0 text-[10px] px-1.5 py-0.5 rounded bg-white border border-[#D4D4D8] text-[#7C5C42]">3 โซน</span>` : ''}
                 </div>
-                <span class="font-mono-code text-xs text-[#71717A] shrink-0">${sItems.length}</span>
+                <span class="font-mono-code text-xs font-medium text-[#52525B] shrink-0">${sItems.length}</span>
               </div>
               ${innerHtml}
             </div>`;
           }).join('') + `</div>`;
         }
 
-        htmlParts.push(`<div class="bg-white border border-[#E4E4E7] rounded-xl overflow-hidden shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
-          <div onclick="toggleDiscNode('${d.code}')" class="flex items-center justify-between gap-3 px-4 min-h-[52px] py-2.5 bg-white hover:bg-[#FAFAFA] transition cursor-pointer select-none">
-            <div class="flex items-center gap-3 min-w-0 flex-1">
+        // Level 1 (สาขา): สีขาว #FFFFFF (อ่อนที่สุด)
+        htmlParts.push(`<div class="bg-white border border-[#DCDCE0] rounded-xl overflow-hidden shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
+          <div onclick="toggleDiscNode('${d.code}')" class="flex items-center justify-between gap-3 px-3.5 sm:px-4 min-h-[48px] py-2 bg-white hover:bg-[#F9F9FB] transition cursor-pointer select-none">
+            <div class="flex items-center gap-2.5 min-w-0 flex-1">
               ${chevronSvg(isDiscOpen)}
               <span class="w-7 h-7 rounded-lg bg-[#18181B] text-white font-mono-code text-xs font-bold flex items-center justify-center shrink-0">${d.code}</span>
-              <span class="text-sm sm:text-[15px] font-semibold text-[#18181B] truncate">${escapeHtml(d.nameTh)}</span>
+              <span class="text-sm sm:text-[15px] font-semibold text-[#18181B] break-words">${escapeHtml(d.nameTh)}</span>
               <span class="hidden md:inline text-xs text-[#71717A] truncate">${escapeHtml(d.nameEn)}</span>
             </div>
             <span class="font-mono-code text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#F4F4F5] border border-[#E4E4E7] text-[#18181B] shrink-0">${dItems.length}</span>
@@ -1679,39 +1743,31 @@
       const rows = items.map(it => {
         const codeEsc = escapeAttr(it.code);
         const zoneText = it.zone ? ZONES[it.zone].short : '-';
-        return `<tr onclick="openDetailModal('${codeEsc}')" class="hover:bg-[#FAFAFA] border-t border-[#E4E4E7] transition cursor-pointer">
-          <td class="px-3 py-2.5 whitespace-nowrap">
-            <button type="button" onclick="event.stopPropagation(); copyItemCode('${codeEsc}')" class="font-mono-code text-xs font-semibold px-2 py-0.5 rounded bg-[#F4F4F5] hover:bg-[#18181B] hover:text-white border border-[#E4E4E7] text-[#18181B] transition cursor-pointer">${highlightText(it.code, query)}</button>
+        const cleanSpec = (it.spec || '').trim();
+        const showSpec = cleanSpec && !cleanSpec.startsWith('โซนใช้งาน:');
+        const metaLine = [it.unit ? `หน่วย: ${it.unit}` : '', it.brand, it.model, it.price ? `${it.price}${it.unit ? ' ฿/' + it.unit : ' ฿'}` : ''].filter(Boolean).join(' · ');
+        return `<tr onclick="openDetailModal('${codeEsc}')" class="bg-[#3A3A40] hover:bg-[#45454D] border-t border-[#4E4E57] transition cursor-pointer">
+          <td class="px-3 py-2.5 whitespace-nowrap align-top">
+            <button type="button" onclick="event.stopPropagation(); copyItemCode('${codeEsc}')" title="แตะเพื่อคัดลอกรหัส ${codeEsc}" class="font-mono-code text-xs font-semibold px-2 py-1 rounded-md bg-[#18181B] hover:bg-[#7C5C42] border border-[#8E6F56]/80 text-white transition cursor-pointer">${highlightText(it.code, query)}</button>
           </td>
-          <td class="px-3 py-2.5 text-xs sm:text-[13px] text-[#18181B]">
-            <div class="font-medium">${highlightText(it.nameTh, query)}</div>
-            ${state.showEn && it.nameEn ? `<div class="text-[11px] text-[#71717A] mt-0.5">${highlightText(it.nameEn, query)}</div>` : ''}
-            ${(it.brand || it.price) ? `<div class="text-[11px] text-[#7C5C42] mt-0.5">${escapeHtml([it.brand, it.model, it.price ? it.price + (it.unit ? ' ฿/' + it.unit : ' ฿') : ''].filter(Boolean).join(' · '))}</div>` : ''}
+          <td class="px-3 py-2.5 text-xs sm:text-[13px] text-white">
+            <div class="font-medium leading-snug break-words">${highlightText(it.nameTh, query)}</div>
+            ${state.showEn && it.nameEn ? `<div class="text-[11px] text-[#D4D4D8] mt-0.5 leading-snug break-words">${highlightText(it.nameEn, query)}</div>` : ''}
+            ${showSpec ? `<div class="text-[11px] text-[#E4E4E7]/90 mt-1 leading-relaxed break-words">${highlightText(cleanSpec, query)}</div>` : ''}
+            ${metaLine ? `<div class="text-[11px] text-[#DFC8B4] mt-0.5">${escapeHtml(metaLine)}</div>` : ''}
           </td>
-          <td class="px-3 py-2.5 text-xs text-[#71717A] whitespace-nowrap hidden md:table-cell">${escapeHtml(zoneText)}</td>
-          <td onclick="event.stopPropagation()" class="px-3 py-2.5 whitespace-nowrap text-right">
-            <div class="inline-flex items-center gap-1">
-              <button type="button" onclick="copyItemCode('${codeEsc}')" class="px-2 py-1 rounded border border-[#E4E4E7] bg-white hover:bg-[#18181B] hover:text-white text-[11px] font-medium cursor-pointer">รหัส</button>
-              <button type="button" onclick="copyItemTh('${codeEsc}')" class="px-2 py-1 rounded border border-[#E2D9D0] bg-[#FAFAFA] hover:bg-[#18181B] hover:text-white text-[11px] font-semibold text-[#7C5C42] cursor-pointer">ไทย</button>
-              ${it.nameEn ? `<button type="button" onclick="copyItemEn('${codeEsc}')" class="px-2 py-1 rounded border border-[#E4E4E7] bg-white hover:bg-[#18181B] hover:text-white text-[11px] font-mono-code font-semibold text-[#3F3F46] cursor-pointer">EN</button>` : ''}
-              ${it.isCustom ? `
-                <button type="button" onclick="openEditModal('${codeEsc}')" class="px-1.5 py-1 rounded border border-[#E2D9D0] bg-[#FAFAFA] text-[#7C5C42] text-[11px] font-medium cursor-pointer">แก้</button>
-                <button type="button" onclick="confirmDeleteItem('${codeEsc}')" class="px-1.5 py-1 rounded border border-[#D4D4D8] bg-white text-[#52525B] hover:bg-[#18181B] hover:text-white text-[11px] font-medium cursor-pointer">ลบ</button>
-              ` : ''}
-            </div>
-          </td>
+          <td class="px-3 py-2.5 text-xs text-[#D4D4D8] whitespace-nowrap hidden md:table-cell align-top">${escapeHtml(zoneText)}</td>
         </tr>`;
       }).join('');
 
-      return `<div class="bg-white border border-[#E4E4E7] rounded-xl overflow-hidden shadow-xs">
+      return `<div class="bg-[#3A3A40] border border-[#27272A] rounded-xl overflow-hidden shadow-xs">
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
             <thead>
-              <tr class="bg-[#FAFAFA] text-[11px] font-semibold text-[#71717A] uppercase tracking-wider">
-                <th class="px-3 py-2.5">รหัส Keynote</th>
-                <th class="px-3 py-2.5">คำบรรยายวัสดุ</th>
-                <th class="px-3 py-2.5 hidden md:table-cell">โซน</th>
-                <th class="px-3 py-2.5 text-right">คัดลอก / จัดการ</th>
+              <tr class="bg-[#27272A] text-[11px] font-semibold text-[#D4D4D8] uppercase tracking-wider">
+                <th class="px-3 py-2.5 w-28">รหัส (แตะคัดลอก)</th>
+                <th class="px-3 py-2.5">รายละเอียดวัสดุและสเปกทั้งหมด</th>
+                <th class="px-3 py-2.5 hidden md:table-cell w-28">โซน</th>
               </tr>
             </thead>
             <tbody>${rows}</tbody>
@@ -1754,10 +1810,10 @@
     }
 
     // =========================================================================
-    // 6. ป๊อปอัปรายละเอียดวัสดุแบบกะทัดรัด (Compact Material Detail Modal)
+    // 6. หน้าต่างลอยรายละเอียดวัสดุ (พื้นเทาอ่อน #ECECEF · รองรับทั้งรหัสวัสดุย่อยและรหัสตั้งต้นหลักร้อย 100/200/300)
     // =========================================================================
     function formatThaiDateTime(isoStr, isCustom) {
-      if (!isoStr) return isCustom ? 'เพิ่งบันทึก' : '26 ธ.ค. 2569 (BIM Keynote)';
+      if (!isoStr) return isCustom ? 'เพิ่งบันทึก' : 'ซิงก์ล่าสุดจาก Google Sheets (BIM Keynote)';
       const dt = new Date(isoStr);
       if (isNaN(dt.getTime())) return String(isoStr);
       const formatted = dt.toLocaleString('th-TH', {
@@ -1767,7 +1823,7 @@
         hour: '2-digit',
         minute: '2-digit'
       });
-      return isCustom ? `${formatted} น.` : `${formatted} น. (BIM Keynote)`;
+      return isCustom ? `${formatted} น. (แก้ไขในแอป)` : `${formatted} น. (BIM Keynote)`;
     }
 
     function buildUsageDescription(item) {
@@ -1777,12 +1833,12 @@
       const parts = [];
       if (sub && sub.usage) parts.push(sub.usage);
       if (item.zone && ZONES[item.zone]) parts.push(ZONES[item.zone].usage);
-      if (seriesInfo) parts.push(`จัดอยู่ในกลุ่ม ${prefix}-${item.series} (${seriesInfo.th})`);
+      if (seriesInfo) parts.push(`หมวดหลักร้อย ${prefix}-${item.series} (${seriesInfo.th})`);
       return parts.join(' • ');
     }
 
     function openDetailModal(code) {
-      const item = getAllItems().find(i => i.code === code);
+      const item = findAnyKeynoteItem(code);
       if (!item) return;
 
       const disc = DISC_MAP[item.disc];
@@ -1791,70 +1847,89 @@
       const seriesKey = `${prefix}-${item.series}`;
       const seriesInfo = SERIES_TITLES[seriesKey];
 
-      // เส้นทาง Breadcrumb
       const crumbs = [
         `${item.disc} ${disc ? disc.nameTh : ''}`,
         `${item.subcat} ${sub ? sub.nameTh : ''}`
       ];
       if (item.zone && ZONES[item.zone]) crumbs.push(ZONES[item.zone].short);
-      crumbs.push(`${seriesKey} ${seriesInfo ? seriesInfo.th : ''}`);
-      document.getElementById('detailBreadcrumb').innerHTML = crumbs.map(escapeHtml).join(' <span class="text-[#D4D4D8]">/</span> ');
+      if (!item.isSeriesCode) {
+        crumbs.push(`${seriesKey} ${seriesInfo ? seriesInfo.th : ''}`);
+      }
+      document.getElementById('detailBreadcrumb').innerHTML = crumbs.map(escapeHtml).join(' <span class="text-[#A1A1AA]">/</span> ');
 
-      // รหัส สถานะ ชื่อไทย-อังกฤษ
       document.getElementById('detailCode').textContent = item.code;
       const badge = document.getElementById('detailStatusBadge');
-      if (item.isCustom) {
-        badge.textContent = 'รายการที่เพิ่มเอง';
-        badge.className = 'text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-[#FAF7F4] text-[#7C5C42] border border-[#E2D9D0]';
+      if (item.isSeriesCode) {
+        badge.textContent = 'BIM Keynote · รหัสตั้งต้นหลักร้อย';
+        badge.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white text-[#7C5C42] border border-[#D4C5B6]';
+      } else if (item.isCustom) {
+        badge.textContent = 'BIM Keynote · แก้ไขเพิ่มเติม';
+        badge.className = 'text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-[#FAF7F4] text-[#7C5C42] border border-[#DFD6CC]';
       } else {
         badge.textContent = 'BIM Keynote';
-        badge.className = 'text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-[#F4F4F5] text-[#52525B] border border-[#E4E4E7]';
+        badge.className = 'text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-white text-[#3F3F46] border border-[#D4D4D8]';
       }
 
       document.getElementById('detailNameTh').textContent = item.nameTh;
       document.getElementById('detailNameEn').textContent = item.nameEn || '-';
 
-      // รายละเอียดสินค้า สเปก และการใช้งาน
       document.getElementById('detailUsageText').textContent = buildUsageDescription(item);
       const specEl = document.getElementById('detailSpecNote');
       if (item.spec && item.spec.trim()) {
-        specEl.textContent = `สเปก / ขนาด / สี: ${item.spec}`;
+        specEl.textContent = item.isSeriesCode ? item.spec : `สเปก / ขนาด / สี: ${item.spec}`;
         specEl.classList.remove('hidden');
       } else {
         specEl.classList.add('hidden');
       }
-      document.getElementById('detailBrand').textContent = item.brand || '-';
-      document.getElementById('detailModel').textContent = item.model || '-';
-      document.getElementById('detailUnit').textContent = item.unit || '-';
-      document.getElementById('detailPrice').textContent = item.price ? `${item.price} บาท` : '-';
+
+      const metricsGrid = document.getElementById('detailMetricsGrid');
+      if (item.isSeriesCode) {
+        metricsGrid.classList.add('hidden');
+      } else {
+        metricsGrid.classList.remove('hidden');
+        document.getElementById('detailBrand').textContent = item.brand || '-';
+        document.getElementById('detailModel').textContent = item.model || '-';
+        document.getElementById('detailUnit').textContent = item.unit || '-';
+        document.getElementById('detailPrice').textContent = item.price ? `${item.price} บาท` : '-';
+      }
       document.getElementById('detailUpdatedAt').textContent = formatThaiDateTime(item.updatedAt, item.isCustom);
 
-      const sheetInfo = DIRECT_SHEETS_PRIMARY[item.disc];
+      const activeSheets = getActiveSheetRegistry();
+      const sheetInfo = activeSheets[item.disc] || DIRECT_SHEETS_PRIMARY[item.disc];
       const sheetLink = document.getElementById('detailOpenSheetLink');
       if (sheetLink && sheetInfo) {
         sheetLink.href = `https://docs.google.com/spreadsheets/d/${sheetInfo.id}/edit`;
       }
 
-      // ผูกปุ่มคัดลอกรายละเอียดสินค้า / รหัส (ตัดปุ่มคัดลอกไทย / คัดลอก EN ด้านบนออกแล้ว)
       document.getElementById('detailCopySpecBtn').onclick = () => copyItemSpec(item.code);
       document.getElementById('detailCopyCodeBtn').onclick = () => copyItemCode(item.code);
       document.getElementById('detailCopyCodeThBtn').onclick = () => copyItemCodeTh(item.code);
       document.getElementById('detailCopyCodeEnBtn').onclick = () => copyItemCodeEn(item.code);
 
-      // ปุ่มแก้ไข/ลบสำหรับรายการที่เพิ่มเอง
-      const customActions = document.getElementById('detailCustomActions');
-      if (item.isCustom) {
-        customActions.classList.remove('hidden');
-        document.getElementById('detailEditBtn').onclick = () => {
+      const editBtn = document.getElementById('detailEditBtn');
+      const delBtn = document.getElementById('detailDeleteBtn');
+      if (item.isSeriesCode) {
+        editBtn.textContent = '+ เพิ่มวัสดุในหมวดนี้';
+        editBtn.onclick = () => {
+          closeDetailModal();
+          openAddModal(item.disc, item.subcat, item.zone, item.series);
+        };
+        delBtn.classList.add('hidden');
+      } else {
+        editBtn.textContent = 'แก้ไข';
+        editBtn.onclick = () => {
           closeDetailModal();
           openEditModal(item.code);
         };
-        document.getElementById('detailDeleteBtn').onclick = () => {
-          closeDetailModal();
-          confirmDeleteItem(item.code);
-        };
-      } else {
-        customActions.classList.add('hidden');
+        if (item.isCustom) {
+          delBtn.classList.remove('hidden');
+          delBtn.onclick = () => {
+            closeDetailModal();
+            confirmDeleteItem(item.code);
+          };
+        } else {
+          delBtn.classList.add('hidden');
+        }
       }
 
       const modal = document.getElementById('detailModal');
@@ -1869,7 +1944,7 @@
     }
 
     // =========================================================================
-    // 7. ระบบคัดลอก 3 รูปแบบ (รองรับ Clipboard API + Fallback สำหรับมือถือ/iframe)
+    // 7. ระบบคัดลอกรหัส (รองรับทั้งรหัสวัสดุ -101 และรหัสตั้งต้นหลักร้อย -100, -200, -300)
     // =========================================================================
     function copyTextToClipboard(text, successMsg) {
       const fallbackCopy = () => {
@@ -1906,13 +1981,13 @@
     }
 
     function copyItemTh(code) {
-      const item = getAllItems().find(i => i.code === code);
+      const item = findAnyKeynoteItem(code);
       if (!item) return;
       copyTextToClipboard(item.nameTh, `คัดลอกชื่อภาษาไทย (${item.code}) แล้ว`);
     }
 
     function copyItemEn(code) {
-      const item = getAllItems().find(i => i.code === code);
+      const item = findAnyKeynoteItem(code);
       if (!item || !item.nameEn) {
         showToast('รายการนี้ยังไม่มีชื่อภาษาอังกฤษ', 'error');
         return;
@@ -1921,20 +1996,20 @@
     }
 
     function copyItemCodeTh(code) {
-      const item = getAllItems().find(i => i.code === code);
+      const item = findAnyKeynoteItem(code);
       if (!item) return;
       copyTextToClipboard(`${item.code} ${item.nameTh}`, `คัดลอก ${item.code} + ภาษาไทย แล้ว`);
     }
 
     function copyItemCodeEn(code) {
-      const item = getAllItems().find(i => i.code === code);
+      const item = findAnyKeynoteItem(code);
       if (!item) return;
       const txt = item.nameEn ? `${item.code} ${item.nameEn}` : item.code;
       copyTextToClipboard(txt, `คัดลอก ${item.code} + English แล้ว`);
     }
 
     function copyItemSpec(code) {
-      const item = getAllItems().find(i => i.code === code);
+      const item = findAnyKeynoteItem(code);
       if (!item) return;
       const parts = [
         `${item.code} ${item.nameTh}`,
@@ -1943,28 +2018,193 @@
         item.spec ? `สเปก: ${item.spec}` : '',
         item.price ? `ราคา: ${item.price}${item.unit ? ' บาท/' + item.unit : ' บาท'}` : (item.unit ? `หน่วย: ${item.unit}` : '')
       ].filter(Boolean);
-      copyTextToClipboard(parts.join(' | '), `คัดลอกรายละเอียดสินค้า ${item.code} แล้ว`);
+      copyTextToClipboard(parts.join(' | '), `คัดลอกรายละเอียด ${item.code} แล้ว`);
     }
 
     function copyItemFull(code) {
-      const item = getAllItems().find(i => i.code === code);
+      const item = findAnyKeynoteItem(code);
       if (!item) return;
-      const text = `${item.code} ${item.nameTh} (${item.nameEn})`;
+      const text = item.nameEn ? `${item.code} ${item.nameTh} (${item.nameEn})` : `${item.code} ${item.nameTh}`;
       copyTextToClipboard(text, `คัดลอก ${item.code} (รหัส+ไทย+EN) แล้ว`);
     }
 
     function copyItemTab(code) {
-      const item = getAllItems().find(i => i.code === code);
+      const item = findAnyKeynoteItem(code);
       if (!item) return;
       const prefix = item.zone ? `${item.subcat}${item.zone}` : item.subcat;
-      const parentKey = `${prefix}-${item.series}`;
+      const parentKey = item.isSeriesCode ? `${prefix}-000` : `${prefix}-${item.series}`;
       const text = `${item.code}\t${item.nameTh} / ${item.nameEn}\t${parentKey}`;
       copyTextToClipboard(text, `คัดลอก ${item.code} (Tab-Delimited) แล้ว`);
     }
 
     // =========================================================================
-    // 8. ระบบเพิ่ม / แก้ไข / ลบวัสดุ (รันรหัสว่างถัดไปอัตโนมัติ)
+    // 8. ระบบเพิ่ม / แก้ไข / ลบวัสดุ + Smart Material Prefix เด้งคำนำหน้าหมวดอัตโนมัติ
     // =========================================================================
+    let lastSmartPrefixTh = '';
+    let lastSmartPrefixEn = '';
+    let lastSmartUnit = '';
+
+    // พจนานุกรมคำนำหน้าวัสดุและหน่วยมาตรฐานตามหมวดย่อย + Series หลักร้อย
+    const SMART_PREFIX_RULES = {
+      'A-FL': {
+        unit: 'ตร.ม.',
+        100: ['พื้นปูน', 'Concrete Floor '],
+        200: ['พื้นกระเบื้อง', 'Tile Flooring '],
+        300: ['พื้นหิน', 'Stone / Terrazzo Floor '],
+        400: ['พื้นไม้', 'Wood Flooring '],
+        500: ['พื้นกระเบื้องยาง', 'SPC / Vinyl Flooring '],
+        600: ['พื้นเคลือบผิว', 'Seamless Floor Coating '],
+        700: ['พรมปูพื้น', 'Carpet Flooring '],
+        800: ['พื้นยกระดับ', 'Raised / Acoustic Floor '],
+        900: ['บัวเชิงผนัง', 'Floor Skirting / Trim ', 'ม.']
+      },
+      'A-WL': {
+        unit: 'ตร.ม.',
+        100: ['ผนังก่ออิฐ', 'Masonry Wall '],
+        200: ['ผนังเบา', 'Drywall Partition '],
+        300: ['งานฉาบผนัง', 'Wall Plaster '],
+        400: ['สีทาผนัง', 'Wall Paint '],
+        500: ['ผนังกรุกระเบื้อง', 'Wall Tile Cladding '],
+        600: ['ผนังกรุหิน', 'Stone Wall Cladding '],
+        700: ['ผนังกรุไม้/ระแนง', 'Wood / Panel Wall Cladding '],
+        800: ['ผนังกรุวอลเปเปอร์', 'Wallpaper / Acoustic Wall '],
+        900: ['คิ้วบัวผนัง', 'Wall Trim ', 'ม.']
+      },
+      'A-CL': {
+        unit: 'ตร.ม.',
+        100: ['ฝ้าเพดานยิปซัม', 'Gypsum Board Ceiling '],
+        200: ['ฝ้าเพดานซับเสียง', 'Acoustic Ceiling '],
+        300: ['ฝ้าเพดานไม้ระแนง', 'Timber / Baffle Ceiling '],
+        400: ['ฝ้าเพดานไฟเบอร์ซีเมนต์', 'Fiber Cement Ceiling '],
+        500: ['ฝ้าเพดานโลหะ', 'Metal Ceiling '],
+        600: ['ท้องพื้น ค.ส.ล. เปลือย', 'Exposed Concrete Soffit '],
+        700: ['หลืบฝ้าซ่อนไฟ', 'Ceiling Lighting Cove ', 'ม.'],
+        800: ['ช่องเซอร์วิสฝ้าเพดาน', 'Ceiling Access Hatch ', 'ชุด'],
+        900: ['โครงคร่าวฝ้าเพดาน', 'Ceiling Suspension Grid ']
+      },
+      'A-RF': {
+        unit: 'ตร.ม.',
+        100: ['หลังคากระเบื้องดินเผา', 'Terracotta Roof Tile '],
+        200: ['หลังคากระเบื้องคอนกรีต', 'Concrete Roof Tile '],
+        300: ['หลังคาเมทัลชีท', 'Metal Sheet Roof '],
+        400: ['หลังคาชิงเกิ้ลรูฟ', 'Roof Shingle '],
+        500: ['ระบบกันซึมดาดฟ้า', 'Roof Deck Waterproofing '],
+        600: ['ฉนวนกันความร้อนใต้หลังคา', 'Roof Thermal Insulation '],
+        700: ['รางน้ำฝน/เชิงชาย', 'Rainwater Gutter / Fascia ', 'ม.'],
+        800: ['ช่องเซอร์วิสหลังคา', 'Roof Access Hatch ', 'ชุด']
+      },
+      'A-DR': { unit: 'ชุด', _default: ['ประตู', 'Door '] },
+      'A-WN': { unit: 'ชุด', _default: ['หน้าต่าง', 'Window '] },
+      'A-ST': { unit: 'ม.', 100: ['ลูกนอนบันได', 'Stair Tread '], 200: ['ราวกันตก', 'Railing '], _default: ['งานบันได/ราวกันตก ', 'Stair / Railing '] },
+      'A-CB': { unit: 'ม.', 500: ['ท็อปเคาน์เตอร์', 'Countertop Slab '], _default: ['ตู้บิลท์อิน', 'Built-in Cabinet '] },
+      'A-PT': { unit: 'ชุด', 100: ['ฉากกั้นอาบน้ำ', 'Shower Enclosure '], 300: ['กระจกเงา', 'Mirror ', 'ตร.ม.'], _default: ['ฉากกั้น/อุปกรณ์ ', 'Partition / Specialty '] },
+      'A-WP': { unit: 'ตร.ม.', _default: ['ระบบกันซึม', 'Waterproofing '] },
+      'S-FD': { unit: 'ต้น', 200: ['เสาเข็ม', 'Pile '], 400: ['ฐานราก ค.ส.ล. ', 'RC Footing ', 'ลบ.ม.'], _default: ['งานฐานราก ', 'Foundation '] },
+      'S-CO': { unit: 'ลบ.ม.', _default: ['เสาโครงสร้าง ', 'Structural Column '] },
+      'S-BM': { unit: 'ลบ.ม.', _default: ['คานโครงสร้าง ', 'Structural Beam '] },
+      'S-SL': { unit: 'ลบ.ม.', 200: ['คอนกรีตผสมเสร็จ ', 'Ready-Mixed Concrete '], _default: ['พื้นโครงสร้าง ', 'Structural Slab '] },
+      'S-RB': { unit: 'กก.', 100: ['เหล็กเส้นกลม ', 'Round Steel Bar '], 200: ['เหล็กข้ออ้อย ', 'Deformed Steel Bar '], 300: ['ตะแกรงเหล็กไวร์เมช ', 'Welded Wire Mesh ', 'ตร.ม.'], _default: ['เหล็กเสริมคอนกรีต ', 'Rebar '] },
+      'S-ST': { unit: 'กก.', 100: ['เหล็กเอชบีม ', 'Structural H-Beam '], 200: ['เหล็กกล่อง ', 'Hollow Section Steel ', 'ม.'], 300: ['เหล็กตัวซี ', 'Light Lip Channel ', 'ม.'], _default: ['เหล็กรูปพรรณ ', 'Structural Steel '] },
+      'S-SW': { unit: 'ลบ.ม.', _default: ['ผนังโครงสร้าง ค.ส.ล. ', 'RC Structural Wall '] },
+      'E-DB': { unit: 'ชุด', _default: ['ตู้ไฟฟ้า ', 'Distribution Board '] },
+      'E-PW': { unit: 'จุด', 600: ['สายไฟ/ท่อร้อยสายไฟ ', 'Electrical Wire / Conduit ', 'ม.'], _default: ['เต้ารับไฟฟ้า ', 'Power Outlet '] },
+      'E-LT': { unit: 'โคม', _default: ['โคมไฟ', 'Luminaire '] },
+      'E-CM': { unit: 'จุด', _default: ['อุปกรณ์สื่อสาร/CCTV ', 'Data / CCTV Device '] },
+      'E-FA': { unit: 'จุด', _default: ['อุปกรณ์แจ้งเหตุเพลิงไหม้ ', 'Fire Alarm Device '] },
+      'P-WS': { unit: 'ม.', 100: ['ท่อน้ำประปา ', 'Water Supply Pipe '], 200: ['ท่อน้ำร้อน PPR ', 'PPR Hot Water Pipe '], _default: ['อุปกรณ์ระบบน้ำดี ', 'Water Supply Equipment ', 'ชุด'] },
+      'P-DW': { unit: 'ม.', 100: ['ท่อน้ำทิ้ง/โสโครก ', 'Waste / Soil Pipe '], 200: ['ท่ออากาศ/ท่อน้ำฝน ', 'Vent / Rainwater Pipe '], _default: ['อุปกรณ์ระบายน้ำ ', 'Drainage Fitting ', 'ชุด'] },
+      'P-FX': { unit: 'ชุด', 100: ['โถสุขภัณฑ์', 'Water Closet '], 200: ['อ่างล้างหน้า', 'Lavatory Basin '], 300: ['ชุดฝักบัวอาบน้ำ', 'Shower Set '], 400: ['ก๊อกน้ำ', 'Faucet '], _default: ['สุขภัณฑ์ห้องน้ำ ', 'Sanitary Fixture '] },
+      'P-FP': { unit: 'ชุด', 200: ['ท่อเหล็กดับเพลิง ', 'Fire Protection Pipe ', 'ม.'], _default: ['อุปกรณ์ดับเพลิง ', 'Fire Protection '] },
+      'M-AC': { unit: 'ชุด', _default: ['เครื่องปรับอากาศ ', 'Air Conditioner '] },
+      'M-VT': { unit: 'ชุด', _default: ['พัดลมระบายอากาศ ', 'Ventilation Fan '] },
+      'M-EQ': { unit: 'ชุด', _default: ['เครื่องจักรกล/ลิฟต์ ', 'Mechanical Equipment '] },
+      'L-GR': { unit: 'ลบ.ม.', _default: ['งานปรับระดับดิน ', 'Earthwork / Grading '] },
+      'L-HS': { unit: 'ตร.ม.', _default: ['พื้นทางเดินภายนอก ', 'Exterior Hardscape '] },
+      'L-SS': { unit: 'ต้น', 400: ['สนามหญ้า', 'Lawn Turfing ', 'ตร.ม.'], _default: ['ต้นไม้จัดสวน ', 'Landscape Plant '] },
+      'L-WP': { unit: 'ตร.ม.', 200: ['กระเบื้องสระว่ายน้ำ', 'Pool Tile '], _default: ['อุปกรณ์สระว่ายน้ำ ', 'Swimming Pool Item ', 'ชุด'] },
+      'I-WF': { unit: 'ตร.ม.', 100: ['ผนังกรุไม้/ลามิเนต', 'Wood / HPL Feature Wall '], 200: ['ระแนงตกแต่งภายใน', 'Interior Decorative Louver '], 300: ['วอลเปเปอร์ตกแต่ง', 'Decorative Wallpaper '], 400: ['ผนังซับเสียงอะคูสติก', 'Acoustic Wall Panel '], 500: ['ผนังกรุหิน/กระจกเงาตกแต่ง', 'Decorative Stone / Mirror Wall '], _default: ['ผนังตกแต่งภายใน ', 'Interior Feature Wall '] },
+      'I-BI': { unit: 'ม.', 100: ['ตู้เสื้อผ้าบิลท์อิน', 'Built-in Wardrobe '], 200: ['ชุดเคาน์เตอร์ครัวบิลท์อิน', 'Built-in Kitchen Cabinet '], 300: ['ตู้ทีวี/ตู้โชว์บิลท์อิน', 'Built-in TV / Display Cabinet '], 400: ['เคาน์เตอร์อ่างล้างหน้าบิลท์อิน', 'Bathroom Vanity Cabinet '], 500: ['ท็อปเคาน์เตอร์หิน', 'Countertop Slab '], _default: ['เฟอร์นิเจอร์บิลท์อิน ', 'Built-in Millwork '] },
+      'I-FF': { unit: 'ตัว', 100: ['โซฟา/อาร์มแชร์ ', 'Sofa / Armchair '], 200: ['โต๊ะ', 'Table '], 300: ['เก้าอี้', 'Chair '], 400: ['เตียงนอน/ที่นอน ', 'Bed / Mattress ', 'หลัง'], 500: ['ชุดเฟอร์นิเจอร์กึ่งภายนอก ', 'Outdoor Lounge Furniture ', 'ชุด'], _default: ['เฟอร์นิเจอร์ลอยตัว ', 'Loose Furniture '] },
+      'I-CT': { unit: 'ตร.ม.', 100: ['ผ้าม่าน', 'Curtain '], 200: ['มู่ลี่/ม่านม้วน', 'Blind / Roller Shade '], 300: ['พรมปูพื้นตกแต่ง ', 'Area Rug ', 'ผืน'], _default: ['ม่านและสิ่งทอ ', 'Soft Furnishing '] },
+      'I-DC': { unit: 'โคม', 100: ['โคมไฟตกแต่ง', 'Decorative Lamp '], 200: ['ไฟเส้น LED ซ่อนเฟอร์นิเจอร์ ', 'Concealed LED Strip ', 'ม.'], 300: ['อุปกรณ์ฟิตติ้งเฟอร์นิเจอร์ ', 'Cabinet Hardware ', 'ชุด'], 400: ['งานศิลปะ/ของตกแต่ง ', 'Framed Artwork / Decor ', 'ชิ้น'], _default: ['โคมไฟและของตกแต่ง ', 'Decorative Item '] },
+      'G-RG': { unit: 'รายการ', _default: ['ข้อกำหนดกฎหมายอาคาร: ', 'Building Code Requirement: '] },
+      'G-AD': { unit: 'รายการ', _default: ['ข้อกำหนดบริหารโครงการ: ', 'Project Admin Spec: '] },
+      'G-AN': { unit: 'รายการ', _default: ['สัญลักษณ์มาตรฐานแบบ: ', 'Drawing Annotation: '] }
+    };
+
+    function getSmartPrefixConfig(subcatCode, seriesNum, zoneCode) {
+      const rule = SMART_PREFIX_RULES[subcatCode];
+      if (rule) {
+        const entry = rule[seriesNum] || rule._default;
+        if (entry) {
+          return {
+            th: entry[0],
+            en: entry[1] || '',
+            unit: entry[2] || rule.unit || ''
+          };
+        }
+      }
+      const prefixKey = zoneCode ? `${subcatCode}${zoneCode}-${seriesNum}` : `${subcatCode}-${seriesNum}`;
+      const sInfo = SERIES_TITLES[prefixKey];
+      const sub = SUBCAT_MAP[subcatCode];
+      const fallbackTh = sInfo ? sInfo.th.split(/[(/]/)[0].trim() + ' ' : (sub ? sub.nameTh.replace(/^งาน/, '') + ' ' : '');
+      return { th: fallbackTh, en: '', unit: (rule && rule.unit) || '' };
+    }
+
+    function applySmartPrefixToForm(forceReset = false) {
+      const editOriginal = document.getElementById('editOriginalCode').value;
+      if (editOriginal) return; // โหมดแก้ไขรายการเดิม ไม่เขียนทับชื่อที่มีอยู่
+
+      const subcat = document.getElementById('formSubcat').value;
+      const zone = getSelectedFormZone();
+      const series = Number(document.getElementById('formRange').value) || 100;
+      const cfg = getSmartPrefixConfig(subcat, series, zone);
+
+      const thEl = document.getElementById('formNameTh');
+      const enEl = document.getElementById('formNameEn');
+      const unitEl = document.getElementById('formUnit');
+      const badgeEl = document.getElementById('smartPrefixBadge');
+
+      const curTh = thEl.value;
+      if (forceReset || !curTh.trim() || curTh.trim() === lastSmartPrefixTh.trim()) {
+        thEl.value = cfg.th;
+        lastSmartPrefixTh = cfg.th;
+      } else if (lastSmartPrefixTh && curTh.startsWith(lastSmartPrefixTh)) {
+        const suffix = curTh.slice(lastSmartPrefixTh.length);
+        thEl.value = cfg.th + suffix;
+        lastSmartPrefixTh = cfg.th;
+      }
+
+      const curEn = enEl.value;
+      if (forceReset || !curEn.trim() || curEn.trim() === lastSmartPrefixEn.trim()) {
+        enEl.value = cfg.en;
+        lastSmartPrefixEn = cfg.en;
+      }
+
+      const curUnit = unitEl.value;
+      if (forceReset || !curUnit.trim() || curUnit.trim() === lastSmartUnit.trim()) {
+        unitEl.value = cfg.unit;
+        lastSmartUnit = cfg.unit;
+      }
+
+      if (badgeEl && cfg.th) {
+        badgeEl.textContent = `คำนำหน้าหมวด: "${cfg.th.trim()}"`;
+      }
+    }
+
+    function appendSpecChip(chipText) {
+      const thEl = document.getElementById('formNameTh');
+      if (!thEl) return;
+      thEl.value = (thEl.value || '') + chipText;
+      thEl.focus();
+      const dblSpace = thEl.value.lastIndexOf('  ');
+      if (dblSpace !== -1) {
+        thEl.setSelectionRange(dblSpace + 1, dblSpace + 1);
+      } else {
+        thEl.setSelectionRange(thEl.value.length, thEl.value.length);
+      }
+    }
+
     function populateFormDisciplines(selectedDisc) {
       const sel = document.getElementById('formDiscipline');
       sel.innerHTML = DISCIPLINES.map(d =>
@@ -2034,7 +2274,7 @@
 
     function autoGenerateNextCode() {
       const editOriginal = document.getElementById('editOriginalCode').value;
-      if (editOriginal) return; // โหมดแก้ไขไม่เขียนทับรหัสอัตโนมัติ
+      if (editOriginal) return;
 
       const subcat = document.getElementById('formSubcat').value;
       const sub = SUBCAT_MAP[subcat];
@@ -2050,11 +2290,15 @@
       }
       document.getElementById('formCode').value = `${prefix}-${nextNum}`;
       document.getElementById('codeErrorMsg').classList.add('hidden');
+      applySmartPrefixToForm(false);
     }
 
     function openAddModal(preDisc, preSubcat, preZone, preSeries) {
       document.getElementById('itemModalTitle').textContent = 'เพิ่มวัสดุใหม่';
       document.getElementById('editOriginalCode').value = '';
+      lastSmartPrefixTh = '';
+      lastSmartPrefixEn = '';
+      lastSmartUnit = '';
       document.getElementById('formNameTh').value = '';
       document.getElementById('formNameEn').value = '';
       document.getElementById('formBrand').value = '';
@@ -2071,15 +2315,21 @@
       updateFormZoneVisibility(activeSub, preZone || (['1', '2', '3'].includes(state.zone) ? state.zone : '1'));
       populateFormRanges(activeSub, getSelectedFormZone(), preSeries);
       autoGenerateNextCode();
+      applySmartPrefixToForm(true);
 
       const modal = document.getElementById('itemModal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
-      setTimeout(() => document.getElementById('formNameTh').focus(), 60);
+      setTimeout(() => {
+        const thEl = document.getElementById('formNameTh');
+        thEl.focus();
+        thEl.setSelectionRange(thEl.value.length, thEl.value.length);
+      }, 60);
     }
 
     function openEditModal(code) {
-      const item = customItems.find(i => i.code === code);
+      // รองรับการแก้ไขทุกรายการในแอป (ทั้งรายการจากชีตและรายการที่เพิ่มเอง) เพื่อซิงก์ 2 ทางเต็มรูปแบบ
+      const item = getAllItems().find(i => i.code === code);
       if (!item) return;
 
       document.getElementById('itemModalTitle').textContent = `แก้ไขรายการ ${item.code}`;
@@ -2092,13 +2342,15 @@
 
       document.getElementById('formCode').value = item.code;
       document.getElementById('formNameTh').value = item.nameTh;
-      document.getElementById('formNameEn').value = item.nameEn;
+      document.getElementById('formNameEn').value = item.nameEn || '';
       document.getElementById('formBrand').value = item.brand || '';
       document.getElementById('formModel').value = item.model || '';
       document.getElementById('formUnit').value = item.unit || '';
       document.getElementById('formPrice').value = item.price || '';
       document.getElementById('formSpec').value = item.spec || '';
       document.getElementById('codeErrorMsg').classList.add('hidden');
+      const badgeEl = document.getElementById('smartPrefixBadge');
+      if (badgeEl) badgeEl.textContent = 'โหมดแก้ไขข้อมูล';
 
       const modal = document.getElementById('itemModal');
       modal.classList.remove('hidden');
@@ -2109,6 +2361,24 @@
       const modal = document.getElementById('itemModal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
+    }
+
+    function enqueuePendingSync(op) {
+      try {
+        const raw = JSON.parse(safeStorageGet(STORAGE_KEY_PENDING_QUEUE) || '[]');
+        const list = Array.isArray(raw) ? raw.filter(x => x && x.code !== op.code) : [];
+        list.push(op);
+        safeStorageSet(STORAGE_KEY_PENDING_QUEUE, JSON.stringify(list));
+      } catch (e) {}
+    }
+
+    function removePendingSync(code) {
+      try {
+        const raw = JSON.parse(safeStorageGet(STORAGE_KEY_PENDING_QUEUE) || '[]');
+        if (!Array.isArray(raw)) return;
+        const next = raw.filter(x => x && x.code !== code);
+        safeStorageSet(STORAGE_KEY_PENDING_QUEUE, JSON.stringify(next));
+      } catch (e) {}
     }
 
     function saveItemForm(e) {
@@ -2134,9 +2404,9 @@
         return;
       }
 
-      const duplicate = getAllItems().some(i => i.code.toUpperCase() === code && i.code.toUpperCase() !== editOriginal);
+      const duplicate = !editOriginal && getAllItems().some(i => i.code.toUpperCase() === code);
       if (duplicate) {
-        errEl.textContent = `รหัส ${code} มีอยู่ในระบบแล้ว กรุณาเปลี่ยนรหัส`;
+        errEl.textContent = `รหัส ${code} มีอยู่ในระบบแล้ว กรุณาเปลี่ยนรหัสหรือกดแก้ไขรายการเดิม`;
         errEl.classList.remove('hidden');
         return;
       }
@@ -2158,33 +2428,33 @@
         isCustom: true
       };
 
-      if (editOriginal) {
-        const idx = customItems.findIndex(i => i.code.toUpperCase() === editOriginal);
-        if (idx !== -1) customItems[idx] = newItem;
-        else customItems.push(newItem);
-      } else {
-        customItems.push(newItem);
-      }
+      const targetKey = editOriginal || code;
+      const idx = customItems.findIndex(i => i.code.toUpperCase() === targetKey);
+      if (idx !== -1) customItems[idx] = newItem;
+      else customItems.push(newItem);
 
       saveCustomItems();
+      enqueuePendingSync({ action: 'upsert', code: newItem.code, item: newItem, ts: Date.now() });
       autoExpandMatchingBranches([newItem]);
       closeItemModal();
       refreshAllUI();
+
       if (hasWriteEndpoint()) {
-        showToast(editOriginal ? `อัปเดต ${code} แล้ว — กำลังส่งขึ้น Google Sheets...` : `เพิ่ม ${code} แล้ว — กำลังส่งขึ้น Google Sheets...`, 'success');
+        showToast(editOriginal ? `อัปเดต ${code} แล้ว — กำลังซิงก์เข้า Google Sheets...` : `เพิ่ม ${code} แล้ว — กำลังซิงก์เข้า Google Sheets...`, 'success');
         maybeAutoPushItem('upsert', newItem);
       } else {
-        showToast(`บันทึก ${code} ไว้ในเครื่องนี้แล้ว (ยังไม่ได้เชื่อมต่อตัวเขียนกลับ Google Sheets)`, 'success');
+        showToast(`บันทึก ${code} ในแอปแล้ว (ตั้งค่า Write-Back URL ในเมนูซิงค์เพื่อให้เด้งเข้าชีตอัตโนมัติ)`, 'success');
       }
     }
 
     function confirmDeleteItem(code) {
       openConfirmModal(
         'ยืนยันการลบรายการวัสดุ',
-        `ต้องการลบรายการ ${code} ออกจากข้อมูลที่เพิ่มเองใช่หรือไม่?`,
+        `ต้องการลบรายการ ${code} ใช่หรือไม่?`,
         () => {
           customItems = customItems.filter(i => i.code !== code);
           saveCustomItems();
+          enqueuePendingSync({ action: 'delete', code, ts: Date.now() });
           refreshAllUI();
           if (hasWriteEndpoint()) {
             showToast(`ลบ ${code} แล้ว — กำลังอัปเดตใน Google Sheets...`, 'success');
@@ -2199,22 +2469,22 @@
     function openConfirmClearCustom() {
       if (customItems.length === 0) return;
       openConfirmModal(
-        'ล้างรายการที่เพิ่มเองในเครื่องนี้',
-        `ต้องการล้างรายการที่เพิ่มเองทั้งหมด ${customItems.length} รายการออกจากเบราว์เซอร์นี้ใช่หรือไม่? (ข้อมูลใน Google Sheets จะไม่ถูกลบ)`,
+        'ล้างรายการที่แก้ไขในเครื่องนี้',
+        `ต้องการล้างรายการที่เพิ่ม/แก้ไขค้างในเบราว์เซอร์นี้ทั้งหมด ${customItems.length} รายการ เพื่อยึดข้อมูลสดจาก Google Sheets 100% ใช่หรือไม่?`,
         () => {
           customItems = [];
           saveCustomItems();
+          safeStorageSet(STORAGE_KEY_PENDING_QUEUE, '[]');
           refreshAllUI();
-          showToast('ล้างรายการที่เพิ่มเองในเครื่องนี้แล้ว', 'success');
+          showToast('รีเซ็ตกลับไปยึดข้อมูลสดจาก Google Sheets แล้ว', 'success');
         }
       );
     }
 
-
     // =========================================================================
     // 9. เชื่อมต่อ Google Sheets (Two-Way Sync v2.0 + เชื่อมครบทั้ง 14 ไฟล์ในโฟลเดอร์)
     // =========================================================================
-    const GAS_CODE_TEMPLATE = "/**\n * =========================================================================\n * VANA SOM — BIM Keynote Hub (Two-Way Sync Bridge v4.3 — 8 Disciplines A:H)\n * =========================================================================\n * อัปเกรด v4.3:\n * - รองรับครบทั้ง 8 สาขา (01_G ถึง 08_I_Interior_Keynote)\n * - เขียนข้อมูลกลับลง \"แท็บหมวดย่อย\" (คอลัมน์ A:H) โดยตรง — ไม่ไปทับสูตร =LET(...) ใน Keynote_Export!\n * - รองรับทั้ง:\n *   1) GET  ?action=pull              -> ดึงข้อมูลล่าสุดครบ 8 สาขา + ชื่อ Series (-X00)\n *   2) POST {action:'upsert', item}   -> เพิ่ม/แก้ไขรายตัวแบบเร็วทันทีลงแท็บหมวดย่อย\n *   3) POST {action:'delete', code}   -> ล้างข้อมูลคอลัมน์ B:H ของรหัสนั้นในแท็บหมวดย่อย (คงรหัส A ไว้)\n *   4) POST {action:'push', items:[]} -> ส่งข้อมูลชุดใหญ่ขึ้นแท็บหมวดย่อยครบทุกสาขา\n */\n\nconst FOLDER_ID_DEFAULT = '1926UiVt7rVO0bFfCPd7BPahl8PjfMYJA';\nconst MASTER_SHEET_ID_DEFAULT = '1rlOF9-HIFEOsaRWLskjm0fMUJqBBPC9X_hO53sZgfd4';\n\nconst SHEET_IDS_V4 = {\n  G: '1sLXVLnTpQU_bnqM9bLT7QvalmoXxUgkJ3fzYHw5H--Y',\n  A: '1v_4eOAjRBiMBJM-1Nf8N64hEagPpmmyDnYvAK5uzXt8',\n  S: '1yPrUaFMrQ74qkgf8bk9JX-hsBUk70Wt73pY7TE8DMm0',\n  E: '1o6X8bnFKjlvrlzhV_V63j4ZVRSkCnQnMgsIzZ1tDSVY',\n  P: '13tYHSYJReDJwAdPbxYAgHbJv23kk4KLMr60dC52lGaI',\n  M: '1qQI0ZYLJ_DMpI_DNHWRi84ZxCP1bg5HklCioIiuiSZo',\n  L: '1bZWXBuCmV4XkxLHW5ohCh1RfdyMmffL_m9qOv9l2vB0',\n  I: '16z9FyXYCDS4IBHWziO1ksFxWKu52lYZ8Pw4Ajw8oDVE'\n};\n\nconst DISC_ORDER = ['G', 'A', 'S', 'E', 'P', 'M', 'L', 'I'];\nconst EXPORT_TAB_NAME = 'Keynote_Export';\n\nfunction splitBilingualText(text) {\n  const raw = String(text || '').trim();\n  if (!raw) return { th: '', en: '' };\n  if (raw.slice(-1) === ')') {\n    let depth = 0;\n    for (let i = raw.length - 1; i >= 0; i--) {\n      const ch = raw.charAt(i);\n      if (ch === ')') depth++;\n      else if (ch === '(') {\n        depth--;\n        if (depth === 0) {\n          const inside = raw.slice(i + 1, raw.length - 1).trim();\n          if (/[A-Za-z]/.test(inside) && i > 0) {\n            return { th: raw.slice(0, i).trim(), en: inside };\n          }\n          break;\n        }\n      }\n    }\n  }\n  if (raw.indexOf(' / ') !== -1) {\n    const parts = raw.split(' / ');\n    return { th: parts[0].trim(), en: parts.slice(1).join(' / ').trim() };\n  }\n  return { th: raw, en: '' };\n}\n\nfunction parseCodeMeta(code, fallbackDisc) {\n  const clean = String(code || '').trim().toUpperCase();\n  const m = clean.match(/^([A-Z])-([A-Z]{2})([123])?-(\\d{3})$/);\n  if (m) {\n    const num = parseInt(m[4], 10);\n    return {\n      code: clean,\n      disc: m[1],\n      subcat: m[1] + '-' + m[2],\n      zone: m[3] || '',\n      series: num === 0 ? 0 : (Math.floor(num / 100) * 100 || 100)\n    };\n  }\n  return {\n    code: clean,\n    disc: fallbackDisc || clean.charAt(0) || 'A',\n    subcat: '',\n    zone: '',\n    series: 100\n  };\n}\n\nfunction findSubcatSheet(ss, subcat) {\n  const sheets = ss.getSheets();\n  const prefix = String(subcat || '').toUpperCase() + '_';\n  for (let i = 0; i < sheets.length; i++) {\n    const name = sheets[i].getName();\n    if (name.toUpperCase().indexOf(prefix) === 0 || name.toUpperCase() === String(subcat || '').toUpperCase()) {\n      return sheets[i];\n    }\n  }\n  return null;\n}\n\nfunction pullItemsFromDriveFolder() {\n  const items = [];\n  const seriesTitles = {};\n  const sources = [];\n\n  DISC_ORDER.forEach(function (disc) {\n    const sid = SHEET_IDS_V4[disc];\n    const url = 'https://docs.google.com/spreadsheets/d/' + sid + '/edit';\n    try {\n      const ss = SpreadsheetApp.openById(sid);\n      const exp = ss.getSheetByName(EXPORT_TAB_NAME);\n      if (!exp) {\n        sources.push({ disc: disc, name: ss.getName(), id: sid, url: url, version: 'ไม่พบแท็บ', rowCount: 0, ok: false });\n        return;\n      }\n      const values = exp.getDataRange().getValues();\n      let count = 0;\n      for (let i = 1; i < values.length; i++) {\n        const r = values[i];\n        const code = String(r[0] || '').trim().toUpperCase();\n        if (!code || code.indexOf('-') === -1 || /-000$/.test(code)) continue;\n        const sp = splitBilingualText(r[1]);\n        const nameTh = sp.th;\n        const nameEn = sp.en;\n        if (!nameTh && !nameEn) continue;\n\n        const m = code.match(/-(\\d{3})$/);\n        if (m && parseInt(m[1], 10) % 100 === 0) {\n          seriesTitles[code] = { th: nameTh || nameEn, en: nameEn };\n          continue;\n        }\n        const meta = parseCodeMeta(code, disc);\n        items.push({\n          code: meta.code,\n          disc: meta.disc,\n          subcat: meta.subcat,\n          zone: meta.zone,\n          series: meta.series,\n          nameTh: nameTh || nameEn,\n          nameEn: nameEn,\n          brand: String(r[3] || '').trim(),\n          model: String(r[4] || '').trim(),\n          spec: String(r[5] || '').trim(),\n          unit: String(r[6] || '').trim(),\n          price: String(r[7] || '').trim(),\n          isCustom: false\n        });\n        count++;\n      }\n      sources.push({ disc: disc, name: ss.getName(), id: sid, url: url, version: 'ซิงก์ 2 ทาง', rowCount: count, ok: true });\n    } catch (err) {\n      sources.push({ disc: disc, name: disc, id: sid, url: url, version: 'ผิดพลาด', rowCount: 0, ok: false, error: err.message });\n    }\n  });\n\n  return {\n    status: 'ok',\n    mode: 'gas_two_way_v4',\n    folderUrl: 'https://drive.google.com/drive/folders/' + FOLDER_ID_DEFAULT,\n    masterUrl: 'https://docs.google.com/spreadsheets/d/' + MASTER_SHEET_ID_DEFAULT + '/edit',\n    sources: sources,\n    seriesTitles: seriesTitles,\n    count: items.length,\n    items: items,\n    updatedAt: new Date().toISOString()\n  };\n}\n\nfunction upsertItemsToSubcatTabs(itemList) {\n  const list = Array.isArray(itemList) ? itemList : [];\n  const byDisc = {};\n  list.forEach(function (raw) {\n    if (!raw || !raw.code) return;\n    const meta = parseCodeMeta(raw.code, raw.disc);\n    if (!SHEET_IDS_V4[meta.disc]) return;\n    if (!byDisc[meta.disc]) byDisc[meta.disc] = [];\n    byDisc[meta.disc].push({\n      code: meta.code,\n      disc: meta.disc,\n      subcat: String(raw.subcat || meta.subcat).toUpperCase(),\n      nameTh: String(raw.nameTh || '').trim(),\n      nameEn: String(raw.nameEn || '').trim(),\n      brand: String(raw.brand || '').trim(),\n      model: String(raw.model || '').trim(),\n      spec: String(raw.spec || '').trim(),\n      unit: String(raw.unit || '').trim(),\n      price: String(raw.price || '').trim()\n    });\n  });\n\n  let writtenSheets = 0;\n  let writtenRows = 0;\n  const errors = [];\n\n  Object.keys(byDisc).forEach(function (disc) {\n    try {\n      const ss = SpreadsheetApp.openById(SHEET_IDS_V4[disc]);\n      const bySub = {};\n      byDisc[disc].forEach(function (it) {\n        if (!bySub[it.subcat]) bySub[it.subcat] = [];\n        bySub[it.subcat].push(it);\n      });\n\n      Object.keys(bySub).forEach(function (subcat) {\n        const sh = findSubcatSheet(ss, subcat);\n        if (!sh) {\n          errors.push('ไม่พบแท็บหมวดย่อย ' + subcat + ' ในสาขา ' + disc);\n          return;\n        }\n        const lastRow = Math.max(sh.getLastRow(), 1);\n        const colA = sh.getRange(1, 1, lastRow, 1).getValues();\n        const rowIndexMap = {};\n        for (let i = 1; i < colA.length; i++) {\n          const k = String(colA[i][0] || '').trim().toUpperCase();\n          if (k) rowIndexMap[k] = i + 1;\n        }\n\n        const toAppend = [];\n        bySub[subcat].forEach(function (it) {\n          const rowVals = [it.code, it.nameTh, it.nameEn, it.brand, it.model, it.spec, it.unit, it.price];\n          if (rowIndexMap[it.code]) {\n            sh.getRange(rowIndexMap[it.code], 1, 1, 8).setValues([rowVals]);\n          } else {\n            toAppend.push(rowVals);\n          }\n          writtenRows++;\n        });\n        if (toAppend.length > 0) {\n          sh.getRange(sh.getLastRow() + 1, 1, toAppend.length, 8).setValues(toAppend);\n        }\n      });\n      writtenSheets++;\n    } catch (err) {\n      errors.push(disc + ': ' + err.message);\n    }\n  });\n\n  return {\n    status: errors.length === 0 || writtenRows > 0 ? 'ok' : 'error',\n    writtenSheets: writtenSheets,\n    writtenRows: writtenRows,\n    errors: errors,\n    updatedAt: new Date().toISOString()\n  };\n}\n\nfunction clearCodeInSubcatTab(code) {\n  const meta = parseCodeMeta(code, '');\n  if (!SHEET_IDS_V4[meta.disc]) return { status: 'error', message: 'ไม่พบสาขาของรหัส ' + code };\n  const ss = SpreadsheetApp.openById(SHEET_IDS_V4[meta.disc]);\n  const sh = findSubcatSheet(ss, meta.subcat);\n  if (!sh) return { status: 'error', message: 'ไม่พบแท็บ ' + meta.subcat };\n  const colA = sh.getRange(1, 1, Math.max(sh.getLastRow(), 1), 1).getValues();\n  for (let i = 1; i < colA.length; i++) {\n    if (String(colA[i][0] || '').trim().toUpperCase() === meta.code) {\n      sh.getRange(i + 1, 2, 1, 7).clearContent();\n      return { status: 'ok', clearedCode: meta.code, updatedAt: new Date().toISOString() };\n    }\n  }\n  return { status: 'ok', clearedCode: meta.code, note: 'ไม่พบรหัสในชีต' };\n}\n\nfunction doGet(e) {\n  const params = (e && e.parameter) || {};\n  if (params.action === 'pull') {\n    return ContentService\n      .createTextOutput(JSON.stringify(pullItemsFromDriveFolder()))\n      .setMimeType(ContentService.MimeType.JSON);\n  }\n  return ContentService\n    .createTextOutput(JSON.stringify({ status: 'ok', service: 'VANA SOM BIM Keynote Two-Way API v4.3' }))\n    .setMimeType(ContentService.MimeType.JSON);\n}\n\nfunction doPost(e) {\n  try {\n    const payload = JSON.parse((e && e.postData && e.postData.contents) || '{}');\n    let result;\n    if (payload.action === 'upsert' && payload.item) {\n      result = upsertItemsToSubcatTabs([payload.item]);\n    } else if (payload.action === 'delete' && payload.code) {\n      result = clearCodeInSubcatTab(payload.code);\n    } else {\n      result = upsertItemsToSubcatTabs(payload.items || []);\n    }\n    return ContentService\n      .createTextOutput(JSON.stringify(result))\n      .setMimeType(ContentService.MimeType.JSON);\n  } catch (err) {\n    return ContentService\n      .createTextOutput(JSON.stringify({ status: 'error', message: err.message }))\n      .setMimeType(ContentService.MimeType.JSON);\n  }\n}\n";
+    const GAS_CODE_TEMPLATE = "/**\n * =========================================================================\n * BIM Keynote — Sustainable Folder-Driven Two-Way Sync API (v5.0)\n * =========================================================================\n * สถาปัตยกรรมยั่งยืน v5.0:\n * 1) Auto-Discovery จากโฟลเดอร์ Google Drive กลาง (1926UiVt7rVO0bFfCPd7BPahl8PjfMYJA):\n *    - สแกนหาไฟล์ชีตแต่ละสาขาอัตโนมัติตามรหัสนำหน้า (01_G_ ถึง 08_I_)\n *    - เวลาเปลี่ยนไฟล์ Google Sheets ใบใหม่ในโฟลเดอร์ ระบบจะจับไฟล์ใหม่อัตโนมัติโดยไม่ต้องแก้โค้ด\n *    - อัปเดตตารางลิงก์ใน 00_MASTER_BIM_Keynote_Hub (00_Source_Links) ให้ตรงกันอัตโนมัติ\n * 2) เขียนกลับแบบ Row-Key Safe Upsert ลงแท็บหมวดย่อย (A:H) โดยตรง:\n *    - ค้นหาจากรหัสในคอลัมน์ A ของแท็บหมวดย่อย ไม่ยึดเลขบรรทัดตายตัว (เรียงชีตใหม่ก็ไม่เพี้ยน)\n *    - ไม่เขียนทับสูตร =LET(...) ในแท็บ Keynote_Export\n * 3) รองรับครบทุก Action:\n *    - GET  ?action=pull&refresh=0|1   -> ดึงข้อมูลสดครบทุกสาขา + ชื่อกลุ่มหลักร้อย (-100..-900)\n *    - POST {action:'upsert', item}    -> เพิ่ม/แก้ไขวัสดุรายตัวในแอป เด้งเข้าแท็บหมวดย่อยทันที\n *    - POST {action:'delete', code}    -> ล้างข้อมูลวัสดุคอลัมน์ B:H ของรหัสนั้นในแท็บหมวดย่อย\n *    - POST {action:'push', items:[]}  -> ซิงก์รายการค้างส่ง (Offline Queue / Batch Push)\n */\n\nconst FOLDER_ID_DEFAULT = '1926UiVt7rVO0bFfCPd7BPahl8PjfMYJA';\nconst MASTER_SHEET_ID_DEFAULT = '1rlOF9-HIFEOsaRWLskjm0fMUJqBBPC9X_hO53sZgfd4';\n\nconst FALLBACK_SHEET_IDS = {\n  G: '1sLXVLnTpQU_bnqM9bLT7QvalmoXxUgkJ3fzYHw5H--Y',\n  A: '1v_4eOAjRBiMBJM-1Nf8N64hEagPpmmyDnYvAK5uzXt8',\n  S: '1yPrUaFMrQ74qkgf8bk9JX-hsBUk70Wt73pY7TE8DMm0',\n  E: '1o6X8bnFKjlvrlzhV_V63j4ZVRSkCnQnMgsIzZ1tDSVY',\n  P: '13tYHSYJReDJwAdPbxYAgHbJv23kk4KLMr60dC52lGaI',\n  M: '1qQI0ZYLJ_DMpI_DNHWRi84ZxCP1bg5HklCioIiuiSZo',\n  L: '1bZWXBuCmV4XkxLHW5ohCh1RfdyMmffL_m9qOv9l2vB0',\n  I: '16z9FyXYCDS4IBHWziO1ksFxWKu52lYZ8Pw4Ajw8oDVE'\n};\n\nconst DISC_PREFIXES = {\n  G: '01_G_',\n  A: '02_A_',\n  S: '03_S_',\n  E: '04_E_',\n  P: '05_P_',\n  M: '06_M_',\n  L: '07_L_',\n  I: '08_I_'\n};\n\nconst DISC_ORDER = ['G', 'A', 'S', 'E', 'P', 'M', 'L', 'I'];\nconst EXPORT_TAB_NAME = 'Keynote_Export';\n\n/**\n * ค้นหาไฟล์ชีตล่าสุดของแต่ละสาขาจากโฟลเดอร์ Google Drive กลางอัตโนมัติ (แคช 60 วินาทีเพื่อความเร็ว)\n */\nfunction resolveFolderSheets(forceRefresh) {\n  const cache = CacheService.getScriptCache();\n  const cacheKey = 'bim_keynote_folder_map_v5';\n  if (!forceRefresh) {\n    const cached = cache.get(cacheKey);\n    if (cached) {\n      try { return JSON.parse(cached); } catch (e) {}\n    }\n  }\n\n  let masterId = MASTER_SHEET_ID_DEFAULT;\n  const sheets = {};\n  DISC_ORDER.forEach(function (d) {\n    sheets[d] = { id: FALLBACK_SHEET_IDS[d], name: DISC_PREFIXES[d] + 'Keynote' };\n  });\n\n  try {\n    const folder = DriveApp.getFolderById(FOLDER_ID_DEFAULT);\n    const files = folder.getFilesByType(MimeType.GOOGLE_SHEETS);\n    const newestTs = {};\n\n    while (files.hasNext()) {\n      const f = files.next();\n      const name = f.getName();\n      const fid = f.getId();\n      const updated = f.getLastUpdated().getTime();\n\n      if (name.indexOf('00_MASTER') === 0) {\n        masterId = fid;\n        continue;\n      }\n      // ข้ามไฟล์สำรอง _V2 หรือ Archive\n      if (name.toUpperCase().indexOf('_V2') !== -1 || name.toUpperCase().indexOf('BACKUP') !== -1) {\n        continue;\n      }\n      DISC_ORDER.forEach(function (d) {\n        if (name.indexOf(DISC_PREFIXES[d]) === 0) {\n          if (!newestTs[d] || updated > newestTs[d]) {\n            newestTs[d] = updated;\n            sheets[d] = { id: fid, name: name };\n          }\n        }\n      });\n    }\n  } catch (err) {\n    // หากไม่มีสิทธิ์ DriveApp ให้ใช้ FALLBACK_SHEET_IDS\n  }\n\n  const resolved = {\n    folderId: FOLDER_ID_DEFAULT,\n    folderUrl: 'https://drive.google.com/drive/folders/' + FOLDER_ID_DEFAULT,\n    masterId: masterId,\n    masterUrl: 'https://docs.google.com/spreadsheets/d/' + masterId + '/edit',\n    sheets: sheets\n  };\n\n  try { cache.put(cacheKey, JSON.stringify(resolved), 60); } catch (e) {}\n  return resolved;\n}\n\nfunction splitBilingualText(text) {\n  const raw = String(text || '').trim();\n  if (!raw) return { th: '', en: '' };\n  if (raw.slice(-1) === ')') {\n    let depth = 0;\n    for (let i = raw.length - 1; i >= 0; i--) {\n      const ch = raw.charAt(i);\n      if (ch === ')') depth++;\n      else if (ch === '(') {\n        depth--;\n        if (depth === 0) {\n          const inside = raw.slice(i + 1, raw.length - 1).trim();\n          if (/[A-Za-z]/.test(inside) && i > 0) {\n            return { th: raw.slice(0, i).trim(), en: inside };\n          }\n          break;\n        }\n      }\n    }\n  }\n  if (raw.indexOf(' / ') !== -1) {\n    const parts = raw.split(' / ');\n    return { th: parts[0].trim(), en: parts.slice(1).join(' / ').trim() };\n  }\n  return { th: raw, en: '' };\n}\n\nfunction parseCodeMeta(code, fallbackDisc) {\n  const clean = String(code || '').trim().toUpperCase();\n  const m = clean.match(/^([A-Z])-([A-Z]{2})([123])?-(\\d{3})$/);\n  if (m) {\n    const num = parseInt(m[4], 10);\n    return {\n      code: clean,\n      disc: m[1],\n      subcat: m[1] + '-' + m[2],\n      zone: m[3] || '',\n      series: num === 0 ? 0 : (Math.floor(num / 100) * 100 || 100)\n    };\n  }\n  return {\n    code: clean,\n    disc: fallbackDisc || clean.charAt(0) || 'A',\n    subcat: '',\n    zone: '',\n    series: 100\n  };\n}\n\nfunction findSubcatSheet(ss, subcat) {\n  const sheets = ss.getSheets();\n  const prefix = String(subcat || '').toUpperCase() + '_';\n  for (let i = 0; i < sheets.length; i++) {\n    const name = sheets[i].getName();\n    if (name.toUpperCase().indexOf(prefix) === 0 || name.toUpperCase() === String(subcat || '').toUpperCase()) {\n      return sheets[i];\n    }\n  }\n  return null;\n}\n\nfunction pullItemsFromDriveFolder(forceRefresh) {\n  const resolved = resolveFolderSheets(Boolean(forceRefresh));\n  const items = [];\n  const seriesTitles = {};\n  const sources = [];\n\n  DISC_ORDER.forEach(function (disc) {\n    const info = resolved.sheets[disc];\n    const sid = info ? info.id : FALLBACK_SHEET_IDS[disc];\n    const url = 'https://docs.google.com/spreadsheets/d/' + sid + '/edit';\n    try {\n      const ss = SpreadsheetApp.openById(sid);\n      const exp = ss.getSheetByName(EXPORT_TAB_NAME);\n      if (!exp) {\n        sources.push({ disc: disc, name: ss.getName(), id: sid, url: url, version: 'ไม่พบแท็บ', rowCount: 0, ok: false });\n        return;\n      }\n      const values = exp.getDataRange().getValues();\n      let count = 0;\n      for (let i = 1; i < values.length; i++) {\n        const r = values[i];\n        const code = String(r[0] || '').trim().toUpperCase();\n        if (!code || code.indexOf('-') === -1 || /-000$/.test(code)) continue;\n        const sp = splitBilingualText(r[1]);\n        const nameTh = sp.th;\n        const nameEn = sp.en;\n        if (!nameTh && !nameEn) continue;\n\n        const m = code.match(/-(\\d{3})$/);\n        if (m && parseInt(m[1], 10) % 100 === 0) {\n          seriesTitles[code] = { th: nameTh || nameEn, en: nameEn };\n          continue;\n        }\n        const meta = parseCodeMeta(code, disc);\n        items.push({\n          code: meta.code,\n          disc: meta.disc,\n          subcat: meta.subcat,\n          zone: meta.zone,\n          series: meta.series,\n          nameTh: nameTh || nameEn,\n          nameEn: nameEn,\n          brand: String(r[3] || '').trim(),\n          model: String(r[4] || '').trim(),\n          spec: String(r[5] || '').trim(),\n          unit: String(r[6] || '').trim(),\n          price: String(r[7] || '').trim(),\n          isCustom: false\n        });\n        count++;\n      }\n      sources.push({ disc: disc, name: ss.getName(), id: sid, url: url, version: 'ซิงก์ 2 ทาง', rowCount: count, ok: true });\n    } catch (err) {\n      sources.push({ disc: disc, name: (info && info.name) || disc, id: sid, url: url, version: 'ผิดพลาด', rowCount: 0, ok: false, error: err.message });\n    }\n  });\n\n  return {\n    status: 'ok',\n    mode: 'gas_two_way_v5',\n    folderUrl: resolved.folderUrl,\n    masterUrl: resolved.masterUrl,\n    sources: sources,\n    seriesTitles: seriesTitles,\n    count: items.length,\n    items: items,\n    updatedAt: new Date().toISOString()\n  };\n}\n\nfunction upsertItemsToSubcatTabs(itemList) {\n  const lock = LockService.getScriptLock();\n  lock.tryLock(15000);\n  try {\n    const resolved = resolveFolderSheets(false);\n    const list = Array.isArray(itemList) ? itemList : [];\n    const byDisc = {};\n\n    list.forEach(function (raw) {\n      if (!raw || !raw.code) return;\n      const meta = parseCodeMeta(raw.code, raw.disc);\n      if (!resolved.sheets[meta.disc]) return;\n      if (!byDisc[meta.disc]) byDisc[meta.disc] = [];\n      byDisc[meta.disc].push({\n        code: meta.code,\n        disc: meta.disc,\n        subcat: String(raw.subcat || meta.subcat).toUpperCase(),\n        nameTh: String(raw.nameTh || '').trim(),\n        nameEn: String(raw.nameEn || '').trim(),\n        brand: String(raw.brand || '').trim(),\n        model: String(raw.model || '').trim(),\n        spec: String(raw.spec || '').trim(),\n        unit: String(raw.unit || '').trim(),\n        price: String(raw.price || '').trim()\n      });\n    });\n\n    let writtenSheets = 0;\n    let writtenRows = 0;\n    const errors = [];\n\n    Object.keys(byDisc).forEach(function (disc) {\n      try {\n        const sid = resolved.sheets[disc].id;\n        const ss = SpreadsheetApp.openById(sid);\n        const bySub = {};\n        byDisc[disc].forEach(function (it) {\n          if (!bySub[it.subcat]) bySub[it.subcat] = [];\n          bySub[it.subcat].push(it);\n        });\n\n        Object.keys(bySub).forEach(function (subcat) {\n          const sh = findSubcatSheet(ss, subcat);\n          if (!sh) {\n            errors.push('ไม่พบแท็บหมวดย่อย ' + subcat + ' ในสาขา ' + disc);\n            return;\n          }\n          const lastRow = Math.max(sh.getLastRow(), 1);\n          const colA = sh.getRange(1, 1, lastRow, 1).getValues();\n          const rowIndexMap = {};\n          for (let i = 1; i < colA.length; i++) {\n            const k = String(colA[i][0] || '').trim().toUpperCase();\n            if (k) rowIndexMap[k] = i + 1;\n          }\n\n          const toAppend = [];\n          bySub[subcat].forEach(function (it) {\n            const rowVals = [it.code, it.nameTh, it.nameEn, it.brand, it.model, it.spec, it.unit, it.price];\n            if (rowIndexMap[it.code]) {\n              sh.getRange(rowIndexMap[it.code], 1, 1, 8).setValues([rowVals]);\n            } else {\n              toAppend.push(rowVals);\n            }\n            writtenRows++;\n          });\n          if (toAppend.length > 0) {\n            sh.getRange(sh.getLastRow() + 1, 1, toAppend.length, 8).setValues(toAppend);\n          }\n        });\n        SpreadsheetApp.flush();\n        writtenSheets++;\n      } catch (err) {\n        errors.push(disc + ': ' + err.message);\n      }\n    });\n\n    return {\n      status: errors.length === 0 || writtenRows > 0 ? 'ok' : 'error',\n      writtenSheets: writtenSheets,\n      writtenRows: writtenRows,\n      errors: errors,\n      updatedAt: new Date().toISOString()\n    };\n  } finally {\n    try { lock.releaseLock(); } catch (e) {}\n  }\n}\n\nfunction clearCodeInSubcatTab(code) {\n  const lock = LockService.getScriptLock();\n  lock.tryLock(10000);\n  try {\n    const resolved = resolveFolderSheets(false);\n    const meta = parseCodeMeta(code, '');\n    if (!resolved.sheets[meta.disc]) return { status: 'error', message: 'ไม่พบสาขาของรหัส ' + code };\n    const ss = SpreadsheetApp.openById(resolved.sheets[meta.disc].id);\n    const sh = findSubcatSheet(ss, meta.subcat);\n    if (!sh) return { status: 'error', message: 'ไม่พบแท็บ ' + meta.subcat };\n    const colA = sh.getRange(1, 1, Math.max(sh.getLastRow(), 1), 1).getValues();\n    for (let i = 1; i < colA.length; i++) {\n      if (String(colA[i][0] || '').trim().toUpperCase() === meta.code) {\n        sh.getRange(i + 1, 2, 1, 7).clearContent();\n        SpreadsheetApp.flush();\n        return { status: 'ok', clearedCode: meta.code, updatedAt: new Date().toISOString() };\n      }\n    }\n    return { status: 'ok', clearedCode: meta.code, note: 'ไม่พบรหัสในชีต' };\n  } finally {\n    try { lock.releaseLock(); } catch (e) {}\n  }\n}\n\nfunction doGet(e) {\n  const params = (e && e.parameter) || {};\n  if (params.action === 'pull') {\n    return ContentService\n      .createTextOutput(JSON.stringify(pullItemsFromDriveFolder(params.refresh === '1')))\n      .setMimeType(ContentService.MimeType.JSON);\n  }\n  return ContentService\n    .createTextOutput(JSON.stringify({ status: 'ok', service: 'BIM Keynote Two-Way Sync API v5.0' }))\n    .setMimeType(ContentService.MimeType.JSON);\n}\n\nfunction doPost(e) {\n  try {\n    const payload = JSON.parse((e && e.postData && e.postData.contents) || '{}');\n    let result;\n    if (payload.action === 'upsert' && payload.item) {\n      result = upsertItemsToSubcatTabs([payload.item]);\n    } else if (payload.action === 'delete' && payload.code) {\n      result = clearCodeInSubcatTab(payload.code);\n    } else {\n      result = upsertItemsToSubcatTabs(payload.items || []);\n    }\n    return ContentService\n      .createTextOutput(JSON.stringify(result))\n      .setMimeType(ContentService.MimeType.JSON);\n  } catch (err) {\n    return ContentService\n      .createTextOutput(JSON.stringify({ status: 'error', message: err.message }))\n      .setMimeType(ContentService.MimeType.JSON);\n  }\n}\n";
 
 
     // === Direct Google Sheets Live Pull v4.0 (ครบทั้ง 8 สาขา + รายละเอียดสินค้า A:H + Offline Cache) ===
@@ -2280,14 +2550,55 @@
       return { th: raw, en: '' };
     }
 
+    function getActiveSheetRegistry() {
+      const merged = Object.assign({}, DIRECT_SHEETS_PRIMARY);
+      try {
+        const cached = JSON.parse(safeStorageGet(STORAGE_KEY_DYNAMIC_SHEETS) || 'null');
+        if (cached && typeof cached === 'object') {
+          Object.keys(cached).forEach(d => {
+            if (cached[d] && cached[d].id) merged[d] = cached[d];
+          });
+        }
+      } catch (e) {}
+      return merged;
+    }
+
+    async function discoverSheetsFromMasterHub() {
+      const registry = Object.assign({}, DIRECT_SHEETS_PRIMARY);
+      const url = `https://docs.google.com/spreadsheets/d/${MASTER_SHEET_ID}/gviz/tq?tqx=out:csv&sheet=00_Source_Links&_t=${Date.now()}`;
+      try {
+        const res = await fetch(url, { method: 'GET', cache: 'no-store' });
+        if (!res.ok) return registry;
+        const csvText = await res.text();
+        if (csvText.trim().startsWith('<')) return registry;
+        const rows = parseCsvRows(csvText);
+        let updatedAny = false;
+        rows.forEach(r => {
+          const disc = String(r[1] || '').trim().toUpperCase();
+          const name = String(r[2] || '').trim();
+          const link = String(r[3] || '').trim();
+          const m = link.match(/\/spreadsheets\/d\/([A-Za-z0-9_-]{20,})/);
+          if (disc && DISC_MAP[disc] && m) {
+            registry[disc] = { id: m[1], name: name || `${disc}_Keynote`, version: 'MAIN' };
+            updatedAny = true;
+          }
+        });
+        if (updatedAny) {
+          safeStorageSet(STORAGE_KEY_DYNAMIC_SHEETS, JSON.stringify(registry));
+        }
+      } catch (e) {}
+      return registry;
+    }
+
     async function pullDirectFromPublicSheets() {
+      const activeRegistry = await discoverSheetsFromMasterHub();
       const discs = ['G', 'A', 'S', 'E', 'P', 'M', 'L', 'I'];
       const merged = new Map();
       const seriesTitles = {};
       const sources = [];
 
       await Promise.all(discs.map(async (disc) => {
-        const info = DIRECT_SHEETS_PRIMARY[disc];
+        const info = activeRegistry[disc] || DIRECT_SHEETS_PRIMARY[disc];
         if (!info) return;
         const sheetUrl = `https://docs.google.com/spreadsheets/d/${info.id}/edit`;
         const csvUrl = `https://docs.google.com/spreadsheets/d/${info.id}/gviz/tq?tqx=out:csv&sheet=Keynote_Export&_t=${Date.now()}`;
@@ -2466,6 +2777,7 @@
         });
         const data = await res.json();
         if (data.status !== 'ok') throw new Error(data.message || 'ส่งข้อมูลไม่สำเร็จ');
+        removePendingSync(payloadObj.code);
         showToast('บันทึกข้อมูลลง Google Sheets สำเร็จ', 'success');
         pullFromGoogleSheets({ silent: true });
       } catch (err) {
@@ -2854,7 +3166,7 @@
     }
 
     function copyGasCode() {
-      copyTextToClipboard(GAS_CODE_TEMPLATE, 'คัดลอกโค้ด Code.gs v4.3 (รองรับ 8 สาขา A:H) เรียบร้อยแล้ว');
+      copyTextToClipboard(GAS_CODE_TEMPLATE, 'คัดลอกโค้ด Code.gs v5.0 (Auto-Folder Sync 2 ทาง) เรียบร้อยแล้ว');
     }
 
     // =========================================================================
@@ -2925,7 +3237,7 @@
         lines.push(`${it.code}\t${it.nameTh} / ${it.nameEn}\t${seriesKey}`);
       });
 
-      downloadTextFile('VANA_SOM_Revit_Keynotes.txt', lines.join('\r\n'), 'text/plain;charset=utf-8');
+      downloadTextFile('BIM_Keynote_Revit.txt', lines.join('\r\n'), 'text/plain;charset=utf-8');
       closeExportModal();
     }
 
@@ -2956,7 +3268,7 @@
         ].join(','));
       });
 
-      downloadTextFile('VANA_SOM_BIM_Keynotes.csv', '\uFEFF' + rows.join('\r\n'), 'text/csv;charset=utf-8');
+      downloadTextFile('BIM_Keynote_Schedule.csv', '\uFEFF' + rows.join('\r\n'), 'text/csv;charset=utf-8');
       closeExportModal();
     }
 
@@ -2994,7 +3306,7 @@
         let curY = 0;
 
         lines.push('_.-LAYER', '_S', 'G-TXT-TTL_ชื่อแบบและชื่อห้อง', '');
-        lines.push('_.-TEXT', `${colX.toFixed(2)},${(curY + 0.55).toFixed(2)}`, '0.30', '0', `VANA SOM KEYNOTE - [${d.code}] ${d.nameTh} (${dItems.length})`);
+        lines.push('_.-TEXT', `${colX.toFixed(2)},${(curY + 0.55).toFixed(2)}`, '0.30', '0', `BIM KEYNOTE - [${d.code}] ${d.nameTh} (${dItems.length})`);
 
         lines.push('_.-LAYER', '_S', 'G-DIM-LIN_เส้นบอกขนาด', '');
         lines.push('_.LINE', `${colX.toFixed(2)},${(curY + 0.35).toFixed(2)}`, `${(colX + colW - 2.0).toFixed(2)},${(curY + 0.35).toFixed(2)}`, '');
@@ -3017,7 +3329,7 @@
       lines.push('');
 
       // ใส่ UTF-8 BOM (\uFEFF) เพื่อให้ AutoCAD อ่านชื่อเลเยอร์และข้อความภาษาไทยถูกต้อง 100%
-      downloadTextFile('VANASOM_Keynote_Schedule.scr', '\uFEFF' + lines.join('\r\n') + '\r\n', 'text/plain;charset=utf-8');
+      downloadTextFile('BIM_Keynote_Schedule.scr', '\uFEFF' + lines.join('\r\n') + '\r\n', 'text/plain;charset=utf-8');
       showToast('ส่งออกสคริปต์ AutoCAD สไตล์ VANASOM (.scr) เรียบร้อย — ลากวางใน AutoCAD ได้เลย', 'success');
       closeExportModal();
     }
@@ -3102,7 +3414,7 @@
         if (dItems.length === 0) return;
 
         let curY = 0;
-        addText(colX, curY + 0.55, 0.30, `VANA SOM KEYNOTE - [${d.code}] ${d.nameTh} (${dItems.length})`, 'G-TXT-TTL_ชื่อแบบและชื่อห้อง');
+        addText(colX, curY + 0.55, 0.30, `BIM KEYNOTE - [${d.code}] ${d.nameTh} (${dItems.length})`, 'G-TXT-TTL_ชื่อแบบและชื่อห้อง');
         addLine(colX, curY + 0.35, colX + colW - 2.0, curY + 0.35, 'G-DIM-LIN_เส้นบอกขนาด');
 
         dItems.forEach(it => {
@@ -3121,7 +3433,7 @@
       pushPair(0, 'ENDSEC');
       pushPair(0, 'EOF');
 
-      downloadTextFile('VANASOM_Keynote_Schedule_1_100.dxf', dxf.join('\r\n') + '\r\n', 'application/dxf;charset=utf-8');
+      downloadTextFile('BIM_Keynote_Schedule_1_100.dxf', dxf.join('\r\n') + '\r\n', 'application/dxf;charset=utf-8');
       showToast('ส่งออกไฟล์ AutoCAD .DXF มาตรฐาน VANASOM (หน่วยเมตร 1:100) เรียบร้อย', 'success');
       closeExportModal();
     }
