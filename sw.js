@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bim-keynote-v7.0';
+const CACHE_NAME = 'bim-keynote-v8.0';
 const CORE_ASSETS = [
   './',
   './index.html',
