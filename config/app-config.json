@@ -1,0 +1,75 @@
+{
+  "appName": "BIM Keynote",
+  "version": "10.0",
+  "updatedAt": "2026-12-30T13:00:00+07:00",
+  "masterSheetId": "1rlOF9-HIFEOsaRWLskjm0fMUJqBBPC9X_hO53sZgfd4",
+  "driveFolderUrl": "https://drive.google.com/drive/folders/1926UiVt7rVO0bFfCPd7BPahl8PjfMYJA",
+  "masterSheetUrl": "https://docs.google.com/spreadsheets/d/1rlOF9-HIFEOsaRWLskjm0fMUJqBBPC9X_hO53sZgfd4/edit",
+  "codeFormat": "DD-SS[Z]-GG-II",
+  "disciplines": [
+    {
+      "code": "GN",
+      "nameTh": "งานกลางและกฎหมาย",
+      "nameEn": "General & Regulations",
+      "shortTh": "กลางและกฎหมาย",
+      "shortEn": "General",
+      "aciColor": 7
+    },
+    {
+      "code": "AR",
+      "nameTh": "งานสถาปัตยกรรม",
+      "nameEn": "Architectural",
+      "shortTh": "สถาปัตยกรรม",
+      "shortEn": "Architectural",
+      "aciColor": 2
+    },
+    {
+      "code": "ST",
+      "nameTh": "งานวิศวกรรมโครงสร้าง",
+      "nameEn": "Structural",
+      "shortTh": "โครงสร้าง",
+      "shortEn": "Structural",
+      "aciColor": 1
+    },
+    {
+      "code": "EE",
+      "nameTh": "งานระบบไฟฟ้าและสื่อสาร",
+      "nameEn": "Electrical",
+      "shortTh": "ไฟฟ้าและสื่อสาร",
+      "shortEn": "Electrical",
+      "aciColor": 5
+    },
+    {
+      "code": "PL",
+      "nameTh": "งานสุขาภิบาลและดับเพลิง",
+      "nameEn": "Plumbing & Fire Protection",
+      "shortTh": "สุขาภิบาล",
+      "shortEn": "Plumbing",
+      "aciColor": 4
+    },
+    {
+      "code": "ME",
+      "nameTh": "งานเครื่องกลและปรับอากาศ",
+      "nameEn": "Mechanical & HVAC",
+      "shortTh": "เครื่องกล",
+      "shortEn": "Mechanical",
+      "aciColor": 6
+    },
+    {
+      "code": "LA",
+      "nameTh": "งานภูมิสถาปัตย์และสระว่ายน้ำ",
+      "nameEn": "Landscape & Pool",
+      "shortTh": "ภูมิสถาปัตย์",
+      "shortEn": "Landscape",
+      "aciColor": 3
+    },
+    {
+      "code": "ID",
+      "nameTh": "งานตกแต่งภายในและเฟอร์นิเจอร์",
+      "nameEn": "Interior & FF&E",
+      "shortTh": "ตกแต่งภายใน",
+      "shortEn": "Interior",
+      "aciColor": 30
+    }
+  ]
+}

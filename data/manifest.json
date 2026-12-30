@@ -1,0 +1,79 @@
+{
+  "app": "BIM Keynote",
+  "version": "10.0",
+  "portable": true,
+  "updatedAt": "2026-12-30T13:00:00+07:00",
+  "totals": {
+    "disciplines": 8,
+    "subcats": 41,
+    "roots": 62,
+    "series": 675,
+    "items": 812
+  },
+  "shards": [
+    {
+      "disc": "GN",
+      "file": "./data/GN.json",
+      "subcats": 3,
+      "series": 16,
+      "items": 52,
+      "bytes": 50713
+    },
+    {
+      "disc": "AR",
+      "file": "./data/AR.json",
+      "subcats": 10,
+      "series": 287,
+      "items": 214,
+      "bytes": 263019
+    },
+    {
+      "disc": "ST",
+      "file": "./data/ST.json",
+      "subcats": 7,
+      "series": 75,
+      "items": 152,
+      "bytes": 112686
+    },
+    {
+      "disc": "EE",
+      "file": "./data/EE.json",
+      "subcats": 5,
+      "series": 101,
+      "items": 130,
+      "bytes": 125195
+    },
+    {
+      "disc": "PL",
+      "file": "./data/PL.json",
+      "subcats": 4,
+      "series": 49,
+      "items": 105,
+      "bytes": 82040
+    },
+    {
+      "disc": "ME",
+      "file": "./data/ME.json",
+      "subcats": 3,
+      "series": 38,
+      "items": 57,
+      "bytes": 49541
+    },
+    {
+      "disc": "LA",
+      "file": "./data/LA.json",
+      "subcats": 4,
+      "series": 48,
+      "items": 44,
+      "bytes": 42522
+    },
+    {
+      "disc": "ID",
+      "file": "./data/ID.json",
+      "subcats": 5,
+      "series": 61,
+      "items": 58,
+      "bytes": 65964
+    }
+  ]
+}

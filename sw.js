@@ -1,7 +1,18 @@
-const CACHE_NAME = 'bim-keynote-v9.0';
+const CACHE_NAME = 'bim-keynote-v10.0';
 const CORE_ASSETS = [
   './',
   './index.html',
+  './config/app-config.json',
+  './config/i18n.json',
+  './data/manifest.json',
+  './data/GN.json',
+  './data/AR.json',
+  './data/ST.json',
+  './data/EE.json',
+  './data/PL.json',
+  './data/ME.json',
+  './data/LA.json',
+  './data/ID.json',
   'https://cdn.tailwindcss.com'
 ];
 
@@ -22,7 +33,6 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   const url = event.request.url;
-  // Google Sheets live sync requests: always try network first, don't cache stale CSV
   if (url.includes('docs.google.com/spreadsheets')) {
     return;
   }
