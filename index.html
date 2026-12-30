@@ -230,12 +230,12 @@
 
         <div class="col-span-6 sm:col-span-2">
           <select id="zoneFilter" class="w-full py-1.5 px-2 text-xs bg-[#FAFAFA] border border-[#E4E4E7] rounded-lg focus:outline-none focus:border-[#7C5C42] focus:bg-white transition text-[#18181B]">
-            <option value="ALL">ทุกโซน</option>
-            <option value="1">โซน 1 ภายในอาคาร</option>
-            <option value="2">โซน 2 ห้องน้ำ / พื้นที่เปียก</option>
-            <option value="3">โซน 3 ภายนอกตัวอาคาร</option>
-            <option value="4">โซน 4 ใต้ดิน / ใต้น้ำ / ในน้ำ</option>
-            <option value="0">หมวดทั่วไป (ไม่แยกโซน)</option>
+            <option value="ALL" data-i18n="allZones">ทุกโซน</option>
+            <option value="1" data-i18n="zoneOpt1">โซน 1 ภายในอาคาร</option>
+            <option value="2" data-i18n="zoneOpt2">โซน 2 ห้องน้ำ / พื้นที่เปียก</option>
+            <option value="3" data-i18n="zoneOpt3">โซน 3 ภายนอกตัวอาคาร</option>
+            <option value="4" data-i18n="zoneOpt4">โซน 4 ใต้ดิน / ใต้น้ำ / ในน้ำ</option>
+            <option value="0" data-i18n="zoneOpt0">หมวดทั่วไป (ไม่แยกโซน)</option>
           </select>
         </div>
 
@@ -255,7 +255,7 @@
           <span><strong id="shownCount" class="text-[#18181B] font-mono-code">812</strong>/<span id="totalCount" class="font-mono-code">812</span></span>
           <span id="customCountWrap" class="hidden sm:inline">· <span id="lblCustomEdited">แก้เอง</span> <strong id="customCount" class="text-[#7C5C42] font-mono-code">0</strong></span>
           <button id="btnResetFilters" onclick="resetAllFilters()" class="text-[#7C5C42] hover:underline font-medium cursor-pointer">รีเซ็ต</button>
-          <button id="clearCustomAllBtn" onclick="openConfirmClearCustom()" class="hidden text-[#7C5C42] hover:underline font-medium cursor-pointer">ล้างแก้เอง</button>
+          <button id="clearCustomAllBtn" data-i18n="clearCustom" onclick="openConfirmClearCustom()" class="hidden text-[#7C5C42] hover:underline font-medium cursor-pointer">ล้างแก้เอง</button>
         </div>
 
         <div class="flex items-center gap-1">
@@ -284,9 +284,9 @@
 
     <!-- สถานะไม่พบข้อมูล -->
     <div id="emptyState" class="hidden bg-white border border-[#E4E4E7] rounded-xl p-10 text-center">
-      <p class="text-sm font-semibold text-[#18181B]">ไม่พบรายการวัสดุที่ตรงกับเงื่อนไข</p>
-      <p class="text-xs text-[#71717A] mt-1">ลองเปลี่ยนคำค้นหา หรือกดรีเซ็ตตัวกรองเพื่อดูข้อมูลทั้งหมด</p>
-      <button onclick="resetAllFilters()" class="mt-4 px-4 py-2 rounded-lg bg-[#18181B] hover:bg-zinc-800 text-white text-xs font-medium transition cursor-pointer">รีเซ็ตตัวกรองทั้งหมด</button>
+      <p data-i18n="emptyTitle" class="text-sm font-semibold text-[#18181B]">ไม่พบรายการวัสดุที่ตรงกับเงื่อนไข</p>
+      <p data-i18n="emptySub" class="text-xs text-[#71717A] mt-1">ลองเปลี่ยนคำค้นหา หรือกดรีเซ็ตตัวกรองเพื่อดูข้อมูลทั้งหมด</p>
+      <button data-i18n="emptyBtn" onclick="resetAllFilters()" class="mt-4 px-4 py-2 rounded-lg bg-[#18181B] hover:bg-zinc-800 text-white text-xs font-medium transition cursor-pointer">รีเซ็ตตัวกรองทั้งหมด</button>
     </div>
   </main>
 
@@ -305,194 +305,186 @@
         <div class="px-2 h-8 rounded-lg bg-[#111111] border border-[#7C5C42]/80 flex items-center justify-center"><span class="font-mono-code text-xs font-bold text-white">BIM</span></div>
         <div>
           <h2 class="text-base font-bold text-[#18181B] leading-tight">BIM Keynote</h2>
-          <p class="text-[11px] text-[#71717A]">เข้าใช้งานด้วยอีเมลที่ได้รับสิทธิ์</p>
+          <p data-i18n="authSubtitle" class="text-[11px] text-[#71717A]">เข้าใช้งานด้วยอีเมลที่ได้รับสิทธิ์</p>
         </div>
       </div>
       <div>
-        <label class="block text-xs font-semibold text-[#18181B] mb-1">อีเมล (Google)</label>
+        <label data-i18n="authEmailLbl" class="block text-xs font-semibold text-[#18181B] mb-1">อีเมล (Google)</label>
         <input id="authEmailInput" type="email" autocomplete="email" onkeydown="if(event.key==='Enter') submitAuth()" placeholder="you@gmail.com" class="w-full py-2 px-3 text-sm bg-white border border-[#D4D4D8] rounded-lg text-[#18181B] placeholder:text-zinc-400 focus:outline-none focus:border-[#7C5C42]">
       </div>
       <p id="authMsg" class="hidden text-xs leading-relaxed rounded-lg px-3 py-2 bg-white border border-[#E2D9D0] text-[#5C4330]"></p>
-      <button id="authSubmitBtn" onclick="submitAuth()" class="w-full py-2.5 rounded-lg bg-[#18181B] hover:bg-[#27272A] text-white text-sm font-semibold transition cursor-pointer">เข้าใช้งาน</button>
-      <button id="authRequestBtn" onclick="requestAccess()" class="hidden w-full py-2 rounded-lg bg-white hover:bg-[#F4F4F5] text-[#7C5C42] text-xs font-semibold border border-[#D4D4D8] transition cursor-pointer">ส่งคำขอสิทธิ์เข้าใช้งานถึงผู้ดูแลระบบ</button>
+      <button id="authSubmitBtn" data-i18n="authSignIn" onclick="submitAuth()" class="w-full py-2.5 rounded-lg bg-[#18181B] hover:bg-[#27272A] text-white text-sm font-semibold transition cursor-pointer">เข้าใช้งาน</button>
+      <button id="authRequestBtn" data-i18n="authReqBtn" onclick="requestAccess()" class="hidden w-full py-2 rounded-lg bg-white hover:bg-[#F4F4F5] text-[#7C5C42] text-xs font-semibold border border-[#D4D4D8] transition cursor-pointer">ส่งคำขอสิทธิ์เข้าใช้งานถึงผู้ดูแลระบบ</button>
     </div>
   </div>
 
-  <!-- ==================== MODAL 1: เพิ่ม / แก้ไขวัสดุ (พื้นหลังสีขาวสะอาด #FFFFFF) ==================== -->
-  <div id="itemModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-3 sm:p-4 overflow-y-auto">
-    <div class="bg-white text-[#18181B] rounded-xl shadow-2xl border border-[#D4D4D8] w-full max-w-lg overflow-hidden my-auto">
-      <div class="bg-white text-[#18181B] px-5 py-3.5 flex items-center justify-between border-b border-[#E4E4E7]">
+  <!-- ==================== MODAL 1: เพิ่ม / แก้ไขวัสดุ (Unified Bilingual / TH / EN) ==================== -->
+  <div id="itemModal" onclick="if(event.target===this) closeItemModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-2.5 sm:p-4 overflow-y-auto">
+    <div class="bg-white text-[#18181B] rounded-xl shadow-2xl border border-[#D4D4D8] w-full max-w-xl overflow-hidden my-auto max-h-[94vh] flex flex-col">
+      <div class="bg-[#FAFAFB] text-[#18181B] px-4 py-3 flex items-center justify-between border-b border-[#E4E4E7] shrink-0">
         <div>
-          <h2 id="itemModalTitle" class="text-sm sm:text-base font-bold text-[#18181B]">เพิ่มวัสดุใหม่</h2>
-          <p class="text-[11px] text-[#71717A] mt-0.5">รันรหัสว่างถัดไปอัตโนมัติ (รองรับ .01–.20 และขยายต่อ .21–.99+ ได้ไม่จำกัด) · บันทึกในแอปได้ทันทีไม่ต้องเปิดชีต</p>
+          <h2 id="itemModalTitle" data-i18n="m1Title" class="text-sm sm:text-base font-bold text-[#18181B]">เพิ่มวัสดุใหม่</h2>
+          <p data-i18n="m1Sub" class="text-[11px] text-[#71717A] mt-0.5">รันรหัสว่างถัดไปอัตโนมัติ (-01 ถึง -99+) · บันทึกในแอปได้ทันที</p>
         </div>
         <button onclick="closeItemModal()" class="p-1.5 rounded-lg bg-white hover:bg-[#F4F4F5] text-[#52525B] hover:text-[#18181B] border border-[#E4E4E7] cursor-pointer">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
         </button>
       </div>
 
-      <form id="itemForm" onsubmit="saveItemForm(event)" class="p-5 space-y-3.5 bg-white">
+      <form id="itemForm" onsubmit="saveItemForm(event)" class="p-4 space-y-2.5 bg-white overflow-y-auto">
         <input type="hidden" id="editOriginalCode" value="">
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <div>
-            <label class="block text-xs font-medium text-[#18181B] mb-1">สาขา (Discipline) <span class="text-[#7C5C42]">*</span></label>
-            <select id="formDiscipline" onchange="onFormDisciplineChange()" required="" class="w-full py-2 px-3 text-sm bg-white border border-[#D4D4D8] rounded-lg text-[#18181B] focus:outline-none focus:border-[#7C5C42]"></select>
+            <label data-i18n="lblDisc" class="block text-xs font-medium text-[#18181B] mb-1">สาขา (Discipline) *</label>
+            <select id="formDiscipline" onchange="onFormDisciplineChange()" required="" class="w-full py-1.5 px-2.5 text-xs sm:text-sm bg-white border border-[#D4D4D8] rounded-lg text-[#18181B] focus:outline-none focus:border-[#7C5C42]"></select>
           </div>
           <div>
-            <label class="block text-xs font-medium text-[#18181B] mb-1">หมวดย่อย (Subcategory) <span class="text-[#7C5C42]">*</span></label>
-            <select id="formSubcat" onchange="onFormSubcatChange()" required="" class="w-full py-2 px-3 text-sm bg-white border border-[#D4D4D8] rounded-lg text-[#18181B] focus:outline-none focus:border-[#7C5C42]"></select>
+            <label data-i18n="lblSubcat" class="block text-xs font-medium text-[#18181B] mb-1">หมวดย่อย (Subcategory) *</label>
+            <select id="formSubcat" onchange="onFormSubcatChange()" required="" class="w-full py-1.5 px-2.5 text-xs sm:text-sm bg-white border border-[#D4D4D8] rounded-lg text-[#18181B] focus:outline-none focus:border-[#7C5C42]"></select>
           </div>
         </div>
 
-        <!-- เลือกโซน (ไดนามิกตามหมวดย่อย 0/1/2/3/4) -->
-        <div id="formZoneWrapper" class="hidden p-3 rounded-lg bg-white border border-[#E4E4E7]">
-          <label class="block text-xs font-medium text-[#7C5C42] mb-1.5">เลือกโซนพื้นที่ *</label>
-          <div id="formZoneGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+        <div id="formZoneWrapper" class="hidden p-2.5 rounded-lg bg-[#FAFAFB] border border-[#E4E4E7]">
+          <label data-i18n="lblZonePick" class="block text-xs font-medium text-[#7C5C42] mb-1.5">เลือกโซนพื้นที่ *</label>
+          <div id="formZoneGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5"></div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <div>
-            <label class="block text-xs font-medium text-[#18181B] mb-1">กลุ่มหมวดหลัก (-01-00 – -99-00)</label>
-            <select id="formRange" onchange="autoGenerateNextCode()" class="w-full py-2 px-3 text-sm bg-white border border-[#D4D4D8] rounded-lg text-[#18181B] focus:outline-none focus:border-[#7C5C42]"></select>
+            <label data-i18n="lblSeriesGroup" class="block text-xs font-medium text-[#18181B] mb-1">กลุ่มหมวดหลัก (-01-00 – -99-00)</label>
+            <select id="formRange" onchange="autoGenerateNextCode()" class="w-full py-1.5 px-2.5 text-xs sm:text-sm bg-white border border-[#D4D4D8] rounded-lg text-[#18181B] focus:outline-none focus:border-[#7C5C42]"></select>
           </div>
           <div>
-            <label class="block text-xs font-medium text-[#18181B] mb-1">รหัส Keynote (แก้ไขเองได้) <span class="text-[#7C5C42]">*</span></label>
-            <input id="formCode" type="text" required="" placeholder="เช่น AR-FL1-02-03" class="w-full py-2 px-3 text-sm font-mono-code font-bold text-[#7C5C42] bg-white border border-[#D4D4D8] rounded-lg focus:outline-none focus:border-[#7C5C42] uppercase">
+            <label data-i18n="lblKeynoteCode" class="block text-xs font-medium text-[#18181B] mb-1">รหัส Keynote *</label>
+            <input id="formCode" type="text" required="" placeholder="AR-FL1-02-03" class="w-full py-1.5 px-2.5 text-xs sm:text-sm font-mono-code font-bold text-[#7C5C42] bg-white border border-[#D4D4D8] rounded-lg focus:outline-none focus:border-[#7C5C42] uppercase">
             <p id="codeErrorMsg" class="hidden text-[11px] text-[#7C5C42] mt-1 font-medium"></p>
           </div>
         </div>
 
-        <div>
-          <div class="flex items-center justify-between gap-2 mb-1">
-            <label class="block text-xs font-medium text-[#18181B]">คำบรรยายวัสดุ (ภาษาไทย) <span class="text-[#7C5C42]">*</span></label>
-            <span id="smartPrefixBadge" class="text-[10px] text-[#7C5C42] font-medium">ขึ้นต้นหมวดอัตโนมัติ</span>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <div class="flex items-center justify-between gap-1 mb-1">
+              <label data-i18n="lblNameThReq" class="block text-xs font-medium text-[#18181B]">ชื่อวัสดุ (ไทย / TH) *</label>
+              <span id="smartPrefixBadge" data-i18n="lblAutoPrefix" class="text-[10px] text-[#7C5C42] font-medium">ขึ้นต้นอัตโนมัติ</span>
+            </div>
+            <input id="formNameTh" data-i18n-ph="phNameTh" type="text" required="" placeholder="เช่น พื้นกระเบื้องพอร์ซเลน 60x60 ซม." class="w-full py-1.5 px-2.5 text-xs sm:text-sm bg-white border border-[#D4D4D8] rounded-lg text-[#18181B] placeholder:text-zinc-400 focus:outline-none focus:border-[#7C5C42]">
           </div>
-          <input id="formNameTh" type="text" required="" placeholder="เช่น พื้นกระเบื้องพอร์ซเลน ผิวด้าน ขนาด 60x60 ซม." class="w-full py-2 px-3 text-sm bg-white border border-[#D4D4D8] rounded-lg text-[#18181B] placeholder:text-zinc-400 focus:outline-none focus:border-[#7C5C42]">
-          <div id="smartQuickChips" class="flex flex-wrap items-center gap-1 mt-1.5">
-            <button type="button" onclick="appendSpecChip(' ขนาด  ซม.')" class="px-2 py-0.5 rounded bg-white hover:bg-[#18181B] text-[#52525B] hover:text-white border border-[#D4D4D8] text-[10px] transition cursor-pointer">+ ขนาด ... ซม.</button>
-            <button type="button" onclick="appendSpecChip(' หนา  มม.')" class="px-2 py-0.5 rounded bg-white hover:bg-[#18181B] text-[#52525B] hover:text-white border border-[#D4D4D8] text-[10px] transition cursor-pointer">+ หนา ... มม.</button>
-            <button type="button" onclick="appendSpecChip(' ผิวด้าน')" class="px-2 py-0.5 rounded bg-white hover:bg-[#18181B] text-[#52525B] hover:text-white border border-[#D4D4D8] text-[10px] transition cursor-pointer">+ ผิวด้าน</button>
-            <button type="button" onclick="appendSpecChip(' สี')" class="px-2 py-0.5 rounded bg-white hover:bg-[#18181B] text-[#52525B] hover:text-white border border-[#D4D4D8] text-[10px] transition cursor-pointer">+ สี...</button>
+          <div>
+            <label data-i18n="lblNameEn" class="block text-xs font-medium text-[#18181B] mb-1">Material Name (English / EN)</label>
+            <input id="formNameEn" data-i18n-ph="phNameEn" type="text" placeholder="e.g. Matte Porcelain Tile 60x60 cm" class="w-full py-1.5 px-2.5 text-xs sm:text-sm bg-white border border-[#D4D4D8] rounded-lg text-[#18181B] placeholder:text-zinc-400 focus:outline-none focus:border-[#7C5C42]">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <div>
+            <label data-i18n="lblBrand" class="block text-[11px] font-medium text-[#18181B] mb-0.5">ยี่ห้อ / Brand</label>
+            <input id="formBrand" data-i18n-ph="phBrand" type="text" placeholder="COTTO, SCG" class="w-full py-1.5 px-2 text-xs bg-white border border-[#D4D4D8] rounded-lg focus:outline-none focus:border-[#7C5C42]">
+          </div>
+          <div>
+            <label data-i18n="lblModel" class="block text-[11px] font-medium text-[#18181B] mb-0.5">รุ่น / Model</label>
+            <input id="formModel" data-i18n-ph="phModel" type="text" placeholder="GP6012" class="w-full py-1.5 px-2 text-xs bg-white border border-[#D4D4D8] rounded-lg focus:outline-none focus:border-[#7C5C42]">
+          </div>
+          <div>
+            <label data-i18n="lblUnit" class="block text-[11px] font-medium text-[#18181B] mb-0.5">หน่วย / Unit</label>
+            <input id="formUnit" data-i18n-ph="phUnit" type="text" placeholder="ตร.ม. / sq.m." class="w-full py-1.5 px-2 text-xs bg-white border border-[#D4D4D8] rounded-lg focus:outline-none focus:border-[#7C5C42]">
+          </div>
+          <div>
+            <label data-i18n="lblPrice" class="block text-[11px] font-medium text-[#18181B] mb-0.5">ราคา / Price (THB)</label>
+            <input id="formPrice" type="text" inputmode="decimal" placeholder="850" class="w-full py-1.5 px-2 text-xs bg-white border border-[#D4D4D8] rounded-lg focus:outline-none focus:border-[#7C5C42]">
           </div>
         </div>
 
         <div>
-          <label class="block text-xs font-medium text-[#18181B] mb-1">คำบรรยายวัสดุ (ภาษาอังกฤษ)</label>
-          <input id="formNameEn" type="text" placeholder="เช่น Matte Porcelain Floor Tile 60x60 cm" class="w-full py-2 px-3 text-sm bg-white border border-[#D4D4D8] rounded-lg text-[#18181B] placeholder:text-zinc-400 focus:outline-none focus:border-[#7C5C42]">
-        </div>
-
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-          <div>
-            <label class="block text-xs font-medium text-[#18181B] mb-1">ยี่ห้อ / แบรนด์</label>
-            <input id="formBrand" type="text" placeholder="เช่น COTTO, SCG" class="w-full py-2 px-2.5 text-xs sm:text-sm bg-white border border-[#D4D4D8] rounded-lg text-[#18181B] placeholder:text-zinc-400 focus:outline-none focus:border-[#7C5C42]">
-          </div>
-          <div>
-            <label class="block text-xs font-medium text-[#18181B] mb-1">รุ่น / รหัสสินค้า</label>
-            <input id="formModel" type="text" placeholder="เช่น GP6012" class="w-full py-2 px-2.5 text-xs sm:text-sm bg-white border border-[#D4D4D8] rounded-lg text-[#18181B] placeholder:text-zinc-400 focus:outline-none focus:border-[#7C5C42]">
-          </div>
-          <div>
-            <label class="block text-xs font-medium text-[#18181B] mb-1">หน่วย</label>
-            <input id="formUnit" type="text" placeholder="เช่น ตร.ม., ชุด" class="w-full py-2 px-2.5 text-xs sm:text-sm bg-white border border-[#D4D4D8] rounded-lg text-[#18181B] placeholder:text-zinc-400 focus:outline-none focus:border-[#7C5C42]">
-          </div>
-          <div>
-            <label class="block text-xs font-medium text-[#18181B] mb-1">ราคาต่อหน่วย (บาท)</label>
-            <input id="formPrice" type="text" inputmode="decimal" placeholder="เช่น 850" class="w-full py-2 px-2.5 text-xs sm:text-sm bg-white border border-[#D4D4D8] rounded-lg text-[#18181B] placeholder:text-zinc-400 focus:outline-none focus:border-[#7C5C42]">
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-xs font-medium text-[#18181B] mb-1">รายละเอียดสินค้า / สเปก / ขนาด / สี (Spec / Details)</label>
-          <input id="formSpec" type="text" placeholder="ระบุยี่ห้อ รุ่น สี หรือหมายเหตุสั้นๆ..." class="w-full py-2 px-3 text-sm bg-white border border-[#D4D4D8] rounded-lg text-[#18181B] placeholder:text-zinc-400 focus:outline-none focus:border-[#7C5C42]">
+          <label data-i18n="lblSpec" class="block text-[11px] font-medium text-[#18181B] mb-0.5">สเปก / ขนาด / สี (Specification)</label>
+          <input id="formSpec" data-i18n-ph="phSpec" type="text" placeholder="ระบุมาตรฐาน มอก. / ขนาด / สี..." class="w-full py-1.5 px-2.5 text-xs bg-white border border-[#D4D4D8] rounded-lg focus:outline-none focus:border-[#7C5C42]">
         </div>
 
         <!-- ลิงก์อ้างอิงกลาง + ผู้รับผิดชอบ (PIC) -->
-        <div class="p-2.5 rounded-lg bg-[#FAFAFB] border border-[#E4E4E7] space-y-2">
-          <div class="text-[11px] font-semibold text-[#7C5C42]">🔗 ลิงก์ข้อมูลสินค้า / เอกสารองค์กร &amp; ผู้รับผิดชอบ (PIC)</div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <div class="p-2.5 rounded-lg bg-[#FAFAFB] border border-[#E4E4E7] space-y-1.5">
+          <div data-i18n="boxRefPicTitle" class="text-[11px] font-semibold text-[#7C5C42]">🔗 สินค้า · เอกสาร · ผู้รับผิดชอบ (PIC)</div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
             <div>
-              <label class="block text-[10.5px] font-medium text-[#18181B] mb-0.5">🏷️ เว็บสินค้า / สเปก (Product URL)</label>
-              <input id="formLinksProduct" type="text" placeholder="https://..." class="w-full py-1.5 px-2 text-xs bg-white border border-[#D4D4D8] rounded-lg focus:outline-none focus:border-[#7C5C42]">
+              <label data-i18n="lblLinkProd" class="block text-[10px] font-medium text-[#18181B] mb-0.5">🏷️ เว็บสินค้า</label>
+              <input id="formLinksProduct" type="text" placeholder="https://..." class="w-full py-1 px-2 text-xs bg-white border border-[#D4D4D8] rounded focus:outline-none focus:border-[#7C5C42]">
             </div>
             <div>
-              <label class="block text-[10.5px] font-medium text-[#18181B] mb-0.5">📄 เอกสารองค์กร / คู่มือ (Org Doc URL)</label>
-              <input id="formLinksOrgDoc" type="text" placeholder="https://drive.google.com/..." class="w-full py-1.5 px-2 text-xs bg-white border border-[#D4D4D8] rounded-lg focus:outline-none focus:border-[#7C5C42]">
-            </div>
-          </div>
-          <div class="grid grid-cols-2 gap-2">
-            <div>
-              <label class="block text-[10.5px] font-medium text-[#18181B] mb-0.5">👤 ชื่อผู้รับผิดชอบ (PIC)</label>
-              <input id="formPicName" type="text" placeholder="เช่น คุณเอก" class="w-full py-1.5 px-2 text-xs bg-white border border-[#D4D4D8] rounded-lg focus:outline-none focus:border-[#7C5C42]">
+              <label data-i18n="lblLinkDoc" class="block text-[10px] font-medium text-[#18181B] mb-0.5">📄 เอกสารองค์กร</label>
+              <input id="formLinksOrgDoc" type="text" placeholder="https://drive..." class="w-full py-1 px-2 text-xs bg-white border border-[#D4D4D8] rounded focus:outline-none focus:border-[#7C5C42]">
             </div>
             <div>
-              <label class="block text-[10.5px] font-medium text-[#18181B] mb-0.5">📞 เบอร์ผู้รับผิดชอบ</label>
-              <input id="formPicPhone" type="tel" placeholder="08x-xxx-xxxx" class="w-full py-1.5 px-2 text-xs font-mono-code bg-white border border-[#D4D4D8] rounded-lg focus:outline-none focus:border-[#7C5C42]">
+              <label data-i18n="lblPicName" class="block text-[10px] font-medium text-[#18181B] mb-0.5">👤 ผู้รับผิดชอบ</label>
+              <input id="formPicName" data-i18n-ph="phPicName" type="text" placeholder="ชื่อผู้รับผิดชอบ" class="w-full py-1 px-2 text-xs bg-white border border-[#D4D4D8] rounded focus:outline-none focus:border-[#7C5C42]">
+            </div>
+            <div>
+              <label data-i18n="lblPicPhone" class="block text-[10px] font-medium text-[#18181B] mb-0.5">📞 เบอร์ผู้รับผิดชอบ</label>
+              <input id="formPicPhone" type="tel" placeholder="08x-xxx-xxxx" class="w-full py-1 px-2 text-xs font-mono-code bg-white border border-[#D4D4D8] rounded focus:outline-none focus:border-[#7C5C42]">
             </div>
           </div>
         </div>
 
-        <!-- ลิงก์ร้านค้า / ซัพพลายเออร์ แยก 2 ช้อยส์ พร้อมใส่เบอร์ผู้ติดต่อได้ทั้ง 2 ช่อง -->
-        <div class="p-2.5 rounded-lg bg-[#FAFAFB] border border-[#E4E4E7] space-y-2">
-          <div class="text-[11px] font-semibold text-[#7C5C42]">🛒 ทางเลือกร้านค้า / ซัพพลายเออร์ (2 ช้อยส์ — ใส่ลิงก์และเบอร์ติดต่อได้ทั้ง 2 ช่อง)</div>
+        <!-- ลิงก์ร้านค้า / ซัพพลายเออร์ แยก 2 ช้อยส์ -->
+        <div class="p-2.5 rounded-lg bg-[#FAFAFB] border border-[#E4E4E7] space-y-1.5">
+          <div data-i18n="boxStore2Title" class="text-[11px] font-semibold text-[#7C5C42]">🛒 ร้านค้า &amp; เบอร์ผู้ติดต่อ (2 ช้อยส์)</div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <div class="p-2 rounded-md bg-white border border-[#E4E4E7] space-y-1.5">
-              <div class="text-[10.5px] font-bold text-[#18181B]">ช้อยส์ที่ 1 (Choice 1)</div>
-              <input id="formLinkStore1" type="text" placeholder="ลิงก์ร้านค้า 1 (https://...)" class="w-full py-1 px-2 text-xs bg-[#FAFAFB] border border-[#D4D4D8] rounded focus:outline-none focus:border-[#7C5C42]">
-              <div class="grid grid-cols-2 gap-1.5">
-                <input id="formSalesName1" type="text" placeholder="ชื่อเซลล์ / ร้าน 1" class="w-full py-1 px-2 text-xs bg-[#FAFAFB] border border-[#D4D4D8] rounded focus:outline-none focus:border-[#7C5C42]">
-                <input id="formSalesPhone1" type="tel" placeholder="เบอร์ติดต่อ 1" class="w-full py-1 px-2 text-xs font-mono-code bg-[#FAFAFB] border border-[#D4D4D8] rounded focus:outline-none focus:border-[#7C5C42]">
+            <div class="p-2 rounded-md bg-white border border-[#E4E4E7] space-y-1">
+              <div data-i18n="lblChoice1" class="text-[10.5px] font-bold text-[#18181B]">🛒 ช้อยส์ที่ 1 (Choice 1)</div>
+              <input id="formLinkStore1" data-i18n-ph="phStoreUrl1" type="text" placeholder="ลิงก์ร้านค้า 1 (https://...)" class="w-full py-1 px-2 text-xs bg-[#FAFAFB] border border-[#D4D4D8] rounded focus:outline-none focus:border-[#7C5C42]">
+              <div class="grid grid-cols-2 gap-1">
+                <input id="formSalesName1" data-i18n-ph="phSalesName1" type="text" placeholder="ชื่อผู้ติดต่อ 1" class="w-full py-1 px-2 text-xs bg-[#FAFAFB] border border-[#D4D4D8] rounded focus:outline-none focus:border-[#7C5C42]">
+                <input id="formSalesPhone1" data-i18n-ph="phSalesPhone1" type="tel" placeholder="เบอร์ติดต่อ 1" class="w-full py-1 px-2 text-xs font-mono-code bg-[#FAFAFB] border border-[#D4D4D8] rounded focus:outline-none focus:border-[#7C5C42]">
               </div>
             </div>
-            <div class="p-2 rounded-md bg-white border border-[#E4E4E7] space-y-1.5">
-              <div class="text-[10.5px] font-bold text-[#18181B]">ช้อยส์ที่ 2 (Choice 2)</div>
-              <input id="formLinkStore2" type="text" placeholder="ลิงก์ร้านค้า 2 (https://...)" class="w-full py-1 px-2 text-xs bg-[#FAFAFB] border border-[#D4D4D8] rounded focus:outline-none focus:border-[#7C5C42]">
-              <div class="grid grid-cols-2 gap-1.5">
-                <input id="formSalesName2" type="text" placeholder="ชื่อเซลล์ / ร้าน 2" class="w-full py-1 px-2 text-xs bg-[#FAFAFB] border border-[#D4D4D8] rounded focus:outline-none focus:border-[#7C5C42]">
-                <input id="formSalesPhone2" type="tel" placeholder="เบอร์ติดต่อ 2" class="w-full py-1 px-2 text-xs font-mono-code bg-[#FAFAFB] border border-[#D4D4D8] rounded focus:outline-none focus:border-[#7C5C42]">
+            <div class="p-2 rounded-md bg-white border border-[#E4E4E7] space-y-1">
+              <div data-i18n="lblChoice2" class="text-[10.5px] font-bold text-[#18181B]">🛒 ช้อยส์ที่ 2 (Choice 2)</div>
+              <input id="formLinkStore2" data-i18n-ph="phStoreUrl2" type="text" placeholder="ลิงก์ร้านค้า 2 (https://...)" class="w-full py-1 px-2 text-xs bg-[#FAFAFB] border border-[#D4D4D8] rounded focus:outline-none focus:border-[#7C5C42]">
+              <div class="grid grid-cols-2 gap-1">
+                <input id="formSalesName2" data-i18n-ph="phSalesName2" type="text" placeholder="ชื่อผู้ติดต่อ 2" class="w-full py-1 px-2 text-xs bg-[#FAFAFB] border border-[#D4D4D8] rounded focus:outline-none focus:border-[#7C5C42]">
+                <input id="formSalesPhone2" data-i18n-ph="phSalesPhone2" type="tel" placeholder="เบอร์ติดต่อ 2" class="w-full py-1 px-2 text-xs font-mono-code bg-[#FAFAFB] border border-[#D4D4D8] rounded focus:outline-none focus:border-[#7C5C42]">
               </div>
             </div>
           </div>
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#E4E4E7]">
-          <button type="button" id="itemFormOpenSheetBtn" onclick="saveAndOpenSheetManual()" class="px-3 py-2 rounded-lg bg-white hover:bg-[#FAF7F4] border border-[#E2D9D0] text-[#7C5C42] text-xs font-medium cursor-pointer">คัดลอกแถวไปวางในชีต</button>
+          <button type="button" id="itemFormOpenSheetBtn" data-i18n="btnCopyToSheet" onclick="saveAndOpenSheetManual()" class="px-3 py-1.5 rounded-lg bg-white hover:bg-[#FAF7F4] border border-[#E2D9D0] text-[#7C5C42] text-xs font-medium cursor-pointer">คัดลอกแถวไปชีต</button>
           <div class="flex items-center gap-2 ml-auto">
-            <button type="button" onclick="closeItemModal()" class="px-4 py-2 rounded-lg bg-white hover:bg-[#F4F4F5] border border-[#D4D4D8] text-[#18181B] text-xs sm:text-sm font-medium cursor-pointer">ยกเลิก</button>
-            <button type="submit" id="itemFormSubmitBtn" class="px-5 py-2 rounded-lg bg-[#18181B] hover:bg-zinc-800 text-white text-xs sm:text-sm font-semibold cursor-pointer">บันทึกในแอปทันที</button>
+            <button type="button" data-i18n="cancel" onclick="closeItemModal()" class="px-3.5 py-1.5 rounded-lg bg-white hover:bg-[#F4F4F5] border border-[#D4D4D8] text-[#18181B] text-xs font-medium cursor-pointer">ยกเลิก</button>
+            <button type="submit" id="itemFormSubmitBtn" data-i18n="saveNow" class="px-4 py-1.5 rounded-lg bg-[#7C5C42] hover:bg-[#5C4330] text-white text-xs font-semibold cursor-pointer">บันทึกทันที</button>
           </div>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- ==================== MODAL 2: สถานะซิงก์ Google Sheets (พื้นหลังสีขาวสะอาด #FFFFFF) ==================== -->
-  <div id="syncModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-3 sm:p-4 overflow-y-auto">
+  <!-- ==================== MODAL 2: สถานะซิงก์ Google Sheets ==================== -->
+  <div id="syncModal" onclick="if(event.target===this) closeSyncModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-3 sm:p-4 overflow-y-auto">
     <div class="bg-white text-[#18181B] rounded-xl shadow-2xl border border-[#D4D4D8] w-full max-w-xl overflow-hidden my-auto max-h-[92vh] flex flex-col">
-      <div class="bg-white text-[#18181B] px-5 py-3.5 flex items-center justify-between border-b border-[#E4E4E7] shrink-0">
+      <div class="bg-[#FAFAFB] text-[#18181B] px-5 py-3 flex items-center justify-between border-b border-[#E4E4E7] shrink-0">
         <div>
-          <h2 class="text-sm sm:text-base font-bold text-[#18181B]">ซิงก์ข้อมูลกับ Google Sheets</h2>
-          <p class="text-[11px] text-[#71717A] mt-0.5">ยึดชีตในโฟลเดอร์ Google Drive เป็นฐานข้อมูลหลักทั้ง 8 สาขา</p>
+          <h2 data-i18n="m2Title" class="text-sm sm:text-base font-bold text-[#18181B]">ซิงก์ข้อมูลกับ Google Sheets</h2>
+          <p data-i18n="m2Sub" class="text-[11px] text-[#71717A] mt-0.5">เชื่อมต่อฐานข้อมูลหลักทั้ง 8 สาขา (GN–ID)</p>
         </div>
         <button onclick="closeSyncModal()" class="p-1.5 rounded-lg bg-white hover:bg-[#F4F4F5] text-[#52525B] hover:text-[#18181B] border border-[#E4E4E7] cursor-pointer">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
         </button>
       </div>
       <div class="p-4 overflow-y-auto flex-1 space-y-3 bg-white">
-        <div class="p-3 rounded-lg bg-white border border-[#E4E4E7] flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="p-3 rounded-lg bg-[#FAFAFB] border border-[#E4E4E7] flex flex-wrap items-center justify-between gap-2 text-xs">
           <div class="flex items-center gap-2">
             <span id="syncStatusDot" class="w-2 h-2 rounded-full bg-[#7C5C42]"></span>
-            <span id="syncStatusText" class="font-medium text-[#18181B]">กำลังตรวจสอบ...</span>
+            <span id="syncStatusText" class="font-medium text-[#18181B]">-</span>
           </div>
-          <div class="text-[#71717A]">ซิงก์ล่าสุด: <span id="lastSyncTime" class="font-mono-code font-medium text-[#18181B]">-</span></div>
+          <div class="text-[#71717A]"><span data-i18n="lblLastSync">ซิงก์ล่าสุด:</span> <span id="lastSyncTime" class="font-mono-code font-medium text-[#18181B]">-</span></div>
         </div>
 
         <div class="p-3 rounded-lg bg-white border border-[#E4E4E7] text-xs text-[#3F3F46] leading-relaxed space-y-2">
-          <div><strong class="text-[#18181B]">วิธีทำงาน v10.0:</strong> รองรับรหัสขีดกลางรูปแบบใหม่ทั้งแบบมีโซน (<code class="font-mono-code text-[#7C5C42]">AR-FL1-01-01</code>) และไม่มีโซน (<code class="font-mono-code text-[#7C5C42]">GN-RG-01-01</code>) แบบเปิดปลายช่วง ขยายเกิน .20 เป็น .25–.99+ ได้โดยไม่เด้งรหัสว่าง และสามารถ <strong>แก้ไข / แทรกรายการใหม่ในหน้าป๊อปอัปได้ทันทีโดยไม่ต้องเปิดชีต</strong> ตามสิทธิ์ผู้ใช้ 4 ระดับ</div>
-          <div class="pt-1 border-t border-[#F1F1F2]">
-            <label class="block text-[11px] font-semibold text-[#18181B] mb-1">Write-Back API URL (ตัวเลือกเสริมสำหรับซิงก์เขียนกลับชีตอัตโนมัติ)</label>
+          <div data-i18n="m2Desc">รองรับรหัสขีดกลาง (AR-FL1-01-01 / GN-RG-01-01) และแก้ไขข้อมูล ลิงก์ร้านค้า 2 ช้อยส์ พร้อมเบอร์โทรในหน้าป๊อปอัปได้ทันที</div>
+          <div class="pt-1.5 border-t border-[#F1F1F2]">
+            <label data-i18n="lblGasUrl" class="block text-[11px] font-semibold text-[#18181B] mb-1">Write-Back API URL (สำหรับซิงก์เขียนกลับชีตอัตโนมัติ)</label>
             <div class="flex items-center gap-1.5">
-              <input id="gasUrlInput" type="url" placeholder="https://... (เว้นว่างไว้เพื่อบันทึกในแอป + อ่านสดจากชีต)" class="flex-1 py-1.5 px-2.5 text-xs bg-[#FAFAFA] border border-[#D4D4D8] rounded-lg focus:outline-none focus:border-[#7C5C42] focus:bg-white">
-              <button type="button" onclick="saveGasUrl()" class="px-3 py-1.5 rounded-lg bg-[#18181B] hover:bg-[#27272A] text-white text-xs font-semibold cursor-pointer">บันทึก URL</button>
+              <input id="gasUrlInput" data-i18n-ph="phGasUrl" type="url" placeholder="https://script.google.com/macros/s/..." class="flex-1 py-1.5 px-2.5 text-xs bg-[#FAFAFA] border border-[#D4D4D8] rounded-lg focus:outline-none focus:border-[#7C5C42] focus:bg-white">
+              <button type="button" data-i18n="btnSaveUrl" onclick="saveGasUrl()" class="px-3 py-1.5 rounded-lg bg-[#18181B] hover:bg-[#27272A] text-white text-xs font-semibold cursor-pointer">บันทึก URL</button>
             </div>
           </div>
         </div>
@@ -503,114 +495,113 @@
 
         <label class="flex items-start gap-2 cursor-pointer select-none text-xs p-3 rounded-lg bg-white border border-[#E4E4E7]">
           <input id="autoPullCheckbox" type="checkbox" onchange="onAutoSyncSettingChange()" class="mt-0.5 accent-[#18181B]">
-          <span class="text-[#3F3F46]"><strong class="text-[#18181B]">ดึงข้อมูลอัตโนมัติ</strong> เมื่อเปิดหน้าเว็บและเมื่อสลับกลับมาที่แอป</span>
+          <span data-i18n="lblAutoPull" class="text-[#3F3F46]">ดึงข้อมูลอัตโนมัติเมื่อเปิดหน้าเว็บและเมื่อสลับกลับมาที่แอป</span>
         </label>
 
-        <button id="btnPullSheets" onclick="pullFromGoogleSheets()" class="w-full py-2.5 px-4 rounded-lg bg-[#18181B] hover:bg-[#27272A] text-white text-sm font-semibold flex items-center justify-center gap-2 transition cursor-pointer">
-          <span>ดึงข้อมูลล่าสุดจากชีตเดี๋ยวนี้</span>
+        <button id="btnPullSheets" data-i18n="btnPullNow" onclick="pullFromGoogleSheets()" class="w-full py-2 px-4 rounded-lg bg-[#18181B] hover:bg-[#27272A] text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition cursor-pointer">
+          ดึงข้อมูลล่าสุดจากชีตเดี๋ยวนี้
         </button>
         <div id="syncResultBox" class="hidden p-3 rounded-lg text-xs leading-relaxed border"></div>
       </div>
     </div>
   </div>
 
-  <!-- ==================== MODAL 3: ส่งออกไฟล์ (พื้นหลังสีขาวสะอาด #FFFFFF) ==================== -->
-  <div id="exportModal" class="fixed inset-0 z-50 items-center justify-center bg-black/60 backdrop-blur-xs p-3 sm:p-4 hidden">
+  <!-- ==================== MODAL 3: ส่งออกไฟล์ ==================== -->
+  <div id="exportModal" onclick="if(event.target===this) closeExportModal()" class="fixed inset-0 z-50 items-center justify-center bg-black/60 backdrop-blur-xs p-3 sm:p-4 hidden">
     <div class="bg-white text-[#18181B] rounded-xl shadow-2xl border border-[#D4D4D8] w-full max-w-lg max-h-[92vh] flex flex-col overflow-hidden">
-      <div class="bg-white text-[#18181B] px-5 py-3.5 flex items-center justify-between border-b border-[#E4E4E7] shrink-0">
+      <div class="bg-[#FAFAFB] text-[#18181B] px-5 py-3 flex items-center justify-between border-b border-[#E4E4E7] shrink-0">
         <div>
-          <h2 class="text-sm sm:text-base font-bold text-[#18181B]">ส่งออกไฟล์ฐานข้อมูล Keynote</h2>
-          <p class="text-[11px] text-[#71717A] mt-0.5">PDF · AutoCAD VANASOM (.dxf / .scr) · Revit (.txt) · Excel (.csv)</p>
+          <h2 data-i18n="m3Title" class="text-sm sm:text-base font-bold text-[#18181B]">ส่งออกไฟล์ฐานข้อมูล Keynote</h2>
+          <p class="text-[11px] text-[#71717A] mt-0.5">PDF · AutoCAD (.dxf / .scr) · Revit (.txt) · Excel (.csv) · JSON</p>
         </div>
         <button onclick="closeExportModal()" class="p-1.5 rounded-lg bg-white hover:bg-[#F4F4F5] text-[#52525B] hover:text-[#18181B] border border-[#E4E4E7] cursor-pointer">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
         </button>
       </div>
 
-      <div class="p-5 space-y-3.5 bg-white overflow-y-auto">
-        <div class="p-3 rounded-lg bg-white border border-[#E4E4E7] space-y-2.5">
-          <label class="block text-xs font-medium text-[#71717A]">เลือกขอบเขตข้อมูลที่ต้องการส่งออก (ใช้ได้ทั้ง PDF, CAD และไฟล์อื่นทั้งหมด)</label>
+      <div class="p-4 space-y-3 bg-white overflow-y-auto">
+        <div class="p-3 rounded-lg bg-[#FAFAFB] border border-[#E4E4E7] space-y-2">
+          <label data-i18n="m3ScopeLbl" class="block text-xs font-medium text-[#71717A]">เลือกขอบเขตข้อมูลที่ต้องการส่งออก</label>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
-            <label class="flex items-center gap-2 p-2 rounded-md border border-[#E4E4E7] bg-white text-[#18181B] cursor-pointer">
+            <label class="flex items-center gap-1.5 p-2 rounded-md border border-[#E4E4E7] bg-white text-[#18181B] cursor-pointer">
               <input type="radio" name="exportScope" value="all" checked="" onchange="onExportScopeChange()" class="accent-[#18181B]">
-              <span>ทั้งหมด (<strong id="expCountAll" class="font-mono-code">812</strong>)</span>
+              <span><span data-i18n="expAll">ทั้งหมด</span> (<strong id="expCountAll" class="font-mono-code">812</strong>)</span>
             </label>
-            <label class="flex items-center gap-2 p-2 rounded-md border border-[#E4E4E7] bg-white text-[#18181B] cursor-pointer">
+            <label class="flex items-center gap-1.5 p-2 rounded-md border border-[#E4E4E7] bg-white text-[#18181B] cursor-pointer">
               <input type="radio" name="exportScope" value="filtered" onchange="onExportScopeChange()" class="accent-[#18181B]">
-              <span>ที่กรองอยู่ (<strong id="expCountFiltered" class="font-mono-code text-[#7C5C42]">812</strong>)</span>
+              <span><span data-i18n="expFiltered">ที่กรองอยู่</span> (<strong id="expCountFiltered" class="font-mono-code text-[#7C5C42]">812</strong>)</span>
             </label>
-            <label class="flex items-center gap-2 p-2 rounded-md border border-[#E4E4E7] bg-white text-[#18181B] cursor-pointer">
+            <label class="flex items-center gap-1.5 p-2 rounded-md border border-[#E4E4E7] bg-white text-[#18181B] cursor-pointer">
               <input type="radio" name="exportScope" value="selected" onchange="onExportScopeChange()" class="accent-[#7C5C42]">
-              <span>เลือกเฉพาะหัวข้อ (<strong id="expCountSelected" class="font-mono-code text-[#7C5C42]">0</strong>)</span>
+              <span><span data-i18n="expSelected">เลือกหัวข้อ</span> (<strong id="expCountSelected" class="font-mono-code text-[#7C5C42]">0</strong>)</span>
             </label>
           </div>
 
-          <!-- แผงเลือกเฉพาะหัวข้อ (สาขา → หมวดย่อยเลเยอร์ 2) -->
           <div id="exportSelectorPanel" class="hidden pt-2 border-t border-[#E4E4E7] space-y-2">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-[11px] font-medium text-[#52525B]">ติ๊กเลือกสาขาหรือหมวดย่อยที่ต้องการส่งออก:</span>
+              <span data-i18n="expPickHint" class="text-[11px] font-medium text-[#52525B]">ติ๊กเลือกสาขาหรือหมวดย่อย:</span>
               <div class="flex items-center gap-1.5">
-                <button type="button" onclick="selectAllExportTopics(true)" class="px-2 py-0.5 rounded border border-[#D4D4D8] bg-white hover:bg-[#F4F4F5] text-[11px] text-[#18181B] cursor-pointer">เลือกทั้งหมด</button>
-                <button type="button" onclick="selectAllExportTopics(false)" class="px-2 py-0.5 rounded border border-[#D4D4D8] bg-white hover:bg-[#F4F4F5] text-[11px] text-[#71717A] cursor-pointer">ล้างทั้งหมด</button>
+                <button type="button" data-i18n="btnSelAll" onclick="selectAllExportTopics(true)" class="px-2 py-0.5 rounded border border-[#D4D4D8] bg-white hover:bg-[#F4F4F5] text-[11px] text-[#18181B] cursor-pointer">เลือกทั้งหมด</button>
+                <button type="button" data-i18n="btnClearAll" onclick="selectAllExportTopics(false)" class="px-2 py-0.5 rounded border border-[#D4D4D8] bg-white hover:bg-[#F4F4F5] text-[11px] text-[#71717A] cursor-pointer">ล้างทั้งหมด</button>
               </div>
             </div>
-            <div id="exportTopicTree" class="max-h-48 overflow-y-auto border border-[#E4E4E7] rounded-lg p-2 space-y-1.5 bg-[#FAFAFA] text-xs"></div>
+            <div id="exportTopicTree" class="max-h-44 overflow-y-auto border border-[#E4E4E7] rounded-lg p-2 space-y-1.5 bg-white text-xs"></div>
           </div>
         </div>
 
-        <div class="space-y-2">
-          <button onclick="exportPdfSchedule()" class="w-full p-3 rounded-lg bg-[#FAF7F4] border border-[#DFD6CC] hover:border-[#7C5C42] hover:bg-[#F5EFE9] flex items-center justify-between text-left transition cursor-pointer">
+        <div class="space-y-1.5">
+          <button onclick="exportPdfSchedule()" class="w-full p-2.5 rounded-lg bg-[#FAF7F4] border border-[#DFD6CC] hover:border-[#7C5C42] hover:bg-[#F5EFE9] flex items-center justify-between text-left transition cursor-pointer">
             <div>
-              <div class="text-xs sm:text-sm font-semibold text-[#18181B]">1. เอกสาร PDF ตารางสเปก BIM Keynote (.pdf — แนะนำ)</div>
-              <div class="text-[11px] text-[#7C5C42]">จัดหน้า A4 พร้อมพิมพ์ / บันทึกเป็น PDF รองรับเลือกเฉพาะบางหัวข้อ</div>
+              <div data-i18n="expPdfTitle" class="text-xs font-semibold text-[#18181B]">1. เอกสาร PDF ตารางสเปก BIM Keynote (.pdf)</div>
+              <div data-i18n="expPdfSub" class="text-[10.5px] text-[#7C5C42]">จัดหน้า A4 พร้อมพิมพ์ / บันทึก PDF</div>
             </div>
             <span class="px-2 py-0.5 rounded bg-[#7C5C42] text-white text-[11px] font-mono-code font-semibold">.PDF</span>
           </button>
 
-          <button onclick="exportAutocadDxf()" class="w-full p-3 rounded-lg bg-white border border-[#E4E4E7] hover:border-[#7C5C42] hover:bg-[#FAFAFA] flex items-center justify-between text-left transition cursor-pointer">
+          <button onclick="exportAutocadDxf()" class="w-full p-2.5 rounded-lg bg-white border border-[#E4E4E7] hover:border-[#7C5C42] hover:bg-[#FAFAFA] flex items-center justify-between text-left transition cursor-pointer">
             <div>
-              <div class="text-xs sm:text-sm font-semibold text-[#18181B]">2. ตารางไฟล์ CAD — AutoCAD VANASOM Legend (.dxf)</div>
-              <div class="text-[11px] text-[#71717A]">เปิดใช้งานได้เลย เลเยอร์ G-TXT-PLN (ACI 2) สเกล 1:100 (หน่วยเมตร) รองรับเลือกเฉพาะหัวข้อ</div>
+              <div data-i18n="expDxfTitle" class="text-xs font-semibold text-[#18181B]">2. AutoCAD VANASOM Legend (.dxf)</div>
+              <div data-i18n="expDxfSub" class="text-[10.5px] text-[#71717A]">เลเยอร์ G-TXT-PLN สเกล 1:100 (หน่วยเมตร)</div>
             </div>
             <span class="px-2 py-0.5 rounded bg-[#7C5C42] text-white text-[11px] font-mono-code font-semibold">.DXF</span>
           </button>
 
-          <button onclick="exportAutocadScr()" class="w-full p-3 rounded-lg bg-white border border-[#E4E4E7] hover:border-[#7C5C42] hover:bg-[#FAFAFA] flex items-center justify-between text-left transition cursor-pointer">
+          <button onclick="exportAutocadScr()" class="w-full p-2.5 rounded-lg bg-white border border-[#E4E4E7] hover:border-[#7C5C42] hover:bg-[#FAFAFA] flex items-center justify-between text-left transition cursor-pointer">
             <div>
-              <div class="text-xs sm:text-sm font-semibold text-[#18181B]">3. ตารางไฟล์ CAD — AutoCAD VANASOM Script (.scr)</div>
-              <div class="text-[11px] text-[#71717A]">สร้างเลเยอร์มาตรฐาน VANASOM (G-TXT-PLN / G-DIM-LDR) + วาดตารางเฉพาะหัวข้อที่เลือก</div>
+              <div data-i18n="expScrTitle" class="text-xs font-semibold text-[#18181B]">3. AutoCAD VANASOM Script (.scr)</div>
+              <div data-i18n="expScrSub" class="text-[10.5px] text-[#71717A]">สคริปต์วาดตารางและสร้างเลเยอร์อัตโนมัติ</div>
             </div>
             <span class="px-2 py-0.5 rounded bg-[#18181B] text-white text-[11px] font-mono-code">.SCR</span>
           </button>
 
-          <button onclick="exportRevitTxt()" class="w-full p-3 rounded-lg bg-white border border-[#E4E4E7] hover:border-[#7C5C42] hover:bg-[#FAFAFA] flex items-center justify-between text-left transition cursor-pointer">
+          <button onclick="exportRevitTxt()" class="w-full p-2.5 rounded-lg bg-white border border-[#E4E4E7] hover:border-[#7C5C42] hover:bg-[#FAFAFA] flex items-center justify-between text-left transition cursor-pointer">
             <div>
-              <div class="text-xs sm:text-sm font-semibold text-[#18181B]">4. Revit Keynote (.txt UTF-8)</div>
-              <div class="text-[11px] text-[#71717A]">Tab-Delimited พร้อมโครงสร้าง Parent-Child รหัสใหม่</div>
+              <div data-i18n="expTxtTitle" class="text-xs font-semibold text-[#18181B]">4. Revit Keynote (.txt UTF-8)</div>
+              <div data-i18n="expTxtSub" class="text-[10.5px] text-[#71717A]">Tab-Delimited โครงสร้างลำดับชั้น Parent-Child</div>
             </div>
             <span class="px-2 py-0.5 rounded bg-[#18181B] text-white text-[11px] font-mono-code">.TXT</span>
           </button>
 
-          <button onclick="exportCsvBom()" class="w-full p-3 rounded-lg bg-white border border-[#E4E4E7] hover:border-[#7C5C42] hover:bg-[#FAFAFA] flex items-center justify-between text-left transition cursor-pointer">
+          <button onclick="exportCsvBom()" class="w-full p-2.5 rounded-lg bg-white border border-[#E4E4E7] hover:border-[#7C5C42] hover:bg-[#FAFAFA] flex items-center justify-between text-left transition cursor-pointer">
             <div>
-              <div class="text-xs sm:text-sm font-semibold text-[#18181B]">5. Excel / CSV (.csv UTF-8 BOM)</div>
-              <div class="text-[11px] text-[#71717A]">เปิดใน Excel ภาษาไทยไม่เพี้ยน ครบทุกคอลัมน์</div>
+              <div data-i18n="expCsvTitle" class="text-xs font-semibold text-[#18181B]">5. Excel / CSV (.csv UTF-8 BOM)</div>
+              <div data-i18n="expCsvSub" class="text-[10.5px] text-[#71717A]">ครบทุกคอลัมน์ รวมถึงลิงก์ร้านค้า 2 ช้อยส์และเบอร์โทร</div>
             </div>
             <span class="px-2 py-0.5 rounded bg-[#18181B] text-white text-[11px] font-mono-code">.CSV</span>
           </button>
 
-          <button onclick="exportPortableJsonBackup()" class="w-full p-3 rounded-lg bg-[#FAF7F4] border border-[#DFD6CC] hover:border-[#7C5C42] hover:bg-[#F5EFE9] flex items-center justify-between text-left transition cursor-pointer">
+          <button onclick="exportPortableJsonBackup()" class="w-full p-2.5 rounded-lg bg-[#FAF7F4] border border-[#DFD6CC] hover:border-[#7C5C42] hover:bg-[#F5EFE9] flex items-center justify-between text-left transition cursor-pointer">
             <div>
-              <div class="text-xs sm:text-sm font-semibold text-[#18181B]">6. สำรองฐานข้อมูล JSON (Portable Data Backup)</div>
-              <div class="text-[11px] text-[#7C5C42]">รวมทุกรายการ ลิงก์เว็บ และเบอร์โทรที่แก้ไขในแอป พร้อมย้ายเซิร์ฟเวอร์</div>
+              <div data-i18n="expJsonTitle" class="text-xs font-semibold text-[#18181B]">6. สำรองฐานข้อมูล JSON (Portable Data Backup)</div>
+              <div data-i18n="expJsonSub" class="text-[10.5px] text-[#7C5C42]">รวมข้อมูลทุกรายการ ลิงก์ และเบอร์โทร พร้อมย้ายเซิร์ฟเวอร์</div>
             </div>
             <span class="px-2 py-0.5 rounded bg-[#7C5C42] text-white text-[11px] font-mono-code font-semibold">.JSON</span>
           </button>
 
-          <button onclick="exportSelfHtml()" class="w-full p-3 rounded-lg bg-white border border-[#E4E4E7] hover:border-[#7C5C42] hover:bg-[#FAFAFA] flex items-center justify-between text-left transition cursor-pointer">
+          <button onclick="exportSelfHtml()" class="w-full p-2.5 rounded-lg bg-white border border-[#E4E4E7] hover:border-[#7C5C42] hover:bg-[#FAFAFA] flex items-center justify-between text-left transition cursor-pointer">
             <div>
-              <div class="text-xs sm:text-sm font-semibold text-[#18181B]">7. บันทึกหน้าเว็บแอป (index.html)</div>
-              <div class="text-[11px] text-[#71717A]">เก็บไว้ในโฟลเดอร์หรือย้ายค่าย</div>
+              <div data-i18n="expHtmlTitle" class="text-xs font-semibold text-[#18181B]">7. บันทึกหน้าเว็บแอป (index.html)</div>
+              <div data-i18n="expHtmlSub" class="text-[10.5px] text-[#71717A]">เก็บสำรองในโฟลเดอร์หรือย้ายค่าย</div>
             </div>
             <span class="px-2 py-0.5 rounded bg-[#18181B] text-white text-[11px] font-mono-code font-semibold">.HTML</span>
           </button>
@@ -619,123 +610,123 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL 6: เพิ่ม / แก้ไขหัวข้อเลเยอร์ที่ 2 (Subcategory — ล็อก 8 สาขาหลัก) ==================== -->
-  <div id="subcatModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-3 sm:p-4">
+  <!-- ==================== MODAL 6: เพิ่ม / แก้ไขหมวดย่อยเลเยอร์ 2 (Subcategory) ==================== -->
+  <div id="subcatModal" onclick="if(event.target===this) closeSubcatModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-3 sm:p-4">
     <div class="bg-white text-[#18181B] rounded-xl shadow-2xl border border-[#D4D4D8] w-full max-w-md overflow-hidden">
-      <div class="px-5 py-3.5 flex items-center justify-between border-b border-[#E4E4E7]">
+      <div class="bg-[#FAFAFB] px-5 py-3 flex items-center justify-between border-b border-[#E4E4E7]">
         <div>
-          <h2 id="subcatModalTitle" class="text-sm sm:text-base font-bold text-[#18181B]">เพิ่มหัวข้อเลเยอร์ที่ 2 (หมวดย่อย)</h2>
-          <p class="text-[11px] text-[#71717A] mt-0.5">หัวข้อหลัก 8 สาขาถูกล็อกไว้ — เพิ่ม/แก้ไข/ลดหัวข้อเลเยอร์ที่ 2 ได้อิสระ</p>
+          <h2 id="subcatModalTitle" class="text-sm sm:text-base font-bold text-[#18181B]">จัดการหมวดย่อย (Level 2)</h2>
+          <p data-i18n="m6Sub" class="text-[11px] text-[#71717A] mt-0.5">เปลี่ยนรหัสหรือย้ายหมวดได้ รายการลูกจะย้ายตามอัตโนมัติไม่หลุด</p>
         </div>
         <button onclick="closeSubcatModal()" class="p-1.5 rounded-lg bg-white hover:bg-[#F4F4F5] text-[#52525B] border border-[#E4E4E7] cursor-pointer">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
         </button>
       </div>
-      <form onsubmit="saveSubcatForm(event)" class="p-5 space-y-3 bg-white text-xs">
+      <form onsubmit="saveSubcatForm(event)" class="p-4 space-y-2.5 bg-white text-xs">
         <input type="hidden" id="subcatEditOrigCode" value="">
-        <div class="grid grid-cols-2 gap-2.5">
+        <div class="grid grid-cols-2 gap-2">
           <div>
-            <label class="block font-medium text-[#52525B] mb-1">สาขาหลัก (ล็อก 8 สาขา)</label>
-            <select id="subcatFormDisc" class="w-full px-2.5 py-2 rounded-lg border border-[#D4D4D8] bg-white text-[#18181B] focus:outline-none focus:border-[#7C5C42]"></select>
+            <label data-i18n="lblDisc" class="block font-medium text-[#52525B] mb-1">สาขา (Discipline) *</label>
+            <select id="subcatFormDisc" class="w-full px-2.5 py-1.5 rounded-lg border border-[#D4D4D8] bg-white text-[#18181B] focus:outline-none focus:border-[#7C5C42]"></select>
           </div>
           <div>
-            <label class="block font-medium text-[#52525B] mb-1">รหัสหมวด 2 ตัวอักษร</label>
-            <input id="subcatFormSuffix" type="text" maxlength="2" placeholder="เช่น FL, SP, 01" class="w-full px-2.5 py-2 rounded-lg border border-[#D4D4D8] bg-white font-mono-code uppercase text-[#18181B] focus:outline-none focus:border-[#7C5C42]" required>
+            <label data-i18n="m6SuffixLbl" class="block font-medium text-[#52525B] mb-1">รหัสหมวด 2 หลัก *</label>
+            <input id="subcatFormSuffix" type="text" maxlength="2" placeholder="FL, SP, 01" class="w-full px-2.5 py-1.5 rounded-lg border border-[#D4D4D8] bg-white font-mono-code uppercase text-[#18181B] focus:outline-none focus:border-[#7C5C42]" required>
           </div>
         </div>
         <div>
-          <label class="block font-medium text-[#52525B] mb-1">ชื่อหัวข้อภาษาไทย *</label>
-          <input id="subcatFormNameTh" type="text" placeholder="เช่น งานตกแต่งพิเศษ" class="w-full px-2.5 py-2 rounded-lg border border-[#D4D4D8] bg-white text-[#18181B] focus:outline-none focus:border-[#7C5C42]" required>
+          <label data-i18n="lblSubcatNameTh" class="block font-medium text-[#52525B] mb-1">ชื่อหมวดย่อย (ไทย) *</label>
+          <input id="subcatFormNameTh" type="text" placeholder="เช่น งานตกแต่งพิเศษ" class="w-full px-2.5 py-1.5 rounded-lg border border-[#D4D4D8] bg-white text-[#18181B] focus:outline-none focus:border-[#7C5C42]" required>
         </div>
         <div>
-          <label class="block font-medium text-[#52525B] mb-1">ชื่อหัวข้อภาษาอังกฤษ</label>
-          <input id="subcatFormNameEn" type="text" placeholder="e.g. Specialty Works" class="w-full px-2.5 py-2 rounded-lg border border-[#D4D4D8] bg-white text-[#18181B] focus:outline-none focus:border-[#7C5C42]">
+          <label data-i18n="lblSubcatNameEn" class="block font-medium text-[#52525B] mb-1">Subcategory Name (English)</label>
+          <input id="subcatFormNameEn" type="text" placeholder="e.g. Specialty Works" class="w-full px-2.5 py-1.5 rounded-lg border border-[#D4D4D8] bg-white text-[#18181B] focus:outline-none focus:border-[#7C5C42]">
         </div>
-        <div class="p-2.5 rounded-lg bg-[#FAFAFA] border border-[#E4E4E7] space-y-2">
+        <div class="p-2.5 rounded-lg bg-[#FAFAFA] border border-[#E4E4E7] space-y-1.5">
           <label class="flex items-center gap-2 font-medium text-[#18181B] cursor-pointer">
             <input id="subcatFormHasZones" type="checkbox" onchange="toggleSubcatZoneCheckboxes()" class="accent-[#18181B]">
-            <span>แยกโซนการใช้งาน (โซน 1–4)</span>
+            <span data-i18n="m6HasZones">แยกโซนพื้นที่ใช้งาน (Zones 1–4)</span>
           </label>
           <div id="subcatZoneChoices" class="hidden grid grid-cols-2 gap-1.5 pt-1 text-[11px]">
-            <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" name="subcatZoneChk" value="1" checked class="accent-[#7C5C42]"><span>โซน 1: ภายใน</span></label>
-            <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" name="subcatZoneChk" value="2" checked class="accent-[#7C5C42]"><span>โซน 2: ห้องน้ำ/เปียก</span></label>
-            <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" name="subcatZoneChk" value="3" checked class="accent-[#7C5C42]"><span>โซน 3: ภายนอกอาคาร</span></label>
-            <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" name="subcatZoneChk" value="4" class="accent-[#7C5C42]"><span>โซน 4: ใต้ดิน/ใต้น้ำ</span></label>
+            <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" name="subcatZoneChk" value="1" checked class="accent-[#7C5C42]"><span data-i18n="zoneShort1">โซน 1: ภายใน</span></label>
+            <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" name="subcatZoneChk" value="2" checked class="accent-[#7C5C42]"><span data-i18n="zoneShort2">โซน 2: ห้องน้ำ/เปียก</span></label>
+            <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" name="subcatZoneChk" value="3" checked class="accent-[#7C5C42]"><span data-i18n="zoneShort3">โซน 3: ภายนอก</span></label>
+            <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" name="subcatZoneChk" value="4" class="accent-[#7C5C42]"><span data-i18n="zoneShort4">โซน 4: ใต้ดิน/ใต้น้ำ</span></label>
           </div>
         </div>
         <div>
-          <label class="block font-medium text-[#52525B] mb-1">คำอธิบายการใช้งาน</label>
-          <input id="subcatFormUsage" type="text" placeholder="ระบุขอบเขตการใช้งานของหมวดนี้ (ไม่บังคับ)" class="w-full px-2.5 py-2 rounded-lg border border-[#D4D4D8] bg-white text-[#18181B] focus:outline-none focus:border-[#7C5C42]">
+          <label data-i18n="m6UsageLbl" class="block font-medium text-[#52525B] mb-1">คำอธิบายขอบเขตงาน (Usage)</label>
+          <input id="subcatFormUsage" type="text" class="w-full px-2.5 py-1.5 rounded-lg border border-[#D4D4D8] bg-white text-[#18181B] focus:outline-none focus:border-[#7C5C42]">
         </div>
         <p id="subcatFormError" class="hidden text-[11px] text-red-600 font-medium"></p>
         <div class="flex items-center justify-end gap-2 pt-2 border-t border-[#E4E4E7]">
-          <button type="button" onclick="closeSubcatModal()" class="px-3.5 py-2 rounded-lg bg-white border border-[#D4D4D8] text-[#18181B] hover:bg-[#F4F4F5] font-medium cursor-pointer">ยกเลิก</button>
-          <button type="submit" class="px-4 py-2 rounded-lg bg-[#18181B] hover:bg-[#27272A] text-white font-semibold cursor-pointer">บันทึกหัวข้อเลเยอร์ 2</button>
+          <button type="button" data-i18n="cancel" onclick="closeSubcatModal()" class="px-3.5 py-1.5 rounded-lg bg-white border border-[#D4D4D8] text-[#18181B] hover:bg-[#F4F4F5] font-medium cursor-pointer">ยกเลิก</button>
+          <button type="submit" data-i18n="saveNow" class="px-4 py-1.5 rounded-lg bg-[#7C5C42] hover:bg-[#5C4330] text-white font-semibold cursor-pointer">บันทึกทันที</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- ==================== MODAL 7: เพิ่ม / แก้ไขหัวข้อย่อย Series (.00) ==================== -->
-  <div id="seriesModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-3 sm:p-4">
+  <!-- ==================== MODAL 7: เพิ่ม / แก้ไขหัวข้อย่อย Series (-00) ==================== -->
+  <div id="seriesModal" onclick="if(event.target===this) closeSeriesModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-3 sm:p-4">
     <div class="bg-white text-[#18181B] rounded-xl shadow-2xl border border-[#D4D4D8] w-full max-w-md overflow-hidden">
-      <div class="px-5 py-3.5 flex items-center justify-between border-b border-[#E4E4E7]">
+      <div class="bg-[#FAFAFB] px-5 py-3 flex items-center justify-between border-b border-[#E4E4E7]">
         <div>
-          <h2 id="seriesModalTitle" class="text-sm sm:text-base font-bold text-[#18181B]">เพิ่มหัวข้อย่อย (Series -00)</h2>
-          <p class="text-[11px] text-[#71717A] mt-0.5">รองรับการเพิ่ม แก้ไข หรือลบหัวข้อย่อยได้ตลอดเวลา</p>
+          <h2 id="seriesModalTitle" class="text-sm sm:text-base font-bold text-[#18181B]">จัดการหัวข้อย่อย (Series -00)</h2>
+          <p data-i18n="m7Sub" class="text-[11px] text-[#71717A] mt-0.5">เปลี่ยนเลขกลุ่ม (01–99) ได้ รายการวัสดุในกลุ่มจะย้ายตามอัตโนมัติ</p>
         </div>
         <button onclick="closeSeriesModal()" class="p-1.5 rounded-lg bg-white hover:bg-[#F4F4F5] text-[#52525B] border border-[#E4E4E7] cursor-pointer">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
         </button>
       </div>
-      <form onsubmit="saveSeriesForm(event)" class="p-5 space-y-3 bg-white text-xs">
+      <form onsubmit="saveSeriesForm(event)" class="p-4 space-y-2.5 bg-white text-xs">
         <input type="hidden" id="seriesEditOrigCode" value="">
         <input type="hidden" id="seriesFormSubcat" value="">
         <input type="hidden" id="seriesFormZone" value="">
-        <div class="grid grid-cols-2 gap-2.5">
+        <div class="grid grid-cols-2 gap-2">
           <div>
-            <label class="block font-medium text-[#52525B] mb-1">หมวดย่อย / โซน</label>
-            <input id="seriesFormContext" type="text" readonly class="w-full px-2.5 py-2 rounded-lg border border-[#E4E4E7] bg-[#F4F4F5] font-mono-code text-[#52525B]">
+            <label data-i18n="m7CtxLbl" class="block font-medium text-[#52525B] mb-1">หมวดย่อย / โซน</label>
+            <input id="seriesFormContext" type="text" readonly class="w-full px-2.5 py-1.5 rounded-lg border border-[#E4E4E7] bg-[#F4F4F5] font-mono-code text-[#52525B]">
           </div>
           <div>
-            <label class="block font-medium text-[#52525B] mb-1">เลขกลุ่ม (01–99)</label>
-            <input id="seriesFormNum" type="number" min="1" max="99" class="w-full px-2.5 py-2 rounded-lg border border-[#D4D4D8] bg-white font-mono-code font-bold text-[#18181B] focus:outline-none focus:border-[#7C5C42]" required>
+            <label data-i18n="m7NumLbl" class="block font-medium text-[#52525B] mb-1">เลขกลุ่ม (01–99) *</label>
+            <input id="seriesFormNum" type="number" min="1" max="99" class="w-full px-2.5 py-1.5 rounded-lg border border-[#D4D4D8] bg-white font-mono-code font-bold text-[#18181B] focus:outline-none focus:border-[#7C5C42]" required>
           </div>
         </div>
         <div>
-          <label class="block font-medium text-[#52525B] mb-1">ชื่อหัวข้อย่อยภาษาไทย *</label>
-          <input id="seriesFormNameTh" type="text" placeholder="เช่น ระบบวัสดุตกแต่งเฉพาะทาง" class="w-full px-2.5 py-2 rounded-lg border border-[#D4D4D8] bg-white text-[#18181B] focus:outline-none focus:border-[#7C5C42]" required>
+          <label data-i18n="m7NameThLbl" class="block font-medium text-[#52525B] mb-1">ชื่อหัวข้อย่อย (ไทย) *</label>
+          <input id="seriesFormNameTh" type="text" class="w-full px-2.5 py-1.5 rounded-lg border border-[#D4D4D8] bg-white text-[#18181B] focus:outline-none focus:border-[#7C5C42]" required>
         </div>
         <div>
-          <label class="block font-medium text-[#52525B] mb-1">ชื่อหัวข้อย่อยภาษาอังกฤษ</label>
-          <input id="seriesFormNameEn" type="text" placeholder="e.g. Specialty Finish Systems" class="w-full px-2.5 py-2 rounded-lg border border-[#D4D4D8] bg-white text-[#18181B] focus:outline-none focus:border-[#7C5C42]">
+          <label data-i18n="m7NameEnLbl" class="block font-medium text-[#52525B] mb-1">Series Title (English)</label>
+          <input id="seriesFormNameEn" type="text" class="w-full px-2.5 py-1.5 rounded-lg border border-[#D4D4D8] bg-white text-[#18181B] focus:outline-none focus:border-[#7C5C42]">
         </div>
         <div>
-          <label class="block font-medium text-[#52525B] mb-1">รายละเอียด / หมายเหตุหัวข้อ</label>
-          <textarea id="seriesFormSpec" rows="2" placeholder="รายละเอียดเพิ่มเติมของหัวข้อย่อยนี้ (ไม่บังคับ)" class="w-full px-2.5 py-2 rounded-lg border border-[#D4D4D8] bg-white text-[#18181B] focus:outline-none focus:border-[#7C5C42]"></textarea>
+          <label data-i18n="m7SpecLbl" class="block font-medium text-[#52525B] mb-1">หมายเหตุ / รายละเอียด (Notes)</label>
+          <textarea id="seriesFormSpec" rows="2" class="w-full px-2.5 py-1.5 rounded-lg border border-[#D4D4D8] bg-white text-[#18181B] focus:outline-none focus:border-[#7C5C42]"></textarea>
         </div>
         <p id="seriesFormError" class="hidden text-[11px] text-red-600 font-medium"></p>
         <div class="flex items-center justify-end gap-2 pt-2 border-t border-[#E4E4E7]">
-          <button type="button" onclick="closeSeriesModal()" class="px-3.5 py-2 rounded-lg bg-white border border-[#D4D4D8] text-[#18181B] hover:bg-[#F4F4F5] font-medium cursor-pointer">ยกเลิก</button>
-          <button type="submit" class="px-4 py-2 rounded-lg bg-[#18181B] hover:bg-[#27272A] text-white font-semibold cursor-pointer">บันทึกหัวข้อย่อย</button>
+          <button type="button" data-i18n="cancel" onclick="closeSeriesModal()" class="px-3.5 py-1.5 rounded-lg bg-white border border-[#D4D4D8] text-[#18181B] hover:bg-[#F4F4F5] font-medium cursor-pointer">ยกเลิก</button>
+          <button type="submit" data-i18n="saveNow" class="px-4 py-1.5 rounded-lg bg-[#7C5C42] hover:bg-[#5C4330] text-white font-semibold cursor-pointer">บันทึกทันที</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- ==================== MODAL 4: ยืนยันการลบ (พื้นหลังสีขาวสะอาด #FFFFFF) ==================== -->
-  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-4">
+  <!-- ==================== MODAL 4: ยืนยันการดำเนินการ ==================== -->
+  <div id="confirmModal" onclick="if(event.target===this) closeConfirmModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-4">
     <div class="bg-white text-[#18181B] rounded-xl shadow-2xl border border-[#D4D4D8] w-full max-w-sm overflow-hidden p-5">
-      <h3 id="confirmTitle" class="text-sm font-bold text-[#18181B]">ยืนยันการดำเนินการ</h3>
+      <h3 id="confirmTitle" class="text-sm font-bold text-[#18181B]">Confirm</h3>
       <p id="confirmMessage" class="text-xs text-[#52525B] mt-1.5 leading-relaxed"></p>
       <div class="flex items-center justify-end gap-2 mt-5">
-        <button onclick="closeConfirmModal()" class="px-3.5 py-1.5 rounded-lg bg-white border border-[#D4D4D8] text-[#18181B] hover:bg-[#F4F4F5] text-xs font-medium cursor-pointer">ยกเลิก</button>
-        <button id="confirmActionBtn" class="px-3.5 py-1.5 rounded-lg bg-[#18181B] hover:bg-[#27272A] text-white text-xs font-semibold cursor-pointer">ยืนยันการลบ</button>
+        <button data-i18n="cancel" onclick="closeConfirmModal()" class="px-3.5 py-1.5 rounded-lg bg-white border border-[#D4D4D8] text-[#18181B] hover:bg-[#F4F4F5] text-xs font-medium cursor-pointer">ยกเลิก</button>
+        <button id="confirmActionBtn" data-i18n="confirmBtn" class="px-3.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold cursor-pointer">ยืนยัน</button>
       </div>
     </div>
   </div>
 
-  <!-- ==================== MODAL 5: หน้าต่างลอยรายละเอียดวัสดุแบบกะทัดรัด (v10.0 Compact + Links + Contacts + Inline Edit) ==================== -->
+  <!-- ==================== MODAL 5: หน้าต่างลอยรายละเอียดวัสดุแบบกะทัดรัด (Unified I18N TH / EN / ไทย+EN) ==================== -->
   <div id="detailModal" onclick="if(event.target===this) closeDetailModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-2.5 sm:p-4 overflow-y-auto">
     <div class="bg-white text-[#18181B] rounded-xl shadow-2xl border border-[#D4D4D8] w-full max-w-2xl overflow-hidden my-auto max-h-[94vh] flex flex-col">
       <!-- Header กะทัดรัด -->
@@ -747,49 +738,47 @@
             <span id="detailStatusBadge" class="text-[10.5px] font-medium px-2 py-0.5 rounded-full"></span>
           </div>
         </div>
-        <button onclick="closeDetailModal()" title="ปิดหน้าต่าง (Esc)" class="p-1.5 rounded-lg bg-white hover:bg-[#F4F4F5] text-[#52525B] hover:text-[#18181B] border border-[#E4E4E7] shrink-0 transition cursor-pointer">
+        <button onclick="closeDetailModal()" title="Close (Esc)" class="p-1.5 rounded-lg bg-white hover:bg-[#F4F4F5] text-[#52525B] hover:text-[#18181B] border border-[#E4E4E7] shrink-0 transition cursor-pointer">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
         </button>
       </div>
 
-      <!-- เนื้อหากะทัดรัด Scroll ได้ถ้าล้นจอมือถือ -->
+      <!-- เนื้อหากะทัดรัด -->
       <div class="px-4 py-3 space-y-2.5 bg-white overflow-y-auto">
-        <!-- VIEW MODE BLOCK (ซ่อนอัตโนมัติเมื่อกดแก้ไขในหน้าป๊อปอัป) -->
+        <!-- VIEW MODE BLOCK -->
         <div id="detailViewBlock" class="space-y-2.5">
-          <!-- ชื่อวัสดุ ไทย + อังกฤษ เด่นเท่าเทียมกัน (2 คอลัมน์กะทัดรัดบนจอใหญ่) -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <div class="rounded-lg bg-[#FAFAFB] border border-[#E4E4E7] px-3 py-2">
-              <div class="text-[10px] font-semibold uppercase tracking-wider text-[#7C5C42]">ชื่อวัสดุ (ไทย / TH)</div>
+              <div data-i18n="lblBoxNameTh" class="text-[10px] font-semibold uppercase tracking-wider text-[#7C5C42]">ชื่อวัสดุ (ไทย / TH)</div>
               <h2 id="detailNameTh" class="text-sm sm:text-[15px] font-bold text-[#18181B] leading-snug mt-0.5"></h2>
             </div>
             <div class="rounded-lg bg-[#FAFAFB] border border-[#E4E4E7] px-3 py-2">
-              <div class="text-[10px] font-semibold uppercase tracking-wider text-[#52525B]">Material Name (English / EN)</div>
+              <div data-i18n="lblBoxNameEn" class="text-[10px] font-semibold uppercase tracking-wider text-[#52525B]">Material Name (English / EN)</div>
               <p id="detailNameEn" class="text-sm sm:text-[15px] font-bold text-[#18181B] leading-snug mt-0.5"></p>
             </div>
           </div>
 
-          <!-- สเปก + เมทริกซ์ 4 ช่องกะทัดรัด -->
           <div id="detailProductBox" class="rounded-lg bg-white border border-[#E4E4E7] p-2.5 space-y-2">
             <div class="flex items-center justify-between gap-2">
-              <div id="detailSectionTitle" class="text-[10.5px] font-semibold uppercase tracking-wider text-[#7C5C42]">สเปกวัสดุ / Specification</div>
-              <button id="detailCopySpecBtn" class="px-2 py-0.5 rounded bg-white hover:bg-[#F4F4F5] text-[#18181B] text-[10.5px] font-medium border border-[#D4D4D8] transition cursor-pointer">คัดลอกสเปก / Copy Spec</button>
+              <div id="detailSectionTitle" class="text-[10.5px] font-semibold uppercase tracking-wider text-[#7C5C42]">Specification</div>
+              <button id="detailCopySpecBtn" class="px-2 py-0.5 rounded bg-white hover:bg-[#F4F4F5] text-[#18181B] text-[10.5px] font-medium border border-[#D4D4D8] transition cursor-pointer">Copy Spec</button>
             </div>
 
             <div id="detailMetricsGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-xs">
               <div class="rounded bg-[#FAFAFB] border border-[#E4E4E7] px-2 py-1">
-                <div id="detailLabelBrand" class="text-[9.5px] text-[#71717A]">ยี่ห้อ / Brand</div>
+                <div id="detailLabelBrand" class="text-[9.5px] text-[#71717A]">Brand</div>
                 <div id="detailBrand" class="text-xs font-semibold text-[#18181B] break-words">-</div>
               </div>
               <div class="rounded bg-[#FAFAFB] border border-[#E4E4E7] px-2 py-1">
-                <div id="detailLabelModel" class="text-[9.5px] text-[#71717A]">รุ่น / Model</div>
+                <div id="detailLabelModel" class="text-[9.5px] text-[#71717A]">Model</div>
                 <div id="detailModel" class="font-mono-code text-xs font-semibold text-[#18181B] break-words">-</div>
               </div>
               <div class="rounded bg-[#FAFAFB] border border-[#E4E4E7] px-2 py-1">
-                <div id="detailLabelUnit" class="text-[9.5px] text-[#71717A]">หน่วย / Unit</div>
+                <div id="detailLabelUnit" class="text-[9.5px] text-[#71717A]">Unit</div>
                 <div id="detailUnit" class="text-xs font-semibold text-[#18181B] break-words">-</div>
               </div>
               <div class="rounded bg-[#FAFAFB] border border-[#E4E4E7] px-2 py-1">
-                <div id="detailLabelPrice" class="text-[9.5px] text-[#71717A]">ราคา / Price</div>
+                <div id="detailLabelPrice" class="text-[9.5px] text-[#71717A]">Price</div>
                 <div id="detailPrice" class="font-mono-code text-xs font-semibold text-[#7C5C42] break-words">-</div>
               </div>
             </div>
@@ -798,142 +787,137 @@
             <p id="detailUsageText" class="text-[11px] text-[#52525B] leading-relaxed"></p>
           </div>
 
-          <!-- ลิงก์เว็บไซต์ 3 ประเภท + เบอร์โทรติดต่อด่วน (จัด 2 คอลัมน์กะทัดรัด) -->
           <div id="detailLinksContactsRow" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <!-- กล่องลิงก์เว็บไซต์ 3 ประเภท -->
             <div class="rounded-lg bg-white border border-[#E4E4E7] p-2.5 space-y-1.5">
               <div class="text-[10.5px] font-semibold text-[#7C5C42] flex items-center justify-between">
-                <span>🔗 สินค้า · เอกสาร · ผู้รับผิดชอบ (PIC)</span>
+                <span data-i18n="boxRefPicTitle">🔗 สินค้า · เอกสาร · ผู้รับผิดชอบ (PIC)</span>
               </div>
               <div id="detailLinksContainer" class="space-y-1.5 text-xs"></div>
             </div>
 
-            <!-- กล่องเบอร์โทรติดต่อด่วน (ผู้รับผิดชอบ + เซลล์แมน: กดก๊อป / กดโทรได้เลย) -->
             <div class="rounded-lg bg-white border border-[#E4E4E7] p-2.5 space-y-1.5">
               <div class="text-[10.5px] font-semibold text-[#7C5C42] flex items-center justify-between">
-                <span>🛒 ร้านค้า &amp; เบอร์ผู้ติดต่อ (2 ช้อยส์)</span>
+                <span data-i18n="boxStore2Title">🛒 ร้านค้า &amp; เบอร์ผู้ติดต่อ (2 ช้อยส์)</span>
               </div>
               <div id="detailContactsContainer" class="space-y-1.5 text-xs"></div>
             </div>
           </div>
 
           <div class="flex items-center justify-between gap-2 text-[10.5px] text-[#71717A] px-0.5">
-            <span>อัปเดตล่าสุด / Last Updated</span>
+            <span data-i18n="lblUpdated">อัปเดตล่าสุด</span>
             <span id="detailUpdatedAt" class="text-[#3F3F46] font-medium"></span>
           </div>
         </div>
 
-        <!-- INLINE EDIT MODE BLOCK (สลับแทน View Block ทันที กะทัดรัด ไม่ต้องเลื่อนยาว) -->
+        <!-- INLINE EDIT MODE BLOCK (เป็นแนวเดียวกับโหมดภาษาที่เลือก 100%) -->
         <div id="detailInlineEditor" class="hidden rounded-xl bg-[#FAFAFB] border border-[#7C5C42]/50 p-3 space-y-2">
           <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-[#E4E4E7]">
             <div class="flex items-center gap-2">
-              <span id="inlineEditorModeBadge" class="px-2 py-0.5 rounded bg-[#18181B] text-white text-[10px] font-semibold">แก้ไขในป๊อปอัป</span>
-              <span id="inlineEditorHint" class="text-[11px] text-[#52525B]">แก้ไขข้อมูล ลิงก์ และเบอร์โทรได้ทันที</span>
+              <span id="inlineEditorModeBadge" class="px-2 py-0.5 rounded bg-[#18181B] text-white text-[10px] font-semibold">Edit</span>
+              <span id="inlineEditorHint" class="text-[11px] text-[#52525B]"></span>
             </div>
-            <button type="button" onclick="closeInlineEditor()" class="text-[11px] text-[#71717A] hover:text-[#18181B] font-medium cursor-pointer">ยกเลิก / Cancel</button>
+            <button type="button" data-i18n="cancel" onclick="closeInlineEditor()" class="text-[11px] text-[#71717A] hover:text-[#18181B] font-medium cursor-pointer">ยกเลิก</button>
           </div>
           <input type="hidden" id="inlineOriginalCode" value="">
           <input type="hidden" id="inlineEditorAction" value="edit">
 
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
             <div>
-              <label class="block text-[10.5px] font-semibold text-[#18181B] mb-0.5">รหัส Keynote *</label>
+              <label data-i18n="lblKeynoteCode" class="block text-[10.5px] font-semibold text-[#18181B] mb-0.5">รหัส Keynote *</label>
               <input id="inlineCode" type="text" class="w-full py-1 px-2 text-xs font-mono-code font-bold text-[#7C5C42] bg-white border border-[#D4D4D8] rounded-md focus:outline-none focus:border-[#7C5C42] uppercase">
             </div>
             <div>
-              <label class="block text-[10.5px] font-semibold text-[#18181B] mb-0.5">ชื่อวัสดุ (ไทย) *</label>
-              <input id="inlineNameTh" type="text" placeholder="ระบุชื่อภาษาไทย..." class="w-full py-1 px-2 text-xs bg-white border border-[#D4D4D8] rounded-md focus:outline-none focus:border-[#7C5C42]">
+              <label data-i18n="lblNameThReq" class="block text-[10.5px] font-semibold text-[#18181B] mb-0.5">ชื่อวัสดุ (ไทย) *</label>
+              <input id="inlineNameTh" data-i18n-ph="phNameTh" type="text" placeholder="ระบุชื่อภาษาไทย..." class="w-full py-1 px-2 text-xs bg-white border border-[#D4D4D8] rounded-md focus:outline-none focus:border-[#7C5C42]">
             </div>
             <div>
-              <label class="block text-[10.5px] font-semibold text-[#18181B] mb-0.5">Material Name (EN)</label>
-              <input id="inlineNameEn" type="text" placeholder="English name..." class="w-full py-1 px-2 text-xs bg-white border border-[#D4D4D8] rounded-md focus:outline-none focus:border-[#7C5C42]">
+              <label data-i18n="lblNameEn" class="block text-[10.5px] font-semibold text-[#18181B] mb-0.5">Material Name (EN)</label>
+              <input id="inlineNameEn" data-i18n-ph="phNameEn" type="text" placeholder="English name..." class="w-full py-1 px-2 text-xs bg-white border border-[#D4D4D8] rounded-md focus:outline-none focus:border-[#7C5C42]">
             </div>
           </div>
 
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
             <div>
-              <label class="block text-[10px] font-medium text-[#52525B] mb-0.5">ยี่ห้อ / Brand</label>
+              <label data-i18n="lblBrand" class="block text-[10px] font-medium text-[#52525B] mb-0.5">ยี่ห้อ / Brand</label>
               <input id="inlineBrand" type="text" class="w-full py-1 px-2 text-xs bg-white border border-[#D4D4D8] rounded-md focus:outline-none focus:border-[#7C5C42]">
             </div>
             <div>
-              <label class="block text-[10px] font-medium text-[#52525B] mb-0.5">รุ่น / Model</label>
+              <label data-i18n="lblModel" class="block text-[10px] font-medium text-[#52525B] mb-0.5">รุ่น / Model</label>
               <input id="inlineModel" type="text" class="w-full py-1 px-2 text-xs bg-white border border-[#D4D4D8] rounded-md focus:outline-none focus:border-[#7C5C42]">
             </div>
             <div>
-              <label class="block text-[10px] font-medium text-[#52525B] mb-0.5">หน่วย / Unit</label>
+              <label data-i18n="lblUnit" class="block text-[10px] font-medium text-[#52525B] mb-0.5">หน่วย / Unit</label>
               <input id="inlineUnit" type="text" class="w-full py-1 px-2 text-xs bg-white border border-[#D4D4D8] rounded-md focus:outline-none focus:border-[#7C5C42]">
             </div>
             <div>
-              <label class="block text-[10px] font-medium text-[#52525B] mb-0.5">ราคา / Price (THB)</label>
+              <label data-i18n="lblPrice" class="block text-[10px] font-medium text-[#52525B] mb-0.5">ราคา / Price (THB)</label>
               <input id="inlinePrice" type="text" inputmode="decimal" class="w-full py-1 px-2 text-xs bg-white border border-[#D4D4D8] rounded-md focus:outline-none focus:border-[#7C5C42]">
             </div>
           </div>
 
           <div>
-            <label class="block text-[10px] font-medium text-[#52525B] mb-0.5">สเปก / ขนาด / สี / รายละเอียด (Spec)</label>
-            <input id="inlineSpec" type="text" placeholder="ระบุมาตรฐาน มอก. / ขนาด / สี..." class="w-full py-1 px-2 text-xs bg-white border border-[#D4D4D8] rounded-md focus:outline-none focus:border-[#7C5C42]">
+            <label data-i18n="lblSpec" class="block text-[10px] font-medium text-[#52525B] mb-0.5">สเปก / ขนาด / สี (Specification)</label>
+            <input id="inlineSpec" data-i18n-ph="phSpec" type="text" placeholder="ระบุมาตรฐาน / ขนาด / สี..." class="w-full py-1 px-2 text-xs bg-white border border-[#D4D4D8] rounded-md focus:outline-none focus:border-[#7C5C42]">
           </div>
 
-          <!-- ลิงก์สินค้า & เอกสารองค์กร + ผู้รับผิดชอบ (PIC) -->
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 pt-1.5 border-t border-[#E4E4E7]">
             <div>
-              <label class="block text-[10px] font-semibold text-[#7C5C42] mb-0.5">🏷️ เว็บสินค้า / Product URL</label>
+              <label data-i18n="lblLinkProd" class="block text-[10px] font-semibold text-[#7C5C42] mb-0.5">🏷️ เว็บสินค้า</label>
               <input id="inlineLinksProduct" type="text" placeholder="https://..." class="w-full py-1 px-2 text-[11px] bg-white border border-[#D4D4D8] rounded-md focus:outline-none focus:border-[#7C5C42]">
             </div>
             <div>
-              <label class="block text-[10px] font-semibold text-[#7C5C42] mb-0.5">📄 เอกสารองค์กร / Org Doc</label>
+              <label data-i18n="lblLinkDoc" class="block text-[10px] font-semibold text-[#7C5C42] mb-0.5">📄 เอกสารองค์กร</label>
               <input id="inlineLinksOrgDoc" type="text" placeholder="https://drive..." class="w-full py-1 px-2 text-[11px] bg-white border border-[#D4D4D8] rounded-md focus:outline-none focus:border-[#7C5C42]">
             </div>
             <div>
-              <label class="block text-[10px] font-semibold text-[#18181B] mb-0.5">👤 ผู้รับผิดชอบ (PIC)</label>
-              <input id="inlinePicName" type="text" placeholder="ชื่อผู้รับผิดชอบ" class="w-full py-1 px-2 text-xs bg-white border border-[#D4D4D8] rounded-md focus:outline-none focus:border-[#7C5C42]">
+              <label data-i18n="lblPicName" class="block text-[10px] font-semibold text-[#18181B] mb-0.5">👤 ผู้รับผิดชอบ</label>
+              <input id="inlinePicName" data-i18n-ph="phPicName" type="text" placeholder="ชื่อผู้รับผิดชอบ" class="w-full py-1 px-2 text-xs bg-white border border-[#D4D4D8] rounded-md focus:outline-none focus:border-[#7C5C42]">
             </div>
             <div>
-              <label class="block text-[10px] font-semibold text-[#18181B] mb-0.5">📞 เบอร์ผู้รับผิดชอบ</label>
+              <label data-i18n="lblPicPhone" class="block text-[10px] font-semibold text-[#18181B] mb-0.5">📞 เบอร์ผู้รับผิดชอบ</label>
               <input id="inlinePicPhone" type="tel" placeholder="08x-xxx-xxxx" class="w-full py-1 px-2 text-xs font-mono-code bg-white border border-[#D4D4D8] rounded-md focus:outline-none focus:border-[#7C5C42]">
             </div>
           </div>
 
-          <!-- ลิงก์ร้านค้าแยก 2 ช้อยส์ พร้อมใส่เบอร์ผู้ติดต่อได้ทั้ง 2 ช่อง -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-1.5 border-t border-[#E4E4E7]">
             <div class="p-2 rounded-lg bg-white border border-[#E4E4E7] space-y-1">
-              <div class="text-[10px] font-bold text-[#7C5C42]">🛒 ร้านค้า ช้อยส์ที่ 1 (Choice 1)</div>
-              <input id="inlineLinkStore1" type="text" placeholder="วางลิงก์ร้านค้า ช้อยส์ 1 (https://...)" class="w-full py-1 px-2 text-[11px] bg-[#FAFAFB] border border-[#D4D4D8] rounded focus:outline-none focus:border-[#7C5C42]">
+              <div data-i18n="lblChoice1" class="text-[10px] font-bold text-[#7C5C42]">🛒 ช้อยส์ที่ 1 (Choice 1)</div>
+              <input id="inlineLinkStore1" data-i18n-ph="phStoreUrl1" type="text" placeholder="ลิงก์ร้านค้า 1 (https://...)" class="w-full py-1 px-2 text-[11px] bg-[#FAFAFB] border border-[#D4D4D8] rounded focus:outline-none focus:border-[#7C5C42]">
               <div class="grid grid-cols-2 gap-1">
-                <input id="inlineSalesName1" type="text" placeholder="ชื่อเซลล์ / ร้าน 1" class="w-full py-1 px-2 text-[11px] bg-[#FAFAFB] border border-[#D4D4D8] rounded focus:outline-none focus:border-[#7C5C42]">
-                <input id="inlineSalesPhone1" type="tel" placeholder="เบอร์ผู้ติดต่อ 1" class="w-full py-1 px-2 text-[11px] font-mono-code bg-[#FAFAFB] border border-[#D4D4D8] rounded focus:outline-none focus:border-[#7C5C42]">
+                <input id="inlineSalesName1" data-i18n-ph="phSalesName1" type="text" placeholder="ชื่อผู้ติดต่อ 1" class="w-full py-1 px-2 text-[11px] bg-[#FAFAFB] border border-[#D4D4D8] rounded focus:outline-none focus:border-[#7C5C42]">
+                <input id="inlineSalesPhone1" data-i18n-ph="phSalesPhone1" type="tel" placeholder="เบอร์ติดต่อ 1" class="w-full py-1 px-2 text-[11px] font-mono-code bg-[#FAFAFB] border border-[#D4D4D8] rounded focus:outline-none focus:border-[#7C5C42]">
               </div>
             </div>
             <div class="p-2 rounded-lg bg-white border border-[#E4E4E7] space-y-1">
-              <div class="text-[10px] font-bold text-[#7C5C42]">🛒 ร้านค้า ช้อยส์ที่ 2 (Choice 2)</div>
-              <input id="inlineLinkStore2" type="text" placeholder="วางลิงก์ร้านค้า ช้อยส์ 2 (https://...)" class="w-full py-1 px-2 text-[11px] bg-[#FAFAFB] border border-[#D4D4D8] rounded focus:outline-none focus:border-[#7C5C42]">
+              <div data-i18n="lblChoice2" class="text-[10px] font-bold text-[#7C5C42]">🛒 ช้อยส์ที่ 2 (Choice 2)</div>
+              <input id="inlineLinkStore2" data-i18n-ph="phStoreUrl2" type="text" placeholder="ลิงก์ร้านค้า 2 (https://...)" class="w-full py-1 px-2 text-[11px] bg-[#FAFAFB] border border-[#D4D4D8] rounded focus:outline-none focus:border-[#7C5C42]">
               <div class="grid grid-cols-2 gap-1">
-                <input id="inlineSalesName2" type="text" placeholder="ชื่อเซลล์ / ร้าน 2" class="w-full py-1 px-2 text-[11px] bg-[#FAFAFB] border border-[#D4D4D8] rounded focus:outline-none focus:border-[#7C5C42]">
-                <input id="inlineSalesPhone2" type="tel" placeholder="เบอร์ผู้ติดต่อ 2" class="w-full py-1 px-2 text-[11px] font-mono-code bg-[#FAFAFB] border border-[#D4D4D8] rounded focus:outline-none focus:border-[#7C5C42]">
+                <input id="inlineSalesName2" data-i18n-ph="phSalesName2" type="text" placeholder="ชื่อผู้ติดต่อ 2" class="w-full py-1 px-2 text-[11px] bg-[#FAFAFB] border border-[#D4D4D8] rounded focus:outline-none focus:border-[#7C5C42]">
+                <input id="inlineSalesPhone2" data-i18n-ph="phSalesPhone2" type="tel" placeholder="เบอร์ติดต่อ 2" class="w-full py-1 px-2 text-[11px] font-mono-code bg-[#FAFAFB] border border-[#D4D4D8] rounded focus:outline-none focus:border-[#7C5C42]">
               </div>
             </div>
           </div>
 
           <p id="inlineErrorMsg" class="hidden text-[11px] text-rose-600 font-medium"></p>
           <div class="flex items-center justify-end gap-2 pt-1">
-            <button type="button" onclick="closeInlineEditor()" class="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] text-[#18181B] hover:bg-[#F4F4F5] text-xs font-medium cursor-pointer">ยกเลิก / Cancel</button>
-            <button type="button" onclick="saveInlineEditor()" class="px-4 py-1.5 rounded-lg bg-[#7C5C42] hover:bg-[#5C4330] text-white text-xs font-semibold cursor-pointer">บันทึกทันที / Save</button>
+            <button type="button" data-i18n="cancel" onclick="closeInlineEditor()" class="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] text-[#18181B] hover:bg-[#F4F4F5] text-xs font-medium cursor-pointer">ยกเลิก</button>
+            <button type="button" data-i18n="saveNow" onclick="saveInlineEditor()" class="px-4 py-1.5 rounded-lg bg-[#7C5C42] hover:bg-[#5C4330] text-white text-xs font-semibold cursor-pointer">บันทึกทันที</button>
           </div>
         </div>
       </div>
 
-      <!-- แถวปุ่มด้านล่างคงที่ (กะทัดรัด คัดลอก + แก้ไขได้ทันที) -->
+      <!-- แถวปุ่มด้านล่างคงที่ (แปลตามภาษาเดียวกันทั้งชุด) -->
       <div class="px-4 py-2.5 border-t border-[#E4E4E7] bg-[#FAFAFB] flex flex-wrap items-center gap-1.5 shrink-0">
-        <button id="detailCopyCodeBtn" class="px-3 py-1.5 rounded-lg bg-[#18181B] hover:bg-[#27272A] text-white text-xs font-semibold transition cursor-pointer">คัดลอกรหัส</button>
-        <button id="detailCopyCodeThBtn" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-[#F4F4F5] text-[#18181B] text-xs font-medium border border-[#D4D4D8] transition cursor-pointer">รหัส+TH</button>
-        <button id="detailCopyCodeEnBtn" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-[#F4F4F5] text-[#52525B] text-xs font-medium border border-[#D4D4D8] transition cursor-pointer">รหัส+EN</button>
-        <span id="detailReadOnlyBadge" class="hidden ml-auto px-2.5 py-1 rounded-full bg-[#F4F4F5] text-[#71717A] border border-[#E4E4E7] text-[11px] font-medium">Read-Only</span>
+        <button id="detailCopyCodeBtn" data-i18n="copyCode" class="px-3 py-1.5 rounded-lg bg-[#18181B] hover:bg-[#27272A] text-white text-xs font-semibold transition cursor-pointer">คัดลอกรหัส</button>
+        <button id="detailCopyCodeThBtn" data-i18n="copyCodeTh" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-[#F4F4F5] text-[#18181B] text-xs font-medium border border-[#D4D4D8] transition cursor-pointer">รหัส+TH</button>
+        <button id="detailCopyCodeEnBtn" data-i18n="copyCodeEn" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-[#F4F4F5] text-[#52525B] text-xs font-medium border border-[#D4D4D8] transition cursor-pointer">รหัส+EN</button>
+        <span id="detailReadOnlyBadge" data-i18n="readOnlyBadge" class="hidden ml-auto px-2.5 py-1 rounded-full bg-[#F4F4F5] text-[#71717A] border border-[#E4E4E7] text-[11px] font-medium">Read-Only</span>
 
         <div id="detailCustomActions" class="ml-auto flex flex-wrap items-center gap-1.5">
-          <button id="detailInsertNextBtn" class="hidden px-2.5 py-1.5 rounded-lg bg-[#FAF7F4] hover:bg-[#7C5C42] text-[#7C5C42] hover:text-white text-xs font-semibold border border-[#E2D9D0] transition cursor-pointer">+ แทรก / Insert</button>
-          <button id="detailEditBtn" class="hidden px-3 py-1.5 rounded-lg bg-[#7C5C42] hover:bg-[#5C4330] text-white text-xs font-semibold transition cursor-pointer">แก้ไข / Edit</button>
-          <button id="detailDeleteBtn" class="hidden px-2.5 py-1.5 rounded-lg bg-white hover:bg-rose-600 text-rose-600 hover:text-white text-xs font-medium border border-rose-200 transition cursor-pointer">ลบ</button>
-          <a id="detailOpenSheetLink" href="#" target="_blank" rel="noopener" title="เปิดดูไฟล์ Google Sheets ต้นฉบับ" class="hidden px-2 py-1.5 rounded-lg bg-white hover:bg-[#F4F4F5] text-[#71717A] text-[11px] font-medium border border-[#E4E4E7] transition">Sheet ↗</a>
+          <button id="detailInsertNextBtn" class="hidden px-2.5 py-1.5 rounded-lg bg-[#FAF7F4] hover:bg-[#7C5C42] text-[#7C5C42] hover:text-white text-xs font-semibold border border-[#E2D9D0] transition cursor-pointer">+ Insert</button>
+          <button id="detailEditBtn" class="hidden px-3 py-1.5 rounded-lg bg-[#7C5C42] hover:bg-[#5C4330] text-white text-xs font-semibold transition cursor-pointer">Edit</button>
+          <button id="detailDeleteBtn" class="hidden px-2.5 py-1.5 rounded-lg bg-white hover:bg-rose-600 text-rose-600 hover:text-white text-xs font-medium border border-rose-200 transition cursor-pointer">Del</button>
+          <a id="detailOpenSheetLink" href="#" target="_blank" rel="noopener" class="hidden px-2 py-1.5 rounded-lg bg-white hover:bg-[#F4F4F5] text-[#71717A] text-[11px] font-medium border border-[#E4E4E7] transition">Sheet ↗</a>
         </div>
       </div>
     </div>
@@ -1021,45 +1005,12 @@
 
 
     // ==================== v10.0: I18N (TH / EN / ไทย+EN) & PORTABLE DATA SHARDS ====================
-    const I18N = {
-      bi: {
-        addMaterial: '+ เพิ่ม / Add', refresh: 'รีเฟรช', sync: 'ซิงค์', export: 'ส่งออก',
-        searchPlaceholder: 'ค้นหารหัส / Search code (AR-FL1-01-01), ชื่อวัสดุ (TH/EN), สเปก, เบอร์โทร...',
-        allSubcats: 'ทุกหมวดย่อย / All Subcats', allZones: 'ทุกโซน / All Zones', allDiscs: 'ทั้งหมด / All',
-        customEdited: 'แก้เอง / Edited', reset: 'รีเซ็ต / Reset',
-        collapse: 'พับ', subcats: 'หมวด', expand: 'ขยาย',
-        viewTree: 'ชั้นข้อมูล / Tree', viewTable: 'ตาราง / Table',
-        addSubcat: '+ หมวด / Subcat', addTopic: '+ หัวข้อ / Topic', view: 'ดู', add: 'เพิ่ม', edit: 'แก้', del: 'ลบ',
-        langBtn: '🌐 ไทย+EN', copyCode: 'คัดลอกรหัส', copyCodeTh: 'รหัส+TH', copyCodeEn: 'รหัส+EN',
-        editHere: 'แก้ไข / Edit', insertNext: '+ แทรก / Insert'
-      },
-      en: {
-        addMaterial: '+ Add Item', refresh: 'Refresh', sync: 'Sync', export: 'Export',
-        searchPlaceholder: 'Search code (AR-FL1-01-01), material (EN/TH), spec, brand or phone...',
-        allSubcats: 'All Subcategories', allZones: 'All Zones', allDiscs: 'All',
-        customEdited: 'Edited', reset: 'Reset',
-        collapse: 'Collapse', subcats: 'Subcats', expand: 'Expand',
-        viewTree: 'Tree', viewTable: 'Table',
-        addSubcat: '+ Subcat', addTopic: '+ Topic', view: 'View', add: 'Add', edit: 'Edit', del: 'Del',
-        langBtn: '🌐 English', copyCode: 'Copy Code', copyCodeTh: 'Code+TH', copyCodeEn: 'Code+EN',
-        editHere: 'Edit Here', insertNext: '+ Insert Next'
-      },
-      th: {
-        addMaterial: '+ เพิ่มวัสดุ', refresh: 'รีเฟรช', sync: 'ซิงค์', export: 'ส่งออก',
-        searchPlaceholder: 'ค้นหารหัส (เช่น AR-FL1-01-01), ชื่อวัสดุ, สเปก, แบรนด์ หรือเบอร์โทร...',
-        allSubcats: 'ทุกหมวดย่อย', allZones: 'ทุกโซน', allDiscs: 'ทั้งหมด',
-        customEdited: 'แก้เอง', reset: 'รีเซ็ต',
-        collapse: 'พับ', subcats: 'หมวด', expand: 'ขยาย',
-        viewTree: 'ชั้นข้อมูล', viewTable: 'ตาราง',
-        addSubcat: '+ หมวดย่อย', addTopic: '+ หัวข้อ', view: 'ดู', add: 'เพิ่ม', edit: 'แก้', del: 'ลบ',
-        langBtn: '🌐 ภาษาไทย', copyCode: 'คัดลอกรหัส', copyCodeTh: 'รหัส+ไทย', copyCodeEn: 'รหัส+EN',
-        editHere: 'แก้ไขในหน้านี้', insertNext: '+ แทรกรหัสถัดไป'
-      }
-    };
+    const STORAGE_KEY_LANG_MODE = 'vanasom_bim_lang_mode_v102';
+    const I18N = {"bi": {"addMaterial": "+ เพิ่ม / Add", "refresh": "รีเฟรช / Sync", "sync": "ซิงค์ / Sheet", "export": "ส่งออก / Export", "searchPlaceholder": "ค้นหารหัส / Search code (AR-FL1-01-01), ชื่อวัสดุ (TH/EN), สเปก, เบอร์โทร...", "allSubcats": "ทุกหมวดย่อย / All Subcats", "allZones": "ทุกโซน / All Zones", "allDiscs": "ทั้งหมด / All", "zoneOpt1": "โซน 1: ภายใน / Zone 1: Interior", "zoneOpt2": "โซน 2: ห้องน้ำ / Zone 2: Wet Area", "zoneOpt3": "โซน 3: ภายนอก / Zone 3: Exterior", "zoneOpt4": "โซน 4: ใต้ดิน-น้ำ / Zone 4: Below-Submerged", "zoneOpt0": "ทั่วไป (ไม่แยกโซน) / General", "zoneShort1": "โซน 1: ภายใน / Interior", "zoneShort2": "โซน 2: ห้องน้ำ / Wet", "zoneShort3": "โซน 3: ภายนอก / Exterior", "zoneShort4": "โซน 4: ใต้ดิน-น้ำ / Submerged", "zonesUnit": "โซน / Zones", "customEdited": "แก้เอง / Edited", "reset": "รีเซ็ต / Reset", "clearCustom": "ล้างแก้เอง / Clear Edits", "collapse": "พับ / Collapse", "subcats": "หมวด / Sub", "expand": "ขยาย / Expand", "viewTree": "Tree", "viewTable": "Table", "addSubcat": "+ หมวด / Subcat", "addTopic": "+ หัวข้อ / Topic", "view": "ดู / View", "add": "เพิ่ม / Add", "edit": "แก้ / Edit", "del": "ลบ / Del", "langBtn": "🌐 ไทย+EN", "emptyTitle": "ไม่พบรายการวัสดุที่ตรงกับเงื่อนไข / No matching items found", "emptySub": "ลองเปลี่ยนคำค้นหา หรือกดรีเซ็ตตัวกรอง / Try changing search keywords or reset filters", "emptyBtn": "รีเซ็ตตัวกรอง / Reset All Filters", "tblCode": "รหัส / Code", "tblDesc": "รายการวัสดุ (ไทย / English)", "tblZone": "โซน / Zone", "emptySeriesHint": "ยังไม่มีรายการย่อย — แตะรหัสเพื่อคัดลอก / No sub-items yet — tap code to copy", "authSubtitle": "เข้าใช้งานด้วยอีเมลที่ได้รับสิทธิ์ / Sign in with authorized email", "authEmailLbl": "อีเมล / Email (Google)", "authSignIn": "เข้าใช้งาน / Sign In", "authReqBtn": "ขอสิทธิ์เข้าใช้งาน / Request Access", "role1": "ระดับ 1 · Admin", "role2": "ระดับ 2 · ดู+เพิ่ม / Add", "role3": "ระดับ 3 · อ่าน / View", "role4": "ระดับ 4 · เฉพาะสาขา / Scoped", "copyCode": "คัดลอกรหัส / Copy", "copyCodeTh": "รหัส+TH", "copyCodeEn": "รหัส+EN", "readOnlyBadge": "อ่านอย่างเดียว / Read-Only", "editHere": "แก้ไข / Edit", "editSeriesBtn": "แก้หัวข้อ / Edit Topic", "insertNext": "+ แทรก / Insert", "insertInSeries": "+ เพิ่มวัสดุ / Add Item", "delItemBtn": "ลบ / Del", "delSeriesBtn": "ลบหัวข้อ / Del Topic", "sheetBtn": "ชีต / Sheet ↗", "cancel": "ยกเลิก / Cancel", "saveNow": "บันทึก / Save", "confirmBtn": "ยืนยัน / Confirm", "lblBoxNameTh": "ชื่อวัสดุ (ไทย / TH)", "lblBoxNameEn": "Material Name (English / EN)", "secSpecMat": "สเปกวัสดุ / Specification", "secSpecDoc": "รายละเอียดเอกสาร / Document Scope", "btnCopySpecMat": "คัดลอกสเปก / Copy Spec", "btnCopySpecDoc": "คัดลอกข้อมูล / Copy Info", "lblBrand": "ยี่ห้อ / Brand", "lblModel": "รุ่น / Model", "lblUnit": "หน่วย / Unit", "lblPrice": "ราคา / Price (THB)", "lblDocType": "หน่วยงาน / Org", "lblDocVer": "เวอร์ชัน / Version", "lblDocLink": "ลิงก์ / Doc Link", "lblDocPic": "ผู้รับผิดชอบ / PIC", "openDocLink": "เปิดเอกสาร / Open Doc ↗", "currencyUnit": "บาท / THB", "specPrefixMat": "สเปก / Spec: ", "specPrefixDoc": "ขอบเขต / Scope: ", "boxRefPicTitle": "🔗 สินค้า · เอกสาร · ผู้รับผิดชอบ (PIC)", "boxStore2Title": "🛒 ร้านค้า & เบอร์ผู้ติดต่อ (2 ช้อยส์ / 2 Choices)", "lblLinkProd": "🏷️ เว็บสินค้า / Product", "lblLinkDoc": "📄 เอกสารองค์กร / Org Doc", "lblPicName": "👤 ผู้รับผิดชอบ / PIC", "lblPicPhone": "📞 เบอร์ผู้รับผิดชอบ / PIC Phone", "lblChoice1": "🛒 ช้อยส์ 1 / Choice 1", "lblChoice2": "🛒 ช้อยส์ 2 / Choice 2", "copyPhone": "ก๊อป / Copy", "callNow": "โทร / Call", "noRefPic": "ยังไม่มีลิงก์สินค้า/เอกสาร หรือ PIC — กด แก้ไข / Edit เพื่อเพิ่ม", "noStoreChoices": "ยังไม่มีช้อยส์ร้านค้า/เบอร์ติดต่อ — กด แก้ไข / Edit เพื่อเพิ่ม", "lblUpdated": "อัปเดตล่าสุด / Last Updated", "badgeSeries": "รหัสหัวหมวดหลัก (-00) / Series Header", "badgeCustom": "แก้ไขในแอป / Edited in App", "inlineEditBadge": "แก้ไข / Edit", "inlineEditHint": "บันทึกข้อมูลในป๊อปอัปทันที / Save directly in popup", "inlineInsertBadge": "+ แทรกใหม่ / Insert", "inlineInsertHint": "เพิ่มรายการต่อท้ายหมวดนี้ / Insert next item in group", "m1Title": "เพิ่มวัสดุใหม่ / Add New Material", "m1Sub": "รันรหัสว่างถัดไปอัตโนมัติ (-01 ถึง -99+) · บันทึกในแอปทันที", "lblDisc": "สาขา / Discipline *", "lblSubcat": "หมวดย่อย / Subcategory *", "lblZonePick": "เลือกโซนพื้นที่ / Select Zone *", "lblSeriesGroup": "กลุ่มหมวดหลัก / Series (-01-00 – -99-00)", "lblKeynoteCode": "รหัส Keynote / Code *", "lblNameThReq": "ชื่อวัสดุ (ไทย / TH) *", "lblNameEn": "Material Name (English / EN)", "lblAutoPrefix": "ขึ้นต้นอัตโนมัติ / Auto-prefix", "lblSpec": "สเปก / ขนาด / สี (Specification)", "phNameTh": "เช่น พื้นกระเบื้องพอร์ซเลน 60x60 ซม.", "phNameEn": "e.g. Matte Porcelain Tile 60x60 cm", "phBrand": "COTTO, SCG", "phModel": "GP6012", "phUnit": "ตร.ม. / sq.m.", "phSpec": "มาตรฐาน / ขนาด / สี (Spec / Size / Color)...", "phPicName": "ชื่อผู้รับผิดชอบ / PIC Name", "phStoreUrl1": "ลิงก์ร้านค้า 1 (https://...)", "phSalesName1": "ชื่อผู้ติดต่อ 1 / Contact 1", "phSalesPhone1": "เบอร์ติดต่อ 1 / Phone 1", "phStoreUrl2": "ลิงก์ร้านค้า 2 (https://...)", "phSalesName2": "ชื่อผู้ติดต่อ 2 / Contact 2", "phSalesPhone2": "เบอร์ติดต่อ 2 / Phone 2", "btnCopyToSheet": "คัดลอกไปชีต / Copy for Sheet", "m2Title": "ซิงก์ข้อมูล Google Sheets / Sheets Sync", "m2Sub": "ฐานข้อมูลหลักทั้ง 8 สาขา (GN–ID) / 8 Master Sheets", "lblLastSync": "ซิงก์ล่าสุด / Last Sync:", "m2Desc": "รองรับรหัสขีดกลาง (AR-FL1-01-01) และแก้ไขข้อมูล ลิงก์ร้านค้า 2 ช้อยส์ พร้อมเบอร์โทรในหน้าป๊อปอัปได้ทันที / Supports hyphen codes & in-popup editing", "lblGasUrl": "Write-Back API URL (ซิงก์เขียนกลับชีตอัตโนมัติ / Optional Auto Write-Back)", "phGasUrl": "https://script.google.com/macros/s/...", "btnSaveUrl": "บันทึก / Save URL", "lblAutoPull": "ดึงข้อมูลอัตโนมัติเมื่อเปิดแอป / Auto-pull latest data on app open", "btnPullNow": "ดึงข้อมูลล่าสุดจากชีตเดี๋ยวนี้ / Pull Latest Sheets Now", "m3Title": "ส่งออกไฟล์ Keynote / Export Keynote Data", "m3ScopeLbl": "ขอบเขตข้อมูลที่ต้องการส่งออก / Export Scope", "expAll": "ทั้งหมด / All", "expFiltered": "ที่กรองอยู่ / Filtered", "expSelected": "เลือกหัวข้อ / Selected", "expPickHint": "เลือกสาขาหรือหมวดย่อย / Select topics:", "btnSelAll": "เลือกทั้งหมด / All", "btnClearAll": "ล้าง / Clear", "expPdfTitle": "1. เอกสาร PDF ตารางสเปก / PDF Schedule (.pdf)", "expPdfSub": "จัดหน้า A4 พร้อมพิมพ์ / A4 Print-ready PDF", "expDxfTitle": "2. AutoCAD VANASOM Legend (.dxf)", "expDxfSub": "เลเยอร์ G-TXT-PLN สเกล 1:100 (เมตร / Meters)", "expScrTitle": "3. AutoCAD VANASOM Script (.scr)", "expScrSub": "สคริปต์วาดตารางอัตโนมัติ / AutoCAD Table Script", "expTxtTitle": "4. Revit Keynote (.txt UTF-8)", "expTxtSub": "Tab-Delimited โครงสร้าง Parent-Child", "expCsvTitle": "5. Excel / CSV (.csv UTF-8 BOM)", "expCsvSub": "ครบทุกคอลัมน์ ลิงก์ 2 ช้อยส์ และเบอร์โทร / Full BOM & Contacts", "expJsonTitle": "6. สำรองฐานข้อมูล JSON / Portable Data Backup", "expJsonSub": "พร้อมย้ายเซิร์ฟเวอร์ / Portable JSON Backup", "expHtmlTitle": "7. บันทึกหน้าเว็บแอป / Save App (index.html)", "expHtmlSub": "เก็บสำรองออฟไลน์ / Offline HTML Copy", "m6AddTitle": "เพิ่มหมวดย่อย (Level 2) / Add Subcategory", "m6EditTitle": "แก้ไขหมวดย่อย / Edit Subcategory", "m6Sub": "เปลี่ยนรหัสหรือย้ายหมวดได้ รายการลูกย้ายตามอัตโนมัติ / Safe rename with auto child migration", "m6SuffixLbl": "รหัสหมวด 2 หลัก / 2-Char Code *", "lblSubcatNameTh": "ชื่อหมวดย่อย (ไทย) *", "lblSubcatNameEn": "Subcategory Name (EN)", "m6HasZones": "แยกโซนพื้นที่ใช้งาน (Zones 1–4)", "m6UsageLbl": "ขอบเขตการใช้งาน / Usage Scope", "m7AddTitle": "เพิ่มหัวข้อย่อย / Add Series (-00)", "m7EditTitle": "แก้ไขหัวข้อย่อย / Edit Series", "m7Sub": "เปลี่ยนเลขกลุ่ม (01–99) ได้ รายการย่อยย้ายตามอัตโนมัติ / Auto-migrates items on group change", "m7CtxLbl": "หมวดย่อย / Subcat", "m7NumLbl": "เลขกลุ่ม / Group (01–99) *", "m7NameThLbl": "ชื่อหัวข้อย่อย (ไทย) *", "m7NameEnLbl": "Series Title (English)", "m7SpecLbl": "หมายเหตุ / Notes"}, "en": {"addMaterial": "+ Add Item", "refresh": "Refresh", "sync": "Sync", "export": "Export", "searchPlaceholder": "Search code (e.g. AR-FL1-01-01), material name (EN/TH), spec, brand or phone...", "allSubcats": "All Subcategories", "allZones": "All Zones", "allDiscs": "All", "zoneOpt1": "Zone 1: Interior", "zoneOpt2": "Zone 2: Bathroom / Wet Area", "zoneOpt3": "Zone 3: Exterior / Envelope", "zoneOpt4": "Zone 4: Underground / Submerged", "zoneOpt0": "General (No Zone)", "zoneShort1": "Zone 1: Interior", "zoneShort2": "Zone 2: Bathroom / Wet", "zoneShort3": "Zone 3: Exterior", "zoneShort4": "Zone 4: Submerged", "zonesUnit": "Zones", "customEdited": "Edited", "reset": "Reset", "clearCustom": "Clear Edits", "collapse": "Collapse", "subcats": "Subcats", "expand": "Expand", "viewTree": "Tree", "viewTable": "Table", "addSubcat": "+ Subcat", "addTopic": "+ Topic", "view": "View", "add": "Add", "edit": "Edit", "del": "Del", "langBtn": "🌐 English", "emptyTitle": "No matching materials or keynotes found", "emptySub": "Try another search keyword or reset all filters to view everything", "emptyBtn": "Reset All Filters", "tblCode": "Code (Tap to Copy)", "tblDesc": "Material Description (English / Thai)", "tblZone": "Zone", "emptySeriesHint": "No sub-items yet — tap series code to copy or click Add", "authSubtitle": "Sign in with your authorized email", "authEmailLbl": "Email Address (Google)", "authSignIn": "Sign In", "authReqBtn": "Request Access from Administrator", "role1": "Role 1 · Full Admin", "role2": "Role 2 · View & Add", "role3": "Role 3 · View Only", "role4": "Role 4 · Assigned Disciplines", "copyCode": "Copy Code", "copyCodeTh": "Code+TH", "copyCodeEn": "Code+EN", "readOnlyBadge": "Read-Only Access", "editHere": "Edit", "editSeriesBtn": "Edit Topic", "insertNext": "+ Insert Next", "insertInSeries": "+ Add Item", "delItemBtn": "Delete", "delSeriesBtn": "Delete Topic", "sheetBtn": "Sheet ↗", "cancel": "Cancel", "saveNow": "Save Now", "confirmBtn": "Confirm", "lblBoxNameTh": "Material Name (Thai / TH)", "lblBoxNameEn": "Material Name (English / EN)", "secSpecMat": "Material Specification", "secSpecDoc": "Document & Regulation Scope", "btnCopySpecMat": "Copy Spec", "btnCopySpecDoc": "Copy Details", "lblBrand": "Brand", "lblModel": "Model / SKU", "lblUnit": "Unit", "lblPrice": "Unit Price (THB)", "lblDocType": "Category / Agency", "lblDocVer": "Doc No. / Version", "lblDocLink": "Reference Link", "lblDocPic": "Owner / Notes", "openDocLink": "Open Reference ↗", "currencyUnit": "THB", "specPrefixMat": "Spec / Size / Color: ", "specPrefixDoc": "Scope / Details: ", "boxRefPicTitle": "🔗 Product · Org Doc · Responsible (PIC)", "boxStore2Title": "🛒 Store Choices & Contacts (2 Choices)", "lblLinkProd": "🏷️ Product / Spec URL", "lblLinkDoc": "📄 Org Doc / KB URL", "lblPicName": "👤 Responsible (PIC)", "lblPicPhone": "📞 PIC Phone", "lblChoice1": "🛒 Choice 1 (Store / Vendor 1)", "lblChoice2": "🛒 Choice 2 (Store / Vendor 2)", "copyPhone": "Copy", "callNow": "Call", "noRefPic": "No product/doc URLs or PIC yet — click Edit to add", "noStoreChoices": "No store choices or vendor phones yet — click Edit to add", "lblUpdated": "Last Updated", "badgeSeries": "BIM Keynote · Series Header (-00)", "badgeCustom": "BIM Keynote · Edited in App", "inlineEditBadge": "Edit", "inlineEditHint": "Edit details, 2 store choices & phones right here", "inlineInsertBadge": "+ Insert New", "inlineInsertHint": "Insert next available code in this group (-01 to -99+)", "m1Title": "Add New Material / Keynote", "m1Sub": "Auto-generates next available code (-01 to -99+) · Saves instantly in app", "lblDisc": "Discipline *", "lblSubcat": "Subcategory *", "lblZonePick": "Select Zone *", "lblSeriesGroup": "Series Group (-01-00 – -99-00)", "lblKeynoteCode": "Keynote Code *", "lblNameThReq": "Material Name (Thai / TH) *", "lblNameEn": "Material Name (English / EN)", "lblAutoPrefix": "Auto-prefix", "lblSpec": "Specification / Size / Color", "phNameTh": "Thai material description...", "phNameEn": "e.g. Matte Porcelain Floor Tile 60x60 cm", "phBrand": "e.g. COTTO, SCG", "phModel": "e.g. GP6012", "phUnit": "e.g. sq.m., set", "phSpec": "Standards, dimensions, color, finish...", "phPicName": "PIC Name", "phStoreUrl1": "Store 1 URL (https://...)", "phSalesName1": "Contact / Sales 1", "phSalesPhone1": "Phone 1 (08x-xxx-xxxx)", "phStoreUrl2": "Store 2 URL (https://...)", "phSalesName2": "Contact / Sales 2", "phSalesPhone2": "Phone 2 (08x-xxx-xxxx)", "btnCopyToSheet": "Copy Row & Open Sheet", "m2Title": "Google Sheets Sync", "m2Sub": "Connected to 8 Master Discipline Sheets (GN–ID)", "lblLastSync": "Last Sync:", "m2Desc": "Supports hyphenated codes (AR-FL1-01-01 / GN-RG-01-01) and instant in-popup editing for specs, 2 store choices, and contact phones.", "lblGasUrl": "Write-Back API URL (Optional — for automatic two-way sheet write-back)", "phGasUrl": "https://script.google.com/macros/s/...", "btnSaveUrl": "Save URL", "lblAutoPull": "Auto-pull latest data when opening or returning to the app", "btnPullNow": "Pull Latest Data from Google Sheets Now", "m3Title": "Export Keynote Schedule", "m3ScopeLbl": "Select Export Scope (applies to PDF, CAD, Revit & CSV)", "expAll": "All Items", "expFiltered": "Filtered", "expSelected": "Selected Topics", "expPickHint": "Select disciplines or subcategories:", "btnSelAll": "Select All", "btnClearAll": "Clear All", "expPdfTitle": "1. BIM Keynote PDF Specification Schedule (.pdf)", "expPdfSub": "A4 print-ready layout · Supports selected topics", "expDxfTitle": "2. AutoCAD VANASOM Legend (.dxf)", "expDxfSub": "Layer G-TXT-PLN (ACI 2) · Scale 1:100 (Meters)", "expScrTitle": "3. AutoCAD VANASOM Script (.scr)", "expScrSub": "Creates VANASOM layers & draws keynote table", "expTxtTitle": "4. Revit Keynote File (.txt UTF-8)", "expTxtSub": "Tab-delimited with full Parent-Child hierarchy", "expCsvTitle": "5. Excel / CSV (.csv UTF-8 BOM)", "expCsvSub": "Includes all columns, 2 store choices & contact phones", "expJsonTitle": "6. Portable JSON Data Backup (.json)", "expJsonSub": "Complete backup of items, links & contacts for server migration", "expHtmlTitle": "7. Save Web App (index.html)", "expHtmlSub": "Standalone HTML copy for offline or folder migration", "m6AddTitle": "Add Subcategory (Level 2)", "m6EditTitle": "Edit Subcategory (Level 2)", "m6Sub": "Flexible code/discipline editing — child items migrate automatically without detaching", "m6SuffixLbl": "2-Char Subcat Code *", "lblSubcatNameTh": "Subcategory Name (Thai) *", "lblSubcatNameEn": "Subcategory Name (English)", "m6HasZones": "Enable Location Zones (Zones 1–4)", "m6UsageLbl": "Usage Scope / Description", "m7AddTitle": "Add Series Topic (-00)", "m7EditTitle": "Edit Series Topic (-00)", "m7Sub": "Change group number (01–99) anytime — child items migrate automatically", "m7CtxLbl": "Subcategory / Zone", "m7NumLbl": "Group No. (01–99) *", "m7NameThLbl": "Series Title (Thai) *", "m7NameEnLbl": "Series Title (English)", "m7SpecLbl": "Notes / Specification"}, "th": {"addMaterial": "+ เพิ่มวัสดุ", "refresh": "รีเฟรช", "sync": "ซิงค์", "export": "ส่งออก", "searchPlaceholder": "ค้นหารหัส (เช่น AR-FL1-01-01), ชื่อวัสดุ, สเปก, แบรนด์ หรือเบอร์โทร...", "allSubcats": "ทุกหมวดย่อย", "allZones": "ทุกโซน", "allDiscs": "ทั้งหมด", "zoneOpt1": "โซน 1 ภายในอาคาร", "zoneOpt2": "โซน 2 ห้องน้ำ / พื้นที่เปียก", "zoneOpt3": "โซน 3 ภายนอกตัวอาคาร", "zoneOpt4": "โซน 4 ใต้ดิน / ใต้น้ำ / ในน้ำ", "zoneOpt0": "หมวดทั่วไป (ไม่แยกโซน)", "zoneShort1": "โซน 1: ภายใน", "zoneShort2": "โซน 2: ห้องน้ำ/เปียก", "zoneShort3": "โซน 3: ภายนอก", "zoneShort4": "โซน 4: ใต้ดิน/ใต้น้ำ", "zonesUnit": "โซน", "customEdited": "แก้เอง", "reset": "รีเซ็ต", "clearCustom": "ล้างแก้เอง", "collapse": "พับ", "subcats": "หมวด", "expand": "ขยาย", "viewTree": "ชั้นข้อมูล", "viewTable": "ตาราง", "addSubcat": "+ หมวดย่อย", "addTopic": "+ หัวข้อ", "view": "ดู", "add": "เพิ่ม", "edit": "แก้", "del": "ลบ", "langBtn": "🌐 ภาษาไทย", "emptyTitle": "ไม่พบรายการวัสดุที่ตรงกับเงื่อนไข", "emptySub": "ลองเปลี่ยนคำค้นหา หรือกดรีเซ็ตตัวกรองเพื่อดูข้อมูลทั้งหมด", "emptyBtn": "รีเซ็ตตัวกรองทั้งหมด", "tblCode": "รหัส (แตะคัดลอก)", "tblDesc": "รายการวัสดุ", "tblZone": "โซน", "emptySeriesHint": "ยังไม่มีรายการย่อย — แตะรหัสหมวดเพื่อคัดลอกใช้เบื้องต้น หรือกด เพิ่ม", "authSubtitle": "เข้าใช้งานด้วยอีเมลที่ได้รับสิทธิ์", "authEmailLbl": "อีเมล (Google)", "authSignIn": "เข้าใช้งาน", "authReqBtn": "ส่งคำขอสิทธิ์เข้าใช้งานถึงผู้ดูแลระบบ", "role1": "ระดับ 1 · จัดการเต็ม", "role2": "ระดับ 2 · ดู+เพิ่ม", "role3": "ระดับ 3 · ดูอย่างเดียว", "role4": "ระดับ 4 · เฉพาะสาขา", "copyCode": "คัดลอกรหัส", "copyCodeTh": "รหัส+ไทย", "copyCodeEn": "รหัส+EN", "readOnlyBadge": "สิทธิ์อ่านอย่างเดียว", "editHere": "แก้ไขในหน้านี้", "editSeriesBtn": "แก้ไขหัวข้อย่อย", "insertNext": "+ แทรกรหัสถัดไป", "insertInSeries": "+ เพิ่มวัสดุในหมวดนี้", "delItemBtn": "ลบรายการ", "delSeriesBtn": "ลบหัวข้อย่อย", "sheetBtn": "ชีต ↗", "cancel": "ยกเลิก", "saveNow": "บันทึกทันที", "confirmBtn": "ยืนยัน", "lblBoxNameTh": "ชื่อวัสดุ (ภาษาไทย)", "lblBoxNameEn": "ชื่อวัสดุ (ภาษาอังกฤษ)", "secSpecMat": "รายละเอียดสินค้า & สเปกวัสดุ", "secSpecDoc": "รายละเอียดเอกสาร & ข้อกำหนด", "btnCopySpecMat": "คัดลอกสเปก", "btnCopySpecDoc": "คัดลอกข้อมูล", "lblBrand": "ยี่ห้อ / แบรนด์", "lblModel": "รุ่น / รหัสสินค้า", "lblUnit": "หน่วยนับ", "lblPrice": "ราคาต่อหน่วย", "lblDocType": "ประเภท / หน่วยงาน", "lblDocVer": "เลขที่ / เวอร์ชัน", "lblDocLink": "ลิงก์เอกสาร", "lblDocPic": "ผู้รับผิดชอบ", "openDocLink": "เปิดเอกสารอ้างอิง ↗", "currencyUnit": "บาท", "specPrefixMat": "สเปก / ขนาด / สี: ", "specPrefixDoc": "รายละเอียด / ขอบเขต: ", "boxRefPicTitle": "🔗 สินค้า · เอกสาร · ผู้รับผิดชอบ (PIC)", "boxStore2Title": "🛒 ร้านค้า & เบอร์ผู้ติดต่อ (2 ช้อยส์)", "lblLinkProd": "🏷️ เว็บสินค้า / สเปก", "lblLinkDoc": "📄 เอกสารองค์กร", "lblPicName": "👤 ผู้รับผิดชอบ (PIC)", "lblPicPhone": "📞 เบอร์ผู้รับผิดชอบ", "lblChoice1": "🛒 ช้อยส์ที่ 1 (ร้านค้า 1)", "lblChoice2": "🛒 ช้อยส์ที่ 2 (ร้านค้า 2)", "copyPhone": "ก๊อป", "callNow": "โทร", "noRefPic": "ยังไม่มีลิงก์สินค้า/เอกสาร หรือผู้รับผิดชอบ — กด แก้ไข เพื่อเพิ่ม", "noStoreChoices": "ยังไม่มีช้อยส์ร้านค้า/เบอร์ติดต่อ — กด แก้ไข เพื่อใส่ได้ทั้ง 2 ช้อยส์", "lblUpdated": "อัปเดตข้อมูลล่าสุด", "badgeSeries": "BIM Keynote · รหัสหัวหมวดหลัก (-00)", "badgeCustom": "BIM Keynote · แก้ไขในแอป", "inlineEditBadge": "แก้ไข", "inlineEditHint": "แก้ไขรายละเอียด ลิงก์ 2 ช้อยส์ และเบอร์โทรได้ทันที", "inlineInsertBadge": "+ แทรกรหัสใหม่", "inlineInsertHint": "แทรกรายการต่อท้ายหมวดนี้ทันที (-01 ถึง -99+)", "m1Title": "เพิ่มวัสดุใหม่", "m1Sub": "รันรหัสว่างถัดไปอัตโนมัติ (-01 ถึง -99+) · บันทึกในแอปได้ทันที", "lblDisc": "สาขาหลัก *", "lblSubcat": "หมวดย่อย *", "lblZonePick": "เลือกโซนพื้นที่ *", "lblSeriesGroup": "กลุ่มหมวดหลัก (-01-00 – -99-00)", "lblKeynoteCode": "รหัส Keynote *", "lblNameThReq": "ชื่อวัสดุ (ภาษาไทย) *", "lblNameEn": "คำบรรยายวัสดุ (ภาษาอังกฤษ)", "lblAutoPrefix": "ขึ้นต้นหมวดอัตโนมัติ", "lblSpec": "รายละเอียด / สเปก / ขนาด / สี", "phNameTh": "เช่น พื้นกระเบื้องพอร์ซเลน ผิวด้าน 60x60 ซม.", "phNameEn": "เช่น Matte Porcelain Floor Tile 60x60 cm", "phBrand": "เช่น COTTO, SCG", "phModel": "เช่น GP6012", "phUnit": "เช่น ตร.ม., ชุด", "phSpec": "ระบุมาตรฐาน มอก. / ขนาด / สี...", "phPicName": "ชื่อผู้รับผิดชอบ", "phStoreUrl1": "ลิงก์ร้านค้า 1 (https://...)", "phSalesName1": "ชื่อเซลล์ / ร้าน 1", "phSalesPhone1": "เบอร์ติดต่อ 1", "phStoreUrl2": "ลิงก์ร้านค้า 2 (https://...)", "phSalesName2": "ชื่อเซลล์ / ร้าน 2", "phSalesPhone2": "เบอร์ติดต่อ 2", "btnCopyToSheet": "คัดลอกแถวไปวางในชีต", "m2Title": "ซิงก์ข้อมูลกับ Google Sheets", "m2Sub": "เชื่อมต่อฐานข้อมูลหลักทั้ง 8 สาขา (GN–ID)", "lblLastSync": "ซิงก์ล่าสุด:", "m2Desc": "รองรับรหัสขีดกลาง (AR-FL1-01-01) และแก้ไขข้อมูล ลิงก์ร้านค้า 2 ช้อยส์ พร้อมเบอร์โทรในหน้าป๊อปอัปได้ทันที", "lblGasUrl": "Write-Back API URL (ตัวเลือกเสริมสำหรับซิงก์เขียนกลับชีตอัตโนมัติ)", "phGasUrl": "https://script.google.com/macros/s/...", "btnSaveUrl": "บันทึก URL", "lblAutoPull": "ดึงข้อมูลอัตโนมัติเมื่อเปิดหน้าเว็บและเมื่อสลับกลับมาที่แอป", "btnPullNow": "ดึงข้อมูลล่าสุดจากชีตเดี๋ยวนี้", "m3Title": "ส่งออกไฟล์ฐานข้อมูล Keynote", "m3ScopeLbl": "เลือกขอบเขตข้อมูลที่ต้องการส่งออก", "expAll": "ทั้งหมด", "expFiltered": "ที่กรองอยู่", "expSelected": "เลือกเฉพาะหัวข้อ", "expPickHint": "ติ๊กเลือกสาขาหรือหมวดย่อย:", "btnSelAll": "เลือกทั้งหมด", "btnClearAll": "ล้างทั้งหมด", "expPdfTitle": "1. เอกสาร PDF ตารางสเปก BIM Keynote (.pdf)", "expPdfSub": "จัดหน้า A4 พร้อมพิมพ์ / บันทึกเป็น PDF", "expDxfTitle": "2. ตารางไฟล์ CAD — AutoCAD VANASOM Legend (.dxf)", "expDxfSub": "เลเยอร์ G-TXT-PLN สเกล 1:100 (หน่วยเมตร)", "expScrTitle": "3. ตารางไฟล์ CAD — AutoCAD VANASOM Script (.scr)", "expScrSub": "สร้างเลเยอร์มาตรฐาน VANASOM และวาดตารางอัตโนมัติ", "expTxtTitle": "4. Revit Keynote (.txt UTF-8)", "expTxtSub": "Tab-Delimited พร้อมโครงสร้างลำดับชั้น Parent-Child", "expCsvTitle": "5. Excel / CSV (.csv UTF-8 BOM)", "expCsvSub": "ครบทุกคอลัมน์ รวมถึงลิงก์ร้านค้า 2 ช้อยส์และเบอร์โทร", "expJsonTitle": "6. สำรองฐานข้อมูล JSON (Portable Data Backup)", "expJsonSub": "รวมข้อมูลทุกรายการ ลิงก์ และเบอร์โทร พร้อมย้ายเซิร์ฟเวอร์", "expHtmlTitle": "7. บันทึกหน้าเว็บแอป (index.html)", "expHtmlSub": "เก็บไว้ในโฟลเดอร์หรือย้ายค่าย", "m6AddTitle": "เพิ่มหมวดย่อย (เลเยอร์ 2)", "m6EditTitle": "แก้ไขหมวดย่อย (เลเยอร์ 2)", "m6Sub": "เปลี่ยนรหัสหรือย้ายหมวดได้ รายการลูกจะย้ายตามอัตโนมัติไม่หลุด", "m6SuffixLbl": "รหัสหมวด 2 หลัก *", "lblSubcatNameTh": "ชื่อหมวดย่อย (ภาษาไทย) *", "lblSubcatNameEn": "ชื่อหมวดย่อย (ภาษาอังกฤษ)", "m6HasZones": "แยกโซนพื้นที่ใช้งาน (โซน 1–4)", "m6UsageLbl": "คำอธิบายขอบเขตการใช้งาน", "m7AddTitle": "เพิ่มหัวข้อย่อย (Series -00)", "m7EditTitle": "แก้ไขหัวข้อย่อย (Series -00)", "m7Sub": "เปลี่ยนเลขกลุ่ม (01–99) ได้ รายการวัสดุในกลุ่มจะย้ายตามอัตโนมัติ", "m7CtxLbl": "หมวดย่อย / โซน", "m7NumLbl": "เลขกลุ่ม (01–99) *", "m7NameThLbl": "ชื่อหัวข้อย่อย (ภาษาไทย) *", "m7NameEnLbl": "ชื่อหัวข้อย่อย (ภาษาอังกฤษ)", "m7SpecLbl": "รายละเอียด / หมายเหตุ"}};
 
     function t(key) {
       const mode = (typeof state !== 'undefined' && state.langMode) ? state.langMode : 'bi';
-      return (I18N[mode] && I18N[mode][key]) || I18N.bi[key] || key;
+      return (I18N[mode] && I18N[mode][key]) || (I18N.en && I18N.en[key]) || I18N.bi[key] || key;
     }
 
     function parseUrlList(val) {
@@ -1103,8 +1054,27 @@
       setTxt('viewTableBtn', 'viewTable');
       const si = document.getElementById('searchInput');
       if (si) si.placeholder = t('searchPlaceholder');
-      const zf = document.getElementById('zoneFilter');
-      if (zf && zf.options.length > 0) zf.options[0].textContent = t('allZones');
+
+      if (document.querySelectorAll) {
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const k = el.getAttribute ? el.getAttribute('data-i18n') : el.dataset?.i18n;
+          if (k) el.textContent = t(k);
+        });
+        document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+          const k = el.getAttribute ? el.getAttribute('data-i18n-ph') : el.dataset?.i18nPh;
+          if (k) el.placeholder = t(k);
+        });
+      }
+      if (typeof applyRoleUI === 'function' && typeof AUTH !== 'undefined' && AUTH.role) {
+        applyRoleUI();
+      }
+      // If detailModal is currently open, re-render it in the active language immediately!
+      const dm = document.getElementById('detailModal');
+      if (dm && !dm.classList.contains('hidden') && typeof currentDetailCode === 'string' && currentDetailCode) {
+        const inlineWrap = document.getElementById('detailInlineEditor');
+        const wasEditing = inlineWrap && !inlineWrap.classList.contains('hidden');
+        if (!wasEditing) openDetailModal(currentDetailCode);
+      }
     }
 
     async function loadPortableDataShards() {
@@ -1509,7 +1479,7 @@
       customOnly: false,
       viewMode: 'tree',
       showEn: true,
-      langMode: 'bi',
+      langMode: safeStorageGet(STORAGE_KEY_LANG_MODE) || 'bi',
       expandedDiscs: new Set(),
       expandedSubcats: new Set(),
       expandedZones: new Set(),
@@ -1742,6 +1712,7 @@
       const next = order[(order.indexOf(state.langMode || 'bi') + 1) % order.length];
       state.langMode = next;
       state.showEn = (next !== 'th');
+      safeStorageSet(STORAGE_KEY_LANG_MODE, next);
       applyStaticI18n();
       renderDisciplineTabs();
       populateSubcatFilter();
@@ -1898,12 +1869,13 @@
     }
 
     function getZoneDisplayLabel(subCode, zoneCode) {
+      const lm = state.langMode || 'bi';
       const rt = ROOT_TITLES[formatRootCode(subCode, zoneCode)];
-      if (rt && rt.th) {
-        const parts = rt.th.split(' — ');
-        return zoneCode === '0' ? `โซนทั่วไป (บนดิน) — ${parts[0].trim()}` : parts[0].trim();
-      }
-      return ZONES[zoneCode] ? ZONES[zoneCode].label : `โซน ${zoneCode}`;
+      const thPart = (rt && rt.th) ? rt.th.split(' — ')[0].trim() : (ZONES[zoneCode] ? ZONES[zoneCode].label : `โซน ${zoneCode}`);
+      const enPart = (rt && rt.en) ? rt.en.split(' — ')[0].trim() : (ZONES[zoneCode] ? ZONES[zoneCode].en : `Zone ${zoneCode}`);
+      if (lm === 'en') return enPart;
+      if (lm === 'th') return thPart;
+      return (enPart && enPart !== thPart) ? `${thPart} · ${enPart}` : thPart;
     }
 
     function renderSeriesBlock(discCode, subCode, zoneCode, seriesNum, items, query) {
@@ -1925,7 +1897,7 @@
             <div class="tree-node">
               <span class="tree-dot"></span>
               <div class="px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs text-[#1F1F23] bg-[#AAACB8] border border-[#8E909E] line-2">
-                ${noteHint}ยังไม่มีรายการย่อย — แตะรหัส <span class="font-mono-code font-semibold text-[#18181B]">${escapeHtml(seriesKey)}</span> เพื่อคัดลอกใช้เบื้องต้น${canAdd() ? ' หรือกด "เพิ่ม"' : ''}
+                ${noteHint}${escapeHtml(t('emptySeriesHint'))} (<span class="font-mono-code font-semibold text-[#18181B]">${escapeHtml(seriesKey)}</span>)
               </div>
             </div>
           </div>`;
@@ -2065,7 +2037,7 @@
                         <span class="text-xs sm:text-[13px] font-medium text-[#27272A] line-1">${escapeHtml(getZoneDisplayLabel(sub.code, z))}</span>
                       </div>
                       <div class="flex items-center gap-1.5 shrink-0">
-                        ${canAdd() ? `<button type="button" onclick="event.stopPropagation(); openSeriesModal('add','${escapeAttr(sub.code)}','${escapeAttr(z)}')" title="เพิ่มหัวข้อย่อย (Series -00) ในโซนนี้" class="px-1.5 py-0.5 rounded bg-white hover:bg-[#7C5C42] text-[#3F3F46] hover:text-white border border-[#BEBEC9] text-[10px] font-semibold transition cursor-pointer">+ หัวข้อ</button>` : ''}
+                        ${canAdd() ? `<button type="button" onclick="event.stopPropagation(); openSeriesModal('add','${escapeAttr(sub.code)}','${escapeAttr(z)}')" title="Add Series (-00)" class="px-1.5 py-0.5 rounded bg-white hover:bg-[#7C5C42] text-[#3F3F46] hover:text-white border border-[#BEBEC9] text-[10px] font-semibold transition cursor-pointer">${t('addTopic')}</button>` : ''}
                         <span class="font-mono-code text-[11px] font-medium text-[#52525B]">${zItems.length}</span>
                       </div>
                     </div>
@@ -2096,10 +2068,10 @@
                   ${chevronSvg(isSubOpen)}
                   <span class="font-mono-code text-xs font-bold text-[#18181B] shrink-0">${escapeHtml(sub.code)}</span>
                   <span class="text-xs sm:text-sm font-semibold text-[#18181B] line-1">${escapeHtml((state.langMode === 'en') ? (sub.nameEn || sub.nameTh) : ((state.langMode === 'bi' && sub.nameEn) ? (sub.nameTh + ' · ' + sub.nameEn) : sub.nameTh))}</span>
-                  ${sub.hasZones ? `<span class="hidden md:inline-block shrink-0 text-[10px] px-1.5 py-0.5 rounded bg-white border border-[#E4E4E7] text-[#7C5C42]">${zoneCount} โซน</span>` : ''}
+                  ${sub.hasZones ? `<span class="hidden md:inline-block shrink-0 text-[10px] px-1.5 py-0.5 rounded bg-white border border-[#E4E4E7] text-[#7C5C42]">${zoneCount} ${escapeHtml(t('zonesUnit'))}</span>` : ''}
                 </div>
                 <div class="flex items-center gap-1 shrink-0">
-                  ${(!sub.hasZones && canAdd()) ? `<button type="button" onclick="event.stopPropagation(); openSeriesModal('add','${escapeAttr(sub.code)}','')" title="เพิ่มหัวข้อย่อย (Series -00)" class="px-1.5 py-0.5 rounded bg-white hover:bg-[#7C5C42] text-[#3F3F46] hover:text-white border border-[#C8C8D2] text-[10px] font-semibold transition cursor-pointer">+ หัวข้อ</button>` : ''}
+                  ${(!sub.hasZones && canAdd()) ? `<button type="button" onclick="event.stopPropagation(); openSeriesModal('add','${escapeAttr(sub.code)}','')" title="Add Series (-00)" class="px-1.5 py-0.5 rounded bg-white hover:bg-[#7C5C42] text-[#3F3F46] hover:text-white border border-[#C8C8D2] text-[10px] font-semibold transition cursor-pointer">${t('addTopic')}</button>` : ''}
                   ${canEdit() ? `<button type="button" onclick="event.stopPropagation(); moveSubcatOrder('${escapeAttr(sub.code)}', -1)" title="เลื่อนหมวดขึ้น" class="px-1 py-0.5 rounded bg-white hover:bg-[#18181B] text-[#52525B] hover:text-white border border-[#C8C8D2] text-[10px] transition cursor-pointer">↑</button><button type="button" onclick="event.stopPropagation(); moveSubcatOrder('${escapeAttr(sub.code)}', 1)" title="เลื่อนหมวดลง" class="px-1 py-0.5 rounded bg-white hover:bg-[#18181B] text-[#52525B] hover:text-white border border-[#C8C8D2] text-[10px] transition cursor-pointer">↓</button><button type="button" onclick="event.stopPropagation(); openSubcatModal('edit','${escapeAttr(d.code)}','${escapeAttr(sub.code)}')" title="แก้ไขหัวข้อเลเยอร์ 2" class="px-1.5 py-0.5 rounded bg-white hover:bg-[#18181B] text-[#52525B] hover:text-white border border-[#C8C8D2] text-[10px] font-medium transition cursor-pointer">${t('edit')}</button><button type="button" onclick="event.stopPropagation(); confirmDeleteSubcat('${escapeAttr(sub.code)}')" title="ลบหัวข้อเลเยอร์ 2" class="px-1.5 py-0.5 rounded bg-white hover:bg-red-600 text-[#71717A] hover:text-white border border-[#C8C8D2] text-[10px] font-medium transition cursor-pointer">${t('del')}</button>` : ''}
                   <span class="font-mono-code text-xs font-medium text-[#52525B] ml-1">${sItems.length}</span>
                 </div>
@@ -2118,7 +2090,7 @@
               ${state.langMode === 'bi' ? `<span class="hidden sm:inline text-xs sm:text-sm font-medium text-[#3F3F46] truncate">· ${escapeHtml(d.nameEn)}</span>` : ''}
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              ${canAdd() ? `<button type="button" onclick="event.stopPropagation(); openSubcatModal('add','${d.code}')" title="เพิ่มหัวข้อเลเยอร์ที่ 2 ในสาขา ${d.code} (หัวข้อหลักล็อกไว้)" class="px-2 py-0.5 rounded-md bg-white hover:bg-[#7C5C42] text-[#3F3F46] hover:text-white border border-[#D4D4DC] text-[10.5px] font-semibold transition cursor-pointer">+ หมวดย่อย</button>` : ''}
+              ${canAdd() ? `<button type="button" onclick="event.stopPropagation(); openSubcatModal('add','${d.code}')" title="Add Subcategory (${d.code})" class="px-2 py-0.5 rounded-md bg-white hover:bg-[#7C5C42] text-[#3F3F46] hover:text-white border border-[#D4D4DC] text-[10.5px] font-semibold transition cursor-pointer">${t('addSubcat')}</button>` : ''}
               <span class="font-mono-code text-xs font-semibold px-2 py-0.5 rounded-full bg-white border border-[#D4D4DC] text-[#18181B]">${dItems.length}</span>
             </div>
           </div>
@@ -2140,24 +2112,26 @@
           .filter(Boolean);
         displayList = extraVirtual.concat(items);
       }
+      const lm = state.langMode || 'bi';
       const rows = displayList.map(it => {
         const codeEsc = escapeAttr(it.code);
-        const zoneText = it.zone && it.zone !== '0' ? (ZONES[it.zone] ? ZONES[it.zone].short : `โซน ${it.zone}`) : '-';
-        const hasEn = Boolean(state.showEn && it.nameEn);
-        const descEn = hasEn
-          ? `<div class="text-[11px] sm:text-xs font-medium text-[#52525B] leading-snug line-1" title="${escapeAttr(it.nameEn)}">${highlightText(it.nameEn, query)}</div>`
-          : '';
-        const thClamp = hasEn ? 'line-1 mt-0.5' : 'line-2';
-        const descTh = `<div class="text-xs sm:text-[13.5px] font-semibold text-[#18181B] leading-snug ${thClamp}" title="${escapeAttr(it.nameTh)}">${highlightText(it.nameTh, query)}</div>`;
+        const zObj = it.zone && it.zone !== '0' ? ZONES[it.zone] : null;
+        const zoneText = zObj ? (lm === 'en' ? zObj.en : (lm === 'bi' ? `${zObj.short} / ${zObj.en}` : zObj.short)) : '-';
+        let titleHtml = '';
+        if (lm === 'en') {
+          titleHtml = `<div class="text-xs sm:text-[13px] font-semibold text-[#111111] line-1">${highlightText(it.nameEn || it.nameTh, query)}</div>`;
+        } else if (lm === 'th') {
+          titleHtml = `<div class="text-xs sm:text-[13px] font-semibold text-[#111111] line-1">${highlightText(it.nameTh, query)}</div>`;
+        } else {
+          titleHtml = `<div class="text-xs sm:text-[13px] font-semibold text-[#111111] line-1">${highlightText(it.nameTh, query)}</div>`
+            + (it.nameEn ? `<div class="text-xs sm:text-[13px] font-semibold text-[#27272A] line-1">${highlightText(it.nameEn, query)}</div>` : '');
+        }
         return `<tr onclick="openDetailModal('${codeEsc}')" class="bg-[#AAACB8]/65 hover:bg-[#AAACB8] border-t border-[#9496A4] transition cursor-pointer">
           <td class="px-3 py-2 whitespace-nowrap align-top">
-            <button type="button" onclick="event.stopPropagation(); copyKeynoteLine('${codeEsc}')" title="แตะเพื่อคัดลอกรหัส ${codeEsc}" class="font-mono-code text-xs font-semibold px-2 py-0.5 rounded-md bg-white hover:bg-[#18181B] border border-[#C4C4CE] text-[#18181B] hover:text-white transition cursor-pointer">${highlightText(it.code, query)}</button>
+            <button type="button" onclick="event.stopPropagation(); copyKeynoteLine('${codeEsc}')" title="Copy ${codeEsc}" class="font-mono-code text-xs font-semibold px-2 py-0.5 rounded-md bg-white hover:bg-[#18181B] border border-[#C4C4CE] text-[#18181B] hover:text-white transition cursor-pointer">${highlightText(it.code, query)}</button>
           </td>
-          <td class="px-3 py-2">
-            ${descEn}
-            ${descTh}
-          </td>
-          <td class="px-3 py-2 text-xs text-[#52525B] whitespace-nowrap hidden md:table-cell align-top">${escapeHtml(zoneText)}</td>
+          <td class="px-3 py-2">${titleHtml}</td>
+          <td class="px-3 py-2 text-xs text-[#27272A] whitespace-nowrap hidden md:table-cell align-top">${escapeHtml(zoneText)}</td>
         </tr>`;
       }).join('');
 
@@ -2166,9 +2140,9 @@
           <table class="w-full text-left border-collapse">
             <thead>
               <tr class="bg-[#E2E2E8] text-[11px] font-semibold text-[#27272A] uppercase tracking-wider">
-                <th class="px-3 py-2.5 w-32">รหัส (แตะคัดลอก)</th>
-                <th class="px-3 py-2.5">ชื่อวัสดุ (English / ภาษาไทย)</th>
-                <th class="px-3 py-2.5 hidden md:table-cell w-28">โซน</th>
+                <th class="px-3 py-2.5 w-32">${escapeHtml(t('tblCode'))}</th>
+                <th class="px-3 py-2.5">${escapeHtml(t('tblDesc'))}</th>
+                <th class="px-3 py-2.5 hidden md:table-cell w-36">${escapeHtml(t('tblZone'))}</th>
               </tr>
             </thead>
             <tbody>${rows}</tbody>
@@ -2217,27 +2191,36 @@
     let currentDetailCode = '';
 
     function formatThaiDateTime(isoStr, isCustom) {
-      if (!isoStr) return isCustom ? 'บันทึกในแอปเมื่อสักครู่' : 'ซิงก์ล่าสุดจาก Google Sheets (BIM Keynote)';
+      const lm = state.langMode || 'bi';
+      if (!isoStr) {
+        if (lm === 'en') return isCustom ? 'Saved in App just now' : 'Synced from Google Sheets (BIM Keynote)';
+        return isCustom ? 'บันทึกในแอปเมื่อสักครู่' : 'ซิงก์จาก Google Sheets (BIM Keynote)';
+      }
       const dt = new Date(isoStr);
       if (isNaN(dt.getTime())) return String(isoStr);
-      const formatted = dt.toLocaleString('th-TH', {
-        day: 'numeric',
-        month: 'short',
-        year: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit'
-      });
+      if (lm === 'en') {
+        const fmtEn = dt.toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+        return isCustom ? `${fmtEn} (Saved in App)` : `${fmtEn} (BIM Keynote)`;
+      }
+      const formatted = dt.toLocaleString('th-TH', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
       return isCustom ? `${formatted} น. (บันทึกในแอป)` : `${formatted} น. (BIM Keynote)`;
     }
 
     function buildUsageDescription(item) {
+      const lm = state.langMode || 'bi';
       const sub = SUBCAT_MAP[item.subcat];
       const sKey = formatSeriesCode(item.subcat, item.zone, item.series);
       const seriesInfo = SERIES_TITLES[sKey];
       const parts = [];
+      if (lm === 'en') {
+        if (sub && sub.nameEn) parts.push(`${item.subcat}: ${sub.nameEn}`);
+        if (item.zone && item.zone !== '0' && ZONES[item.zone]) parts.push(ZONES[item.zone].en);
+        if (seriesInfo) parts.push(`Series ${sKey} (${seriesInfo.en || seriesInfo.th})`);
+        return parts.join(' • ');
+      }
       if (sub && sub.usage) parts.push(sub.usage);
       if (item.zone && item.zone !== '0' && ZONES[item.zone]) parts.push(ZONES[item.zone].usage);
-      if (seriesInfo) parts.push(`หมวดหลัก ${sKey} (${seriesInfo.th})`);
+      if (seriesInfo) parts.push(lm === 'bi' && seriesInfo.en ? `Series ${sKey} (${seriesInfo.th} / ${seriesInfo.en})` : `หมวดหลัก ${sKey} (${seriesInfo.th})`);
       return parts.join(' • ');
     }
 
@@ -2263,8 +2246,8 @@
         }
         document.getElementById('inlineEditorAction').value = 'edit';
         document.getElementById('inlineOriginalCode').value = baseItem.code;
-        document.getElementById('inlineEditorModeBadge').textContent = `แก้ไข ${baseItem.code}`;
-        document.getElementById('inlineEditorHint').textContent = 'แก้ไขรายละเอียดแล้วกดบันทึกทันทีโดยไม่ต้องเปิดชีต';
+        document.getElementById('inlineEditorModeBadge').textContent = `${t('inlineEditBadge')} ${baseItem.code}`;
+        document.getElementById('inlineEditorHint').textContent = t('inlineEditHint');
         document.getElementById('inlineCode').value = baseItem.code;
         document.getElementById('inlineNameTh').value = baseItem.nameTh || '';
         document.getElementById('inlineNameEn').value = baseItem.nameEn || '';
@@ -2292,8 +2275,8 @@
         const cfg = getSmartPrefixConfig(baseItem.subcat, baseItem.series, baseItem.zone);
         document.getElementById('inlineEditorAction').value = 'insert';
         document.getElementById('inlineOriginalCode').value = '';
-        document.getElementById('inlineEditorModeBadge').textContent = `+ แทรกรหัสใหม่ (${nextCode})`;
-        document.getElementById('inlineEditorHint').textContent = 'แทรกรายการต่อท้ายหมวดนี้ทันที (รองรับเกิน .20 เป็น .21–.99+ อัตโนมัติ)';
+        document.getElementById('inlineEditorModeBadge').textContent = `${t('inlineInsertBadge')} (${nextCode})`;
+        document.getElementById('inlineEditorHint').textContent = t('inlineInsertHint');
         document.getElementById('inlineCode').value = nextCode;
         document.getElementById('inlineNameTh').value = cfg.th || '';
         document.getElementById('inlineNameEn').value = cfg.en || '';
@@ -2458,47 +2441,52 @@
       currentDetailCode = item.code;
       closeInlineEditor();
 
+      const lm = state.langMode || 'bi';
+      const pickLang = (thVal, enVal) => lm === 'en' ? (enVal || thVal || '') : (lm === 'th' ? (thVal || enVal || '') : (thVal && enVal && thVal !== enVal ? `${thVal} · ${enVal}` : (thVal || enVal || '')));
+
       const disc = DISC_MAP[item.disc];
       const sub = SUBCAT_MAP[item.subcat];
       const seriesKey = formatSeriesCode(item.subcat, item.zone, item.series);
       const seriesInfo = SERIES_TITLES[seriesKey];
 
       const crumbs = [
-        `${item.disc} ${disc ? disc.nameTh : ''}`,
-        `${item.subcat} ${sub ? sub.nameTh : ''}`
+        `${item.disc} ${disc ? pickLang(disc.nameTh, disc.nameEn) : ''}`,
+        `${item.subcat} ${sub ? pickLang(sub.nameTh, sub.nameEn) : ''}`
       ];
-      if (sub && sub.hasZones && ZONES[item.zone]) crumbs.push(ZONES[item.zone].short);
-      if (!item.isSeriesCode) {
-        crumbs.push(`${seriesKey} ${seriesInfo ? seriesInfo.th : ''}`);
+      if (sub && sub.hasZones && ZONES[item.zone]) {
+        crumbs.push(pickLang(ZONES[item.zone].short, ZONES[item.zone].en));
+      }
+      if (!item.isSeriesCode && seriesInfo) {
+        crumbs.push(`${seriesKey} ${pickLang(seriesInfo.th, seriesInfo.en)}`);
       }
       document.getElementById('detailBreadcrumb').innerHTML = crumbs.map(escapeHtml).join(' <span class="text-[#A1A1AA]">/</span> ');
 
       document.getElementById('detailCode').textContent = item.code;
       const badge = document.getElementById('detailStatusBadge');
       if (item.isSeriesCode) {
-        badge.textContent = 'BIM Keynote · รหัสหัวหมวดหลัก (-00)';
-        badge.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white text-[#7C5C42] border border-[#D4C5B6]';
+        badge.textContent = t('badgeSeries');
+        badge.className = 'text-[10.5px] font-semibold px-2 py-0.5 rounded-full bg-white text-[#7C5C42] border border-[#D4C5B6]';
       } else if (item.isCustom) {
-        badge.textContent = 'BIM Keynote · บันทึก/แก้ไขในแอป';
-        badge.className = 'text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-[#FAF7F4] text-[#7C5C42] border border-[#DFD6CC]';
+        badge.textContent = t('badgeCustom');
+        badge.className = 'text-[10.5px] font-medium px-2 py-0.5 rounded-full bg-[#FAF7F4] text-[#7C5C42] border border-[#DFD6CC]';
       } else {
         badge.textContent = 'BIM Keynote';
-        badge.className = 'text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-white text-[#3F3F46] border border-[#D4D4D8]';
+        badge.className = 'text-[10.5px] font-medium px-2 py-0.5 rounded-full bg-white text-[#3F3F46] border border-[#D4D4D8]';
       }
 
-      document.getElementById('detailNameTh').textContent = item.nameTh;
+      document.getElementById('detailNameTh').textContent = item.nameTh || '-';
       document.getElementById('detailNameEn').textContent = item.nameEn || '-';
 
       const isDocSchema = item.disc === 'GN';
       const secTitleEl = document.getElementById('detailSectionTitle');
       const copySpecBtnEl = document.getElementById('detailCopySpecBtn');
-      if (secTitleEl) secTitleEl.textContent = isDocSchema ? 'รายละเอียดเอกสาร & ขอบเขตข้อกำหนด' : 'รายละเอียดสินค้า & สเปกวัสดุ';
-      if (copySpecBtnEl) copySpecBtnEl.textContent = isDocSchema ? 'คัดลอกข้อมูลเอกสาร' : 'คัดลอกสเปกสินค้า';
+      if (secTitleEl) secTitleEl.textContent = isDocSchema ? t('secSpecDoc') : t('secSpecMat');
+      if (copySpecBtnEl) copySpecBtnEl.textContent = isDocSchema ? t('btnCopySpecDoc') : t('btnCopySpecMat');
 
       document.getElementById('detailUsageText').textContent = buildUsageDescription(item);
       const specEl = document.getElementById('detailSpecNote');
       if (item.spec && item.spec.trim()) {
-        const specPrefix = item.isSeriesCode ? '' : (isDocSchema ? 'รายละเอียด / ขอบเขต: ' : 'สเปก / ขนาด / สี: ');
+        const specPrefix = item.isSeriesCode ? '' : (isDocSchema ? t('specPrefixDoc') : t('specPrefixMat'));
         specEl.textContent = `${specPrefix}${item.spec}`;
         specEl.classList.remove('hidden');
       } else {
@@ -2514,10 +2502,10 @@
         const lblModel = document.getElementById('detailLabelModel');
         const lblUnit = document.getElementById('detailLabelUnit');
         const lblPrice = document.getElementById('detailLabelPrice');
-        if (lblBrand) lblBrand.textContent = isDocSchema ? 'ประเภทเอกสาร / หน่วยงาน' : 'ยี่ห้อ / แบรนด์';
-        if (lblModel) lblModel.textContent = isDocSchema ? 'เลขที่เอกสาร / เวอร์ชัน' : 'รุ่น / รหัสสินค้า';
-        if (lblUnit) lblUnit.textContent = (isDocSchema || /^https?:\/\//i.test(item.unit || '')) ? 'ลิงก์เอกสาร / คลังความรู้' : 'หน่วยนับ';
-        if (lblPrice) lblPrice.textContent = isDocSchema ? 'ผู้รับผิดชอบ / หมายเหตุ' : 'ราคาต่อหน่วย';
+        if (lblBrand) lblBrand.textContent = isDocSchema ? t('lblDocType') : t('lblBrand');
+        if (lblModel) lblModel.textContent = isDocSchema ? t('lblDocVer') : t('lblModel');
+        if (lblUnit) lblUnit.textContent = (isDocSchema || /^https?:\/\//i.test(item.unit || '')) ? t('lblDocLink') : t('lblUnit');
+        if (lblPrice) lblPrice.textContent = isDocSchema ? t('lblDocPic') : t('lblPrice');
 
         document.getElementById('detailBrand').textContent = item.brand || '-';
         document.getElementById('detailModel').textContent = item.model || '-';
@@ -2525,7 +2513,7 @@
         const unitEl = document.getElementById('detailUnit');
         const unitVal = String(item.unit || '').trim();
         if (/^https?:\/\//i.test(unitVal)) {
-          unitEl.innerHTML = `<a href="${escapeAttr(unitVal)}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-xs font-semibold text-[#7C5C42] hover:text-[#5C4330] underline">เปิดเอกสารอ้างอิง ↗</a>`;
+          unitEl.innerHTML = `<a href="${escapeAttr(unitVal)}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-xs font-semibold text-[#7C5C42] hover:text-[#5C4330] underline">${escapeHtml(t('openDocLink'))}</a>`;
         } else {
           unitEl.textContent = unitVal || '-';
         }
@@ -2535,12 +2523,13 @@
         if (!priceVal) {
           priceEl.textContent = '-';
         } else if (!isDocSchema && /^[\d,]+(\.\d+)?$/.test(priceVal)) {
-          priceEl.textContent = `${priceVal} บาท`;
+          priceEl.textContent = `${priceVal} ${t('currencyUnit')}`;
         } else {
           priceEl.textContent = priceVal;
         }
       }
-      // Render Reference Links & 2 Store Choices with Contacts (PIC + Choice 1 + Choice 2)
+
+      // Render Reference Links & 2 Store Choices with Contacts in active language
       const linksRow = document.getElementById('detailLinksContactsRow');
       const linksEl = document.getElementById('detailLinksContainer');
       const contactsEl = document.getElementById('detailContactsContainer');
@@ -2554,36 +2543,35 @@
             if (!phones.length) return '';
             return phones.map(ph => {
               const cleanTel = ph.replace(/[^\d+]/g, '');
+              const copiedMsg = lm === 'en' ? `Copied ${ph}` : `คัดลอกเบอร์ ${ph} แล้ว`;
               return `<span class="inline-flex items-center gap-1 mt-0.5">
                 <span class="font-mono-code text-[11px] font-bold text-[#7C5C42]">${escapeHtml(ph)}</span>
-                <button type="button" onclick="copyTextToClipboard('${escapeAttr(ph)}','คัดลอกเบอร์ ${escapeAttr(ph)} แล้ว')" class="px-1.5 py-0.5 rounded bg-white hover:bg-[#18181B] text-[#18181B] hover:text-white border border-[#D4D4D8] text-[10px] font-medium transition cursor-pointer">ก๊อป</button>
-                ${cleanTel ? `<a href="tel:${escapeAttr(cleanTel)}" class="px-1.5 py-0.5 rounded bg-[#7C5C42] hover:bg-[#5C4330] text-white text-[10px] font-semibold transition">โทร</a>` : ''}
+                <button type="button" onclick="copyTextToClipboard('${escapeAttr(ph)}','${escapeAttr(copiedMsg)}')" class="px-1.5 py-0.5 rounded bg-white hover:bg-[#18181B] text-[#18181B] hover:text-white border border-[#D4D4D8] text-[10px] font-medium transition cursor-pointer">${escapeHtml(t('copyPhone'))}</button>
+                ${cleanTel ? `<a href="tel:${escapeAttr(cleanTel)}" class="px-1.5 py-0.5 rounded bg-[#7C5C42] hover:bg-[#5C4330] text-white text-[10px] font-semibold transition">${escapeHtml(t('callNow'))}</a>` : ''}
               </span>`;
             }).join(' ');
           };
 
-          // Left box: Product / Org Doc URLs + PIC Contact
           const refGroups = [
-            { label: '🏷️ เว็บสินค้า / Product', urls: item.linksProduct || [] },
-            { label: '📄 เอกสารองค์กร / Org Doc', urls: item.linksOrgDoc || [] }
+            { label: t('lblLinkProd'), urls: item.linksProduct || [] },
+            { label: t('lblLinkDoc'), urls: item.linksOrgDoc || [] }
           ];
           const refParts = refGroups.map(g => {
             if (!g.urls.length) return '';
             const chips = g.urls.map(u => `<a href="${escapeAttr(formatUrlHref(u))}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#FAF7F4] hover:bg-[#7C5C42] text-[#5C4330] hover:text-white border border-[#DFD6CC] text-[11px] font-medium transition">${escapeHtml(shortUrlLabel(u))} ↗</a>`).join(' ');
-            return `<div><div class="text-[10px] text-[#71717A] mb-0.5">${g.label}</div><div class="flex flex-wrap gap-1">${chips}</div></div>`;
+            return `<div><div class="text-[10px] text-[#71717A] mb-0.5">${escapeHtml(g.label)}</div><div class="flex flex-wrap gap-1">${chips}</div></div>`;
           }).filter(Boolean);
 
           if (item.picName || item.picPhone) {
             refParts.push(`<div class="rounded-md bg-[#FAFAFB] border border-[#E4E4E7] px-2 py-1.5">
-              <div class="text-[10px] text-[#71717A]">👤 ผู้รับผิดชอบ / PIC: <strong class="text-[#18181B]">${escapeHtml(item.picName || '-')}</strong></div>
+              <div class="text-[10px] text-[#71717A]">${escapeHtml(t('lblPicName'))}: <strong class="text-[#18181B]">${escapeHtml(item.picName || '-')}</strong></div>
               <div class="flex flex-wrap gap-1">${renderPhoneBtns(item.picPhone)}</div>
             </div>`);
           }
           linksEl.innerHTML = refParts.length
             ? refParts.join('')
-            : `<div class="text-[11px] text-[#A1A1AA] py-1">ยังไม่มีลิงก์สินค้า/เอกสาร หรือผู้รับผิดชอบ — กด "แก้ไข / Edit" เพื่อเพิ่ม</div>`;
+            : `<div class="text-[11px] text-[#A1A1AA] py-1">${escapeHtml(t('noRefPic'))}</div>`;
 
-          // Right box: 2 Store Choices (each with Store URL + Contact Name + Phone Copy/Call)
           const st1Url = item.linkStore1 || (item.linksStore && item.linksStore[0]) || '';
           const st2Url = item.linkStore2 || (item.linksStore && item.linksStore[1]) || '';
           const s1Name = item.salesName1 || item.salesName || '';
@@ -2593,9 +2581,10 @@
 
           const buildChoiceCard = (num, url, cname, cphone) => {
             if (!url && !cname && !cphone) return '';
+            const cTitle = num === 1 ? t('lblChoice1') : t('lblChoice2');
             return `<div class="rounded-md bg-[#FAFAFB] border border-[#E4E4E7] px-2 py-1.5 space-y-1">
               <div class="flex items-center justify-between gap-1.5">
-                <span class="text-[10px] font-bold text-[#18181B]">🛒 ช้อยส์ ${num}${cname ? ' · ' + escapeHtml(cname) : ''}</span>
+                <span class="text-[10px] font-bold text-[#18181B]">${escapeHtml(cTitle)}${cname ? ' · ' + escapeHtml(cname) : ''}</span>
                 ${url ? `<a href="${escapeAttr(formatUrlHref(url))}" target="_blank" rel="noopener" class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-[#FAF7F4] hover:bg-[#7C5C42] text-[#5C4330] hover:text-white border border-[#DFD6CC] text-[10px] font-semibold transition">${escapeHtml(shortUrlLabel(url))} ↗</a>` : ''}
               </div>
               ${cphone ? `<div class="flex flex-wrap gap-1">${renderPhoneBtns(cphone)}</div>` : ''}
@@ -2607,7 +2596,7 @@
           ].filter(Boolean);
           contactsEl.innerHTML = choiceCards.length
             ? choiceCards.join('')
-            : `<div class="text-[11px] text-[#A1A1AA] py-1">ยังไม่มีช้อยส์ร้านค้า/เบอร์เซลล์ — กด "แก้ไข / Edit" เพื่อใส่ได้ทั้ง 2 ช้อยส์</div>`;
+            : `<div class="text-[11px] text-[#A1A1AA] py-1">${escapeHtml(t('noStoreChoices'))}</div>`;
         }
       }
       document.getElementById('detailUpdatedAt').textContent = formatThaiDateTime(item.updatedAt, item.isCustom);
@@ -2616,6 +2605,9 @@
       document.getElementById('detailCopyCodeBtn').onclick = () => copyItemCode(item.code);
       document.getElementById('detailCopyCodeThBtn').onclick = () => copyItemCodeTh(item.code);
       document.getElementById('detailCopyCodeEnBtn').onclick = () => copyItemCodeEn(item.code);
+      document.getElementById('detailCopyCodeBtn').textContent = t('copyCode');
+      document.getElementById('detailCopyCodeThBtn').textContent = t('copyCodeTh');
+      document.getElementById('detailCopyCodeEnBtn').textContent = t('copyCodeEn');
 
       const editBtn = document.getElementById('detailEditBtn');
       const insertBtn = document.getElementById('detailInsertNextBtn');
@@ -2623,6 +2615,8 @@
       const sheetLink = document.getElementById('detailOpenSheetLink');
       const roBadge = document.getElementById('detailReadOnlyBadge');
       const actionsWrap = document.getElementById('detailCustomActions');
+      if (roBadge) roBadge.textContent = t('readOnlyBadge');
+      if (sheetLink) sheetLink.textContent = t('sheetBtn');
 
       const activeSheets = getActiveSheetRegistry();
       const sheetInfo = activeSheets[item.disc] || DIRECT_SHEETS_PRIMARY[item.disc];
@@ -2646,7 +2640,7 @@
 
         if (canAdd()) {
           insertBtn.classList.remove('hidden');
-          insertBtn.textContent = item.isSeriesCode ? '+ แทรกวัสดุในหมวดนี้' : '+ แทรกรหัสถัดไป';
+          insertBtn.textContent = item.isSeriesCode ? t('insertInSeries') : t('insertNext');
           insertBtn.onclick = () => openInlineEditor('insert', item);
         } else {
           insertBtn.classList.add('hidden');
@@ -2654,21 +2648,21 @@
 
         if (!item.isSeriesCode && canEdit()) {
           editBtn.classList.remove('hidden');
-          editBtn.textContent = 'แก้ไขในหน้านี้';
+          editBtn.textContent = t('editHere');
           editBtn.onclick = () => openInlineEditor('edit', item);
 
           delBtn.classList.remove('hidden');
-          delBtn.textContent = 'ลบรายการนี้';
+          delBtn.textContent = t('delItemBtn');
           delBtn.onclick = () => confirmDeleteItem(item.code);
 
           if (sheetLink) sheetLink.classList.remove('hidden');
         } else if (item.isSeriesCode && canEdit()) {
           editBtn.classList.remove('hidden');
-          editBtn.textContent = 'แก้ไขหัวข้อย่อย';
+          editBtn.textContent = t('editSeriesBtn');
           editBtn.onclick = () => { closeDetailModal(); openSeriesModal('edit', item.subcat, item.zone, item.code); };
 
           delBtn.classList.remove('hidden');
-          delBtn.textContent = 'ลบหัวข้อย่อย';
+          delBtn.textContent = t('delSeriesBtn');
           delBtn.onclick = () => confirmDeleteSeries(item.code);
 
           if (sheetLink) sheetLink.classList.remove('hidden');
@@ -2869,8 +2863,8 @@
         lastSmartUnit = cfg.unit;
       }
 
-      if (badgeEl && cfg.th) {
-        badgeEl.textContent = `คำนำหน้าหมวด: "${cfg.th.trim()}"`;
+      if (badgeEl && (cfg.th || cfg.en)) {
+        badgeEl.textContent = state.langMode === 'en' ? `Auto-prefix: "${(cfg.en || cfg.th).trim()}"` : `คำนำหน้า: "${cfg.th.trim()}"`;
       }
     }
 
@@ -2887,14 +2881,14 @@
     function populateFormDisciplines(selectedDisc) {
       const sel = document.getElementById('formDiscipline');
       const avail = DISCIPLINES.filter(d => canView(d.code));
-      sel.innerHTML = avail.map(d => `<option value="${d.code}">${d.code} — ${escapeHtml(d.nameTh)}</option>`).join('');
+      sel.innerHTML = avail.map(d => `<option value="${d.code}">${d.code} — ${escapeHtml(state.langMode === 'en' ? d.nameEn : (state.langMode === 'bi' ? d.nameTh + ' / ' + d.nameEn : d.nameTh))}</option>`).join('');
       sel.value = selectedDisc && avail.some(d => d.code === selectedDisc) ? selectedDisc : (avail[0]?.code || 'AR');
     }
 
     function populateFormSubcats(discCode, selectedSubcat) {
       const sel = document.getElementById('formSubcat');
       const list = getActiveSubcats(discCode);
-      sel.innerHTML = list.map(s => `<option value="${s.code}">${s.code} — ${escapeHtml(s.nameTh)}</option>`).join('');
+      sel.innerHTML = list.map(s => `<option value="${s.code}">${s.code} — ${escapeHtml(state.langMode === 'en' ? (s.nameEn || s.nameTh) : (state.langMode === 'bi' && s.nameEn ? s.nameTh + ' / ' + s.nameEn : s.nameTh))}</option>`).join('');
       sel.value = selectedSubcat && list.some(s => s.code === selectedSubcat) ? selectedSubcat : (list[0]?.code || '');
     }
 
@@ -2912,12 +2906,13 @@
       const targetZ = zones.includes(String(preferredZone)) ? String(preferredZone) : zones[0];
       grid.className = zones.length >= 4 ? 'grid grid-cols-2 sm:grid-cols-4 gap-2' : (zones.length === 3 ? 'grid grid-cols-3 gap-2' : 'grid grid-cols-2 gap-2');
       grid.innerHTML = zones.map(z => {
-        const zInfo = ZONES[z] || { short: `โซน ${z}` };
+        const zInfo = ZONES[z] || { short: `โซน ${z}`, en: `Zone ${z}` };
+        const zLbl = state.langMode === 'en' ? (zInfo.en || `Zone ${z}`) : (state.langMode === 'bi' ? `${zInfo.short} / ${zInfo.en || 'Zone ' + z}` : zInfo.short);
         const checked = z === targetZ ? 'checked' : '';
         return `<label class="cursor-pointer">
           <input type="radio" name="formZone" value="${z}" onchange="onFormZoneChange()" class="peer sr-only" ${checked}>
           <div class="text-center py-1.5 px-2 rounded-md border border-[#D4D4D8] bg-white text-xs font-medium text-[#18181B] peer-checked:bg-[#18181B] peer-checked:text-white peer-checked:border-[#18181B] transition truncate">
-            ${escapeHtml(zInfo.short)}
+            ${escapeHtml(zLbl)}
           </div>
         </label>`;
       }).join('');
@@ -2940,7 +2935,7 @@
         const sKey = formatSeriesCode(sub.code, z, s);
         const info = SERIES_TITLES[sKey];
         if (info || sheetActiveSeries.has(sKey)) {
-          opts.push(`<option value="${s}">-${pad2(s)}-00 — ${escapeHtml(info ? info.th : 'หมวดหลัก ' + pad2(s))}</option>`);
+          opts.push(`<option value="${s}">-${pad2(s)}-00 — ${escapeHtml(info ? (state.langMode === 'en' ? (info.en || info.th) : (state.langMode === 'bi' && info.en ? info.th + ' / ' + info.en : info.th)) : ('Group ' + pad2(s)))}</option>`);
         }
       }
       if (opts.length === 0) {
@@ -2990,8 +2985,8 @@
 
     function openAddModal(preDisc, preSubcat, preZone, preSeries) {
       if (!canAdd()) { showToast('สิทธิ์ของคุณเป็นแบบอ่านอย่างเดียว ไม่สามารถเพิ่มวัสดุได้', 'error'); return; }
-      document.getElementById('itemModalTitle').textContent = 'เพิ่มวัสดุใหม่';
-      document.getElementById('itemFormSubmitBtn').textContent = 'บันทึกในแอปทันที';
+      document.getElementById('itemModalTitle').textContent = t('m1Title');
+      document.getElementById('itemFormSubmitBtn').textContent = t('saveNow');
       document.getElementById('itemFormOpenSheetBtn').classList.toggle('hidden', !canEdit());
       document.getElementById('editOriginalCode').value = '';
       lastSmartPrefixTh = '';
@@ -3311,7 +3306,9 @@
         gate.classList.add('hidden');
         badge.classList.remove('hidden');
         badge.classList.add('sm:inline-flex');
-        badgeText.textContent = `${AUTH.name || AUTH.email} · ${ROLE_LABELS[AUTH.role]}`;
+        const roleKey = 'role' + AUTH.role;
+        const dispName = (state.langMode === 'en' && AUTH.email === ADMIN_EMAIL) ? 'Ek (Admin)' : (AUTH.name || AUTH.email);
+        badgeText.textContent = `${dispName} · ${t(roleKey)}`;
         addBtn.classList.toggle('hidden', !canAdd());
       } else {
         gate.classList.remove('hidden');
@@ -3718,35 +3715,37 @@
         }
       } catch (e) {}
 
+      const isEn = (typeof state !== 'undefined' && state.langMode === 'en');
       const headerLinks = `
         <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#E4E4E7]">
-          <span class="font-semibold text-[#18181B]">ไฟล์ต้นฉบับในโฟลเดอร์ BIM Keynote (MASTER + 8 สาขา GN–ID)</span>
+          <span class="font-semibold text-[#18181B]">${isEn ? 'Master Google Sheets (MASTER + 8 Disciplines GN–ID)' : 'ไฟล์ต้นฉบับ BIM Keynote (MASTER + 8 สาขา GN–ID)'}</span>
           <div class="flex items-center gap-2">
-            <a href="${escapeAttr(masterUrl)}" target="_blank" rel="noopener" class="px-2 py-1 rounded bg-[#18181B] text-white hover:bg-zinc-800 text-[11px] font-medium">เปิด MASTER</a>
-            <a href="${escapeAttr(folderUrl)}" target="_blank" rel="noopener" class="px-2 py-1 rounded border border-[#D4D4D8] bg-white hover:bg-[#F4F4F5] text-[#18181B] text-[11px] font-medium">เปิดโฟลเดอร์</a>
+            <a href="${escapeAttr(masterUrl)}" target="_blank" rel="noopener" class="px-2 py-1 rounded bg-[#18181B] text-white hover:bg-zinc-800 text-[11px] font-medium">${isEn ? 'Open MASTER' : 'เปิด MASTER'}</a>
+            <a href="${escapeAttr(folderUrl)}" target="_blank" rel="noopener" class="px-2 py-1 rounded border border-[#D4D4D8] bg-white hover:bg-[#F4F4F5] text-[#18181B] text-[11px] font-medium">${isEn ? 'Drive Folder' : 'เปิดโฟลเดอร์'}</a>
           </div>
         </div>`;
 
       if (sources.length === 0) {
-        box.innerHTML = headerLinks + '<p class="text-[11px] text-[#71717A] pt-2">กดดึงข้อมูลล่าสุดจากชีตเพื่อแสดงสถานะและลิงก์ตรงของแต่ละสาขา</p>';
+        box.innerHTML = headerLinks + `<p class="text-[11px] text-[#71717A] pt-2">${isEn ? 'Click pull button below to check live status & direct sheet links for all 8 disciplines.' : 'กดดึงข้อมูลล่าสุดจากชีตเพื่อแสดงสถานะและลิงก์ตรงของแต่ละสาขา'}</p>`;
         return;
       }
 
       const rows = sources.map(s => {
         const isOk = s.ok !== false && (s.rowCount || 0) > 0;
         const badgeCls = 'bg-white text-[#18181B] border-[#D4D4D8]';
+        const verText = isEn ? (isOk ? 'Live' : 'Offline') : (s.version || (isOk ? 'พร้อมซิงก์' : 'ออฟไลน์'));
         const openBtn = s.url && canEdit()
-          ? `<a href="${escapeAttr(s.url)}" target="_blank" rel="noopener" class="text-[#7C5C42] hover:underline font-medium shrink-0">เปิดชีต</a>`
+          ? `<a href="${escapeAttr(s.url)}" target="_blank" rel="noopener" class="text-[#7C5C42] hover:underline font-medium shrink-0">${isEn ? 'Open Sheet' : 'เปิดชีต'}</a>`
           : '';
         return `
           <div class="flex items-center justify-between gap-2 py-1.5 border-b border-[#F2F2F4] last:border-0 text-[11px]">
             <div class="flex items-center gap-2 min-w-0">
               <span class="font-mono-code font-bold text-[#18181B] w-6">${escapeHtml(s.disc)}</span>
-              <span class="px-1.5 py-0.5 rounded border text-[10px] font-semibold ${badgeCls}">${escapeHtml(s.version || (isOk ? 'พร้อมซิงก์' : 'ออฟไลน์'))}</span>
+              <span class="px-1.5 py-0.5 rounded border text-[10px] font-semibold ${badgeCls}">${escapeHtml(verText)}</span>
               <span class="truncate text-[#3F3F46]" title="${escapeAttr(s.name)}">${escapeHtml(s.name)}</span>
             </div>
             <div class="flex items-center gap-3 shrink-0">
-              <span class="text-[#71717A] font-mono-code">${s.rowCount || 0} รายการ</span>
+              <span class="text-[#71717A] font-mono-code">${s.rowCount || 0} ${isEn ? 'items' : 'รายการ'}</span>
               ${openBtn}
             </div>
           </div>`;
@@ -3768,14 +3767,15 @@
       if (pullCb) pullCb.checked = getAutoPullEnabled();
 
       if (dot && txt) {
+        const isEn = (typeof state !== 'undefined' && state.langMode === 'en');
         if (url) {
           dot.className = 'w-2 h-2 rounded-full bg-[#18181B]';
-          txt.textContent = 'เชื่อมต่อ 2 ทางผ่าน Write-Back API (อ่านสด + เขียนลงชีตอัตโนมัติ)';
-          setHeaderSyncState('two_way', `ซิงค์ 2 ทางผ่าน API (ล่าสุด: ${lastSync})`);
+          txt.textContent = isEn ? 'Two-way Write-Back API connected (Live Read + Auto Write)' : 'เชื่อมต่อ 2 ทางผ่าน Write-Back API (อ่านสด + เขียนลงชีตอัตโนมัติ)';
+          setHeaderSyncState('two_way', isEn ? `Two-way API Sync (${lastSync})` : `ซิงค์ 2 ทางผ่าน API (ล่าสุด: ${lastSync})`);
         } else {
           dot.className = 'w-2 h-2 rounded-full bg-[#7C5C42]';
-          txt.textContent = 'ดึงข้อมูลสด 8 สาขา (GN–ID) · แก้ไข/แทรกในป๊อปอัปบันทึกในแอปทันที';
-          setHeaderSyncState('two_way', `เชื่อมต่อ Google Sheets 8 สาขา (ล่าสุด: ${lastSync})`);
+          txt.textContent = isEn ? 'Live 8-Discipline Sheets · Instant In-Popup Save' : 'ดึงข้อมูลสด 8 สาขา (GN–ID) · แก้ไข/แทรกในป๊อปอัปบันทึกในแอปทันที';
+          setHeaderSyncState('two_way', isEn ? `Connected to 8 Sheets (${lastSync})` : `เชื่อมต่อ Google Sheets 8 สาขา (ล่าสุด: ${lastSync})`);
         }
       }
       renderSyncSourcesPanel();
@@ -3967,13 +3967,13 @@
       if (mode === 'edit' && !canEdit()) { showToast('เฉพาะผู้ดูแลระบบ (ระดับ 1) เท่านั้นที่แก้ไขหัวข้อได้', 'error'); return; }
       if (mode === 'add' && !canAdd()) { showToast('สิทธิ์ของคุณไม่สามารถเพิ่มหัวข้อได้', 'error'); return; }
       const discSel = document.getElementById('subcatFormDisc');
-      discSel.innerHTML = DISCIPLINES.filter(d => canView(d.code)).map(d => `<option value="${d.code}">${d.code} — ${escapeHtml(d.nameTh)}</option>`).join('');
+      discSel.innerHTML = DISCIPLINES.filter(d => canView(d.code)).map(d => `<option value="${d.code}">${d.code} — ${escapeHtml(state.langMode === 'en' ? d.nameEn : (state.langMode === 'bi' ? d.nameTh + ' / ' + d.nameEn : d.nameTh))}</option>`).join('');
       const errEl = document.getElementById('subcatFormError');
       errEl.classList.add('hidden');
 
       if (mode === 'edit' && subcatCode && SUBCAT_MAP[subcatCode]) {
         const sub = SUBCAT_MAP[subcatCode];
-        document.getElementById('subcatModalTitle').textContent = `แก้ไขหัวข้อเลเยอร์ที่ 2 (${sub.code})`;
+        document.getElementById('subcatModalTitle').textContent = `${t('m6EditTitle')} (${sub.code})`;
         document.getElementById('subcatEditOrigCode').value = sub.code;
         discSel.value = sub.disc;
         discSel.disabled = false;
@@ -3987,7 +3987,7 @@
         const zSet = new Set(sub.zones || []);
         document.querySelectorAll('input[name="subcatZoneChk"]').forEach(cb => { cb.checked = zSet.has(cb.value); });
       } else {
-        document.getElementById('subcatModalTitle').textContent = 'เพิ่มหัวข้อเลเยอร์ที่ 2 (หมวดย่อย)';
+        document.getElementById('subcatModalTitle').textContent = t('m6AddTitle');
         document.getElementById('subcatEditOrigCode').value = '';
         discSel.value = discCode && DISC_MAP[discCode] ? discCode : 'AR';
         discSel.disabled = false;
@@ -4157,7 +4157,7 @@
       if (mode === 'edit' && seriesCode) {
         const p = parseDotCode(seriesCode);
         const info = customSeries[seriesCode] || SERIES_TITLES[seriesCode] || { th: '', en: '', spec: '' };
-        document.getElementById('seriesModalTitle').textContent = `แก้ไขหัวข้อย่อย (${seriesCode})`;
+        document.getElementById('seriesModalTitle').textContent = `${t('m7EditTitle')} (${seriesCode})`;
         document.getElementById('seriesEditOrigCode').value = seriesCode;
         const numEl = document.getElementById('seriesFormNum');
         numEl.value = p ? p.series : 1;
@@ -4166,7 +4166,7 @@
         document.getElementById('seriesFormNameEn').value = info.en || '';
         document.getElementById('seriesFormSpec').value = info.spec || '';
       } else {
-        document.getElementById('seriesModalTitle').textContent = `เพิ่มหัวข้อย่อยใน ${z ? subcatCode + z : subcatCode}`;
+        document.getElementById('seriesModalTitle').textContent = `${t('m7AddTitle')} — ${z ? subcatCode + z : subcatCode}`;
         document.getElementById('seriesEditOrigCode').value = '';
         const existingNums = new Set();
         getActiveSeriesMetaList().forEach(sm => {
@@ -4302,9 +4302,9 @@
             <span class="flex items-center gap-2 min-w-0">
               <input type="checkbox" ${allChecked ? 'checked' : ''} onchange="toggleExportDisc('${d.code}', this.checked)" class="accent-[#18181B]">
               <span class="font-mono-code px-1.5 py-0.5 rounded bg-[#18181B] text-white text-[10px]">${d.code}</span>
-              <span class="truncate">${escapeHtml(d.nameTh)}</span>
+              <span class="truncate">${escapeHtml(state.langMode === 'en' ? d.nameEn : (state.langMode === 'bi' ? d.nameTh + ' / ' + d.nameEn : d.nameTh))}</span>
             </span>
-            <span class="font-mono-code text-[10.5px] text-[#71717A] shrink-0">${checkedSubs}/${subs.length} หมวด · ${discCount} รายการ</span>
+            <span class="font-mono-code text-[10.5px] text-[#71717A] shrink-0">${checkedSubs}/${subs.length} ${state.langMode === 'en' ? 'subcats' : 'หมวด'} · ${discCount} ${state.langMode === 'en' ? 'items' : 'รายการ'}</span>
           </label>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-1 mt-1.5 pl-5">
             ${subs.map(s => {
@@ -4314,7 +4314,7 @@
                 <span class="flex items-center gap-1.5 min-w-0">
                   <input type="checkbox" ${isChk ? 'checked' : ''} onchange="toggleExportSubcat('${escapeAttr(s.code)}', this.checked)" class="accent-[#7C5C42]">
                   <span class="font-mono-code font-semibold text-[#18181B] shrink-0">${escapeHtml(s.code)}</span>
-                  <span class="truncate text-[#52525B]">${escapeHtml(s.nameTh)}</span>
+                  <span class="truncate text-[#52525B]">${escapeHtml(state.langMode === 'en' ? (s.nameEn || s.nameTh) : s.nameTh)}</span>
                 </span>
                 <span class="font-mono-code text-[10px] text-[#71717A] shrink-0">${cnt}</span>
               </label>`;
