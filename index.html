@@ -995,7 +995,7 @@
       return {
         code,
         disc: DISC_MAP[disc] ? disc : 'AR',
-        subcat: SUBCAT_MAP[subcat] ? subcat : (SUBCATS.find(s => s.disc === disc)?.code || 'AR.FL'),
+        subcat: SUBCAT_MAP[subcat] ? subcat : (SUBCATS.find(s => s.disc === disc)?.code || 'AR-FL'),
         zone,
         series,
         nameTh: String(raw.nameTh || '').trim(),
