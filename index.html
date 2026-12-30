@@ -170,7 +170,7 @@
 
   <!-- ==================== ส่วนหัว (HEADER: โลโก้ BIM + ชื่อ BIM Keynote กระชับ) ==================== -->
   <header class="bg-[#111111] text-white border-b border-[#7C5C42]/50 sticky top-0 z-30">
-    <div class="max-w-6xl mx-auto px-3 sm:px-6 h-12 sm:h-13 flex items-center justify-between gap-2">
+    <div class="max-w-6xl mx-auto px-2.5 sm:px-6 h-10 sm:h-12 flex items-center justify-between gap-1.5">
       <!-- โลโก้ BIM และชื่อระบบ BIM Keynote -->
       <div class="flex items-center gap-2.5 min-w-0">
         <div class="px-2 h-7 sm:h-8 rounded-lg bg-[#1C1C1F] border border-[#7C5C42]/80 flex items-center justify-center shrink-0">
@@ -211,7 +211,7 @@
 
   <!-- ==================== แถบค้นหาและตัวกรองแบบกระชับ 2 แถว (COMPACT TOP BAR) ==================== -->
   <section class="bg-white border-b border-[#E4E4E7]">
-    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2 space-y-1.5">
+    <div class="max-w-6xl mx-auto px-2.5 sm:px-6 py-1.5 sm:py-2 space-y-1 sm:space-y-1.5">
       <!-- แถวที่ 1: ค้นหา + หมวดย่อย + โซน + เฉพาะที่แก้ไข ในแถวเดียวแบบกระชับ -->
       <div class="grid grid-cols-12 gap-1.5 items-center">
         <div class="col-span-12 sm:col-span-5 relative">
@@ -244,34 +244,34 @@
         </div>
       </div>
 
-      <!-- แถวที่ 2: แท็บ 8 สาขาเต็มความกว้าง (ไม่ชนไม่ทับกับแถบเครื่องมือขวา) -->
-      <div class="pt-1.5 border-t border-[#F1F1F2]">
+      <!-- แถวที่ 2: ตัวเลือกสาขา AR, ST, PL, ME... แบบกะทัดรัด (บนมือถือย่อเหลือรหัสสั้นๆ ไม่รกตา) -->
+      <div class="pt-1 border-t border-[#F1F1F2]">
         <div class="flex flex-wrap items-center gap-1" id="disciplineTabs"></div>
       </div>
 
-      <!-- แถวที่ 3: สรุปจำนวน + ปุ่มพับ/ขยาย + ปุ่มเปลี่ยนภาษา (ไทย+EN / EN / ไทย) + มุมมอง -->
-      <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-[#F1F1F2] text-[11px]">
-        <div class="flex items-center gap-2 text-[#71717A]">
+      <!-- แถวที่ 3: สรุปจำนวน + ปุ่มพับ/ขยาย + ปุ่มเปลี่ยนภาษา + มุมมอง (กะทัดรัดจบในบรรทัดเดียวบนมือถือ) -->
+      <div class="flex flex-wrap items-center justify-between gap-1.5 pt-1 border-t border-[#F1F1F2] text-[10.5px] sm:text-[11px]">
+        <div class="flex items-center gap-1.5 text-[#71717A]">
           <span><strong id="shownCount" class="text-[#18181B] font-mono-code">812</strong>/<span id="totalCount" class="font-mono-code">812</span></span>
-          <span id="customCountWrap">· <span id="lblCustomEdited">แก้เอง</span> <strong id="customCount" class="text-[#7C5C42] font-mono-code">0</strong></span>
-          <button id="btnResetFilters" onclick="resetAllFilters()" class="text-[#7C5C42] hover:underline font-medium cursor-pointer">รีเซ็ต / Reset</button>
+          <span id="customCountWrap" class="hidden sm:inline">· <span id="lblCustomEdited">แก้เอง</span> <strong id="customCount" class="text-[#7C5C42] font-mono-code">0</strong></span>
+          <button id="btnResetFilters" onclick="resetAllFilters()" class="text-[#7C5C42] hover:underline font-medium cursor-pointer">รีเซ็ต</button>
           <button id="clearCustomAllBtn" onclick="openConfirmClearCustom()" class="hidden text-[#7C5C42] hover:underline font-medium cursor-pointer">ล้างแก้เอง</button>
         </div>
 
-        <div class="flex flex-wrap items-center gap-1.5">
-          <div id="treeControlsGroup" class="flex items-center gap-1">
-            <button id="btnCollapseTree" onclick="collapseAllTree()" title="Collapse all" class="px-2 py-0.5 rounded border border-[#E4E4E7] bg-white hover:bg-[#F4F4F5] text-[#18181B] text-[11px] transition cursor-pointer">พับ</button>
-            <button id="btnSubcatsTree" onclick="expandToSubcatsTree()" title="Expand to subcategories" class="px-2 py-0.5 rounded border border-[#E4E4E7] bg-white hover:bg-[#F4F4F5] text-[#18181B] text-[11px] transition cursor-pointer">หมวด</button>
-            <button id="btnExpandTree" onclick="expandAllTree()" title="Expand all" class="px-2 py-0.5 rounded border border-[#E4E4E7] bg-white hover:bg-[#FAFAFA] text-[#7C5C42] text-[11px] font-medium transition cursor-pointer">ขยาย</button>
+        <div class="flex items-center gap-1">
+          <div id="treeControlsGroup" class="flex items-center gap-0.5 sm:gap-1">
+            <button id="btnCollapseTree" onclick="collapseAllTree()" title="Collapse all" class="px-1.5 sm:px-2 py-0.5 rounded border border-[#E4E4E7] bg-white hover:bg-[#F4F4F5] text-[#18181B] text-[10px] sm:text-[11px] transition cursor-pointer">พับ</button>
+            <button id="btnSubcatsTree" onclick="expandToSubcatsTree()" title="Expand to subcategories" class="px-1.5 sm:px-2 py-0.5 rounded border border-[#E4E4E7] bg-white hover:bg-[#F4F4F5] text-[#18181B] text-[10px] sm:text-[11px] transition cursor-pointer">หมวด</button>
+            <button id="btnExpandTree" onclick="expandAllTree()" title="Expand all" class="px-1.5 sm:px-2 py-0.5 rounded border border-[#E4E4E7] bg-white hover:bg-[#FAFAFA] text-[#7C5C42] text-[10px] sm:text-[11px] font-medium transition cursor-pointer">ขยาย</button>
           </div>
 
-          <button id="langToggleBtn" onclick="toggleLangMode()" class="px-2.5 py-0.5 rounded border border-[#7C5C42]/40 bg-[#FAF7F4] hover:bg-[#F0E6DC] text-[#5C4330] text-[11px] font-semibold transition cursor-pointer" title="สลับภาษาเมนูและรายการวัสดุ (ไทย+EN / English / ไทย)">
+          <button id="langToggleBtn" onclick="toggleLangMode()" class="px-1.5 sm:px-2.5 py-0.5 rounded border border-[#7C5C42]/40 bg-[#FAF7F4] hover:bg-[#F0E6DC] text-[#5C4330] text-[10px] sm:text-[11px] font-semibold transition cursor-pointer" title="สลับภาษาเมนูและรายการวัสดุ (ไทย+EN / English / ไทย)">
             🌐 ไทย+EN
           </button>
 
           <div class="inline-flex rounded bg-[#F4F4F5] p-0.5 border border-[#E4E4E7]">
-            <button id="viewTreeBtn" onclick="setViewMode('tree')" class="px-2 py-0.5 rounded text-[11px] font-medium bg-[#18181B] text-white transition cursor-pointer">ชั้นข้อมูล / Tree</button>
-            <button id="viewTableBtn" onclick="setViewMode('table')" class="px-2 py-0.5 rounded text-[11px] font-medium text-[#71717A] hover:text-[#18181B] transition cursor-pointer">ตาราง / Table</button>
+            <button id="viewTreeBtn" onclick="setViewMode('tree')" class="px-1.5 sm:px-2 py-0.5 rounded text-[10px] sm:text-[11px] font-medium bg-[#18181B] text-white transition cursor-pointer">Tree</button>
+            <button id="viewTableBtn" onclick="setViewMode('table')" class="px-1.5 sm:px-2 py-0.5 rounded text-[10px] sm:text-[11px] font-medium text-[#71717A] hover:text-[#18181B] transition cursor-pointer">Table</button>
           </div>
         </div>
       </div>
@@ -406,44 +406,50 @@
           <input id="formSpec" type="text" placeholder="ระบุยี่ห้อ รุ่น สี หรือหมายเหตุสั้นๆ..." class="w-full py-2 px-3 text-sm bg-white border border-[#D4D4D8] rounded-lg text-[#18181B] placeholder:text-zinc-400 focus:outline-none focus:border-[#7C5C42]">
         </div>
 
-        <!-- ลิงก์เว็บไซต์ 3 ประเภท (ใส่ได้หลายลิงก์คั่นด้วยบรรทัดใหม่หรือ ,) -->
+        <!-- ลิงก์อ้างอิงกลาง + ผู้รับผิดชอบ (PIC) -->
         <div class="p-2.5 rounded-lg bg-[#FAFAFB] border border-[#E4E4E7] space-y-2">
-          <div class="text-[11px] font-semibold text-[#7C5C42]">🔗 ลิงก์เว็บไซต์อ้างอิง / Reference URLs (ใส่ได้หลายลิงก์คั่นด้วย , หรือขึ้นบรรทัดใหม่)</div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <div class="text-[11px] font-semibold text-[#7C5C42]">🔗 ลิงก์ข้อมูลสินค้า / เอกสารองค์กร &amp; ผู้รับผิดชอบ (PIC)</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <div>
-              <label class="block text-[10.5px] font-medium text-[#18181B] mb-0.5">เว็บสินค้า / สเปก (Product)</label>
-              <textarea id="formLinksProduct" rows="2" placeholder="https://..." class="w-full py-1.5 px-2 text-xs bg-white border border-[#D4D4D8] rounded-lg focus:outline-none focus:border-[#7C5C42]"></textarea>
+              <label class="block text-[10.5px] font-medium text-[#18181B] mb-0.5">🏷️ เว็บสินค้า / สเปก (Product URL)</label>
+              <input id="formLinksProduct" type="text" placeholder="https://..." class="w-full py-1.5 px-2 text-xs bg-white border border-[#D4D4D8] rounded-lg focus:outline-none focus:border-[#7C5C42]">
             </div>
             <div>
-              <label class="block text-[10.5px] font-medium text-[#18181B] mb-0.5">เอกสารองค์กร (Org Doc / KB)</label>
-              <textarea id="formLinksOrgDoc" rows="2" placeholder="https://drive.google.com/..." class="w-full py-1.5 px-2 text-xs bg-white border border-[#D4D4D8] rounded-lg focus:outline-none focus:border-[#7C5C42]"></textarea>
+              <label class="block text-[10.5px] font-medium text-[#18181B] mb-0.5">📄 เอกสารองค์กร / คู่มือ (Org Doc URL)</label>
+              <input id="formLinksOrgDoc" type="text" placeholder="https://drive.google.com/..." class="w-full py-1.5 px-2 text-xs bg-white border border-[#D4D4D8] rounded-lg focus:outline-none focus:border-[#7C5C42]">
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[10.5px] font-medium text-[#18181B] mb-0.5">👤 ชื่อผู้รับผิดชอบ (PIC)</label>
+              <input id="formPicName" type="text" placeholder="เช่น คุณเอก" class="w-full py-1.5 px-2 text-xs bg-white border border-[#D4D4D8] rounded-lg focus:outline-none focus:border-[#7C5C42]">
             </div>
             <div>
-              <label class="block text-[10.5px] font-medium text-[#18181B] mb-0.5">เว็บร้านค้า / สั่งซื้อ (Store)</label>
-              <textarea id="formLinksStore" rows="2" placeholder="https://..." class="w-full py-1.5 px-2 text-xs bg-white border border-[#D4D4D8] rounded-lg focus:outline-none focus:border-[#7C5C42]"></textarea>
+              <label class="block text-[10.5px] font-medium text-[#18181B] mb-0.5">📞 เบอร์ผู้รับผิดชอบ</label>
+              <input id="formPicPhone" type="tel" placeholder="08x-xxx-xxxx" class="w-full py-1.5 px-2 text-xs font-mono-code bg-white border border-[#D4D4D8] rounded-lg focus:outline-none focus:border-[#7C5C42]">
             </div>
           </div>
         </div>
 
-        <!-- เบอร์โทรผู้รับผิดชอบ & เบอร์โทรเซลล์แมน -->
+        <!-- ลิงก์ร้านค้า / ซัพพลายเออร์ แยก 2 ช้อยส์ พร้อมใส่เบอร์ผู้ติดต่อได้ทั้ง 2 ช่อง -->
         <div class="p-2.5 rounded-lg bg-[#FAFAFB] border border-[#E4E4E7] space-y-2">
-          <div class="text-[11px] font-semibold text-[#7C5C42]">📞 เบอร์โทรติดต่อด่วน / Quick Contacts</div>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-            <div>
-              <label class="block text-[10.5px] font-medium text-[#18181B] mb-0.5">ชื่อผู้รับผิดชอบ (PIC)</label>
-              <input id="formPicName" type="text" placeholder="เช่น คุณเอก" class="w-full py-1.5 px-2 text-xs bg-white border border-[#D4D4D8] rounded-lg focus:outline-none focus:border-[#7C5C42]">
+          <div class="text-[11px] font-semibold text-[#7C5C42]">🛒 ทางเลือกร้านค้า / ซัพพลายเออร์ (2 ช้อยส์ — ใส่ลิงก์และเบอร์ติดต่อได้ทั้ง 2 ช่อง)</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div class="p-2 rounded-md bg-white border border-[#E4E4E7] space-y-1.5">
+              <div class="text-[10.5px] font-bold text-[#18181B]">ช้อยส์ที่ 1 (Choice 1)</div>
+              <input id="formLinkStore1" type="text" placeholder="ลิงก์ร้านค้า 1 (https://...)" class="w-full py-1 px-2 text-xs bg-[#FAFAFB] border border-[#D4D4D8] rounded focus:outline-none focus:border-[#7C5C42]">
+              <div class="grid grid-cols-2 gap-1.5">
+                <input id="formSalesName1" type="text" placeholder="ชื่อเซลล์ / ร้าน 1" class="w-full py-1 px-2 text-xs bg-[#FAFAFB] border border-[#D4D4D8] rounded focus:outline-none focus:border-[#7C5C42]">
+                <input id="formSalesPhone1" type="tel" placeholder="เบอร์ติดต่อ 1" class="w-full py-1 px-2 text-xs font-mono-code bg-[#FAFAFB] border border-[#D4D4D8] rounded focus:outline-none focus:border-[#7C5C42]">
+              </div>
             </div>
-            <div>
-              <label class="block text-[10.5px] font-medium text-[#18181B] mb-0.5">เบอร์ผู้รับผิดชอบ</label>
-              <input id="formPicPhone" type="tel" placeholder="08x-xxx-xxxx" class="w-full py-1.5 px-2 text-xs font-mono-code bg-white border border-[#D4D4D8] rounded-lg focus:outline-none focus:border-[#7C5C42]">
-            </div>
-            <div>
-              <label class="block text-[10.5px] font-medium text-[#18181B] mb-0.5">ชื่อเซลล์แมน / ร้าน</label>
-              <input id="formSalesName" type="text" placeholder="เช่น เซลล์ SCG" class="w-full py-1.5 px-2 text-xs bg-white border border-[#D4D4D8] rounded-lg focus:outline-none focus:border-[#7C5C42]">
-            </div>
-            <div>
-              <label class="block text-[10.5px] font-medium text-[#18181B] mb-0.5">เบอร์เซลล์แมน</label>
-              <input id="formSalesPhone" type="tel" placeholder="08x-xxx-xxxx" class="w-full py-1.5 px-2 text-xs font-mono-code bg-white border border-[#D4D4D8] rounded-lg focus:outline-none focus:border-[#7C5C42]">
+            <div class="p-2 rounded-md bg-white border border-[#E4E4E7] space-y-1.5">
+              <div class="text-[10.5px] font-bold text-[#18181B]">ช้อยส์ที่ 2 (Choice 2)</div>
+              <input id="formLinkStore2" type="text" placeholder="ลิงก์ร้านค้า 2 (https://...)" class="w-full py-1 px-2 text-xs bg-[#FAFAFB] border border-[#D4D4D8] rounded focus:outline-none focus:border-[#7C5C42]">
+              <div class="grid grid-cols-2 gap-1.5">
+                <input id="formSalesName2" type="text" placeholder="ชื่อเซลล์ / ร้าน 2" class="w-full py-1 px-2 text-xs bg-[#FAFAFB] border border-[#D4D4D8] rounded focus:outline-none focus:border-[#7C5C42]">
+                <input id="formSalesPhone2" type="tel" placeholder="เบอร์ติดต่อ 2" class="w-full py-1 px-2 text-xs font-mono-code bg-[#FAFAFB] border border-[#D4D4D8] rounded focus:outline-none focus:border-[#7C5C42]">
+              </div>
             </div>
           </div>
         </div>
@@ -797,7 +803,7 @@
             <!-- กล่องลิงก์เว็บไซต์ 3 ประเภท -->
             <div class="rounded-lg bg-white border border-[#E4E4E7] p-2.5 space-y-1.5">
               <div class="text-[10.5px] font-semibold text-[#7C5C42] flex items-center justify-between">
-                <span>🔗 ลิงก์เว็บไซต์ / Reference Links</span>
+                <span>🔗 สินค้า · เอกสาร · ผู้รับผิดชอบ (PIC)</span>
               </div>
               <div id="detailLinksContainer" class="space-y-1.5 text-xs"></div>
             </div>
@@ -805,7 +811,7 @@
             <!-- กล่องเบอร์โทรติดต่อด่วน (ผู้รับผิดชอบ + เซลล์แมน: กดก๊อป / กดโทรได้เลย) -->
             <div class="rounded-lg bg-white border border-[#E4E4E7] p-2.5 space-y-1.5">
               <div class="text-[10.5px] font-semibold text-[#7C5C42] flex items-center justify-between">
-                <span>📞 เบอร์โทรติดต่อ / Quick Contacts</span>
+                <span>🛒 ร้านค้า &amp; เบอร์ผู้ติดต่อ (2 ช้อยส์)</span>
               </div>
               <div id="detailContactsContainer" class="space-y-1.5 text-xs"></div>
             </div>
@@ -868,24 +874,16 @@
             <input id="inlineSpec" type="text" placeholder="ระบุมาตรฐาน มอก. / ขนาด / สี..." class="w-full py-1 px-2 text-xs bg-white border border-[#D4D4D8] rounded-md focus:outline-none focus:border-[#7C5C42]">
           </div>
 
-          <!-- ช่องแทรกเว็บไซต์ 3 ประเภท -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5 pt-1 border-t border-[#E4E4E7]">
+          <!-- ลิงก์สินค้า & เอกสารองค์กร + ผู้รับผิดชอบ (PIC) -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 pt-1.5 border-t border-[#E4E4E7]">
             <div>
               <label class="block text-[10px] font-semibold text-[#7C5C42] mb-0.5">🏷️ เว็บสินค้า / Product URL</label>
-              <textarea id="inlineLinksProduct" rows="2" placeholder="วางลิงก์ (หลายลิงก์ขึ้นบรรทัดใหม่)" class="w-full py-1 px-2 text-[11px] bg-white border border-[#D4D4D8] rounded-md focus:outline-none focus:border-[#7C5C42]"></textarea>
+              <input id="inlineLinksProduct" type="text" placeholder="https://..." class="w-full py-1 px-2 text-[11px] bg-white border border-[#D4D4D8] rounded-md focus:outline-none focus:border-[#7C5C42]">
             </div>
             <div>
-              <label class="block text-[10px] font-semibold text-[#7C5C42] mb-0.5">📄 เอกสารองค์กร / Org Doc URL</label>
-              <textarea id="inlineLinksOrgDoc" rows="2" placeholder="วางลิงก์ Drive / Notion / PDF" class="w-full py-1 px-2 text-[11px] bg-white border border-[#D4D4D8] rounded-md focus:outline-none focus:border-[#7C5C42]"></textarea>
+              <label class="block text-[10px] font-semibold text-[#7C5C42] mb-0.5">📄 เอกสารองค์กร / Org Doc</label>
+              <input id="inlineLinksOrgDoc" type="text" placeholder="https://drive..." class="w-full py-1 px-2 text-[11px] bg-white border border-[#D4D4D8] rounded-md focus:outline-none focus:border-[#7C5C42]">
             </div>
-            <div>
-              <label class="block text-[10px] font-semibold text-[#7C5C42] mb-0.5">🛒 ร้านค้าสั่งซื้อ / Store URL</label>
-              <textarea id="inlineLinksStore" rows="2" placeholder="วางลิงก์ร้านค้า / ซัพพลายเออร์" class="w-full py-1 px-2 text-[11px] bg-white border border-[#D4D4D8] rounded-md focus:outline-none focus:border-[#7C5C42]"></textarea>
-            </div>
-          </div>
-
-          <!-- ช่องเบอร์โทรผู้รับผิดชอบ & เซลล์แมน -->
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 pt-1 border-t border-[#E4E4E7]">
             <div>
               <label class="block text-[10px] font-semibold text-[#18181B] mb-0.5">👤 ผู้รับผิดชอบ (PIC)</label>
               <input id="inlinePicName" type="text" placeholder="ชื่อผู้รับผิดชอบ" class="w-full py-1 px-2 text-xs bg-white border border-[#D4D4D8] rounded-md focus:outline-none focus:border-[#7C5C42]">
@@ -894,13 +892,25 @@
               <label class="block text-[10px] font-semibold text-[#18181B] mb-0.5">📞 เบอร์ผู้รับผิดชอบ</label>
               <input id="inlinePicPhone" type="tel" placeholder="08x-xxx-xxxx" class="w-full py-1 px-2 text-xs font-mono-code bg-white border border-[#D4D4D8] rounded-md focus:outline-none focus:border-[#7C5C42]">
             </div>
-            <div>
-              <label class="block text-[10px] font-semibold text-[#18181B] mb-0.5">🏪 เซลล์แมน / ร้านค้า</label>
-              <input id="inlineSalesName" type="text" placeholder="ชื่อเซลล์ / บริษัท" class="w-full py-1 px-2 text-xs bg-white border border-[#D4D4D8] rounded-md focus:outline-none focus:border-[#7C5C42]">
+          </div>
+
+          <!-- ลิงก์ร้านค้าแยก 2 ช้อยส์ พร้อมใส่เบอร์ผู้ติดต่อได้ทั้ง 2 ช่อง -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-1.5 border-t border-[#E4E4E7]">
+            <div class="p-2 rounded-lg bg-white border border-[#E4E4E7] space-y-1">
+              <div class="text-[10px] font-bold text-[#7C5C42]">🛒 ร้านค้า ช้อยส์ที่ 1 (Choice 1)</div>
+              <input id="inlineLinkStore1" type="text" placeholder="วางลิงก์ร้านค้า ช้อยส์ 1 (https://...)" class="w-full py-1 px-2 text-[11px] bg-[#FAFAFB] border border-[#D4D4D8] rounded focus:outline-none focus:border-[#7C5C42]">
+              <div class="grid grid-cols-2 gap-1">
+                <input id="inlineSalesName1" type="text" placeholder="ชื่อเซลล์ / ร้าน 1" class="w-full py-1 px-2 text-[11px] bg-[#FAFAFB] border border-[#D4D4D8] rounded focus:outline-none focus:border-[#7C5C42]">
+                <input id="inlineSalesPhone1" type="tel" placeholder="เบอร์ผู้ติดต่อ 1" class="w-full py-1 px-2 text-[11px] font-mono-code bg-[#FAFAFB] border border-[#D4D4D8] rounded focus:outline-none focus:border-[#7C5C42]">
+              </div>
             </div>
-            <div>
-              <label class="block text-[10px] font-semibold text-[#18181B] mb-0.5">📞 เบอร์เซลล์แมน</label>
-              <input id="inlineSalesPhone" type="tel" placeholder="08x-xxx-xxxx" class="w-full py-1 px-2 text-xs font-mono-code bg-white border border-[#D4D4D8] rounded-md focus:outline-none focus:border-[#7C5C42]">
+            <div class="p-2 rounded-lg bg-white border border-[#E4E4E7] space-y-1">
+              <div class="text-[10px] font-bold text-[#7C5C42]">🛒 ร้านค้า ช้อยส์ที่ 2 (Choice 2)</div>
+              <input id="inlineLinkStore2" type="text" placeholder="วางลิงก์ร้านค้า ช้อยส์ 2 (https://...)" class="w-full py-1 px-2 text-[11px] bg-[#FAFAFB] border border-[#D4D4D8] rounded focus:outline-none focus:border-[#7C5C42]">
+              <div class="grid grid-cols-2 gap-1">
+                <input id="inlineSalesName2" type="text" placeholder="ชื่อเซลล์ / ร้าน 2" class="w-full py-1 px-2 text-[11px] bg-[#FAFAFB] border border-[#D4D4D8] rounded focus:outline-none focus:border-[#7C5C42]">
+                <input id="inlineSalesPhone2" type="tel" placeholder="เบอร์ผู้ติดต่อ 2" class="w-full py-1 px-2 text-[11px] font-mono-code bg-[#FAFAFB] border border-[#D4D4D8] rounded focus:outline-none focus:border-[#7C5C42]">
+              </div>
             </div>
           </div>
 
@@ -1121,9 +1131,14 @@
           });
           (sd.items || []).forEach(it => DEFAULT_ITEMS.push(normalizeItem(it)));
         });
-        applyCustomSubcatsAndSeries();
+        Object.keys(SUBCAT_MAP).forEach(k => delete SUBCAT_MAP[k]);
+        SUBCATS.forEach(s => { SUBCAT_MAP[s.code] = s; });
         loadSheetRootsCache();
         loadSheetSeriesCache();
+        sheetItems = loadSheetCache();
+        customItems = loadCustomItems();
+        applyCustomSubcatsAndSeries();
+        ensureCategoryIntegrity();
         return true;
       } catch (err) {
         console.warn('Portable shard load warning:', err);
@@ -1262,11 +1277,17 @@
         spec: String(raw.spec || '').trim(),
         linksProduct: parseUrlList(raw.linksProduct),
         linksOrgDoc: parseUrlList(raw.linksOrgDoc),
-        linksStore: parseUrlList(raw.linksStore),
+        linkStore1: String(raw.linkStore1 || (Array.isArray(raw.linksStore) ? (raw.linksStore[0] || '') : '')).trim(),
+        linkStore2: String(raw.linkStore2 || (Array.isArray(raw.linksStore) ? (raw.linksStore[1] || '') : '')).trim(),
+        linksStore: parseUrlList([raw.linkStore1, raw.linkStore2, ...(Array.isArray(raw.linksStore) ? raw.linksStore : parseUrlList(raw.linksStore))].filter(Boolean)),
         picName: String(raw.picName || '').trim(),
         picPhone: String(raw.picPhone || '').trim(),
-        salesName: String(raw.salesName || '').trim(),
-        salesPhone: String(raw.salesPhone || '').trim(),
+        salesName1: String(raw.salesName1 || raw.salesName || '').trim(),
+        salesPhone1: String(raw.salesPhone1 || raw.salesPhone || '').trim(),
+        salesName2: String(raw.salesName2 || '').trim(),
+        salesPhone2: String(raw.salesPhone2 || '').trim(),
+        salesName: String(raw.salesName1 || raw.salesName || '').trim(),
+        salesPhone: String(raw.salesPhone1 || raw.salesPhone || '').trim(),
         updatedAt: String(raw.updatedAt || new Date().toISOString()).trim(),
         isCustom: Boolean(raw.isCustom === true)
       };
@@ -1388,17 +1409,73 @@
     function applyCustomSubcatsAndSeries() {
       customSubcats.forEach(cs => {
         if (!cs || !cs.code || !DISC_MAP[cs.disc]) return;
-        const idx = SUBCATS.findIndex(s => s.code === cs.code);
+        const normCode = cs.code.replace('.', '-').toUpperCase();
+        cs.code = normCode;
+        if (deletedSubcats.has(normCode)) return;
+        const idx = SUBCATS.findIndex(s => s.code === normCode);
         if (idx >= 0) SUBCATS[idx] = Object.assign({}, SUBCATS[idx], cs);
         else SUBCATS.push(cs);
-        SUBCAT_MAP[cs.code] = SUBCATS.find(s => s.code === cs.code);
+        SUBCAT_MAP[normCode] = SUBCATS.find(s => s.code === normCode);
+      });
+      // Sort SUBCATS by optional sortOrder while preserving base order
+      SUBCATS.sort((a, b) => {
+        if (a.disc !== b.disc) {
+          return DISCIPLINES.findIndex(d => d.code === a.disc) - DISCIPLINES.findIndex(d => d.code === b.disc);
+        }
+        const oa = typeof a.sortOrder === 'number' ? a.sortOrder : 9999;
+        const ob = typeof b.sortOrder === 'number' ? b.sortOrder : 9999;
+        return oa - ob;
       });
       Object.keys(customSeries).forEach(sk => {
-        if (DOT_CODE_RE.test(sk) && customSeries[sk] && customSeries[sk].th) {
-          SERIES_TITLES[sk] = customSeries[sk];
-          ensureDynamicSubcatAndZone(sk);
+        const p = parseDotCode(sk);
+        if (p && customSeries[sk] && customSeries[sk].th && !deletedSeries.has(p.code)) {
+          SERIES_TITLES[p.code] = customSeries[sk];
+          sheetActiveSeries.add(p.code);
+          ensureDynamicSubcatAndZone(p.code);
         }
       });
+    }
+
+    // Self-healing category guard: guarantees no item or series ever detaches from its parent category/zone
+    function ensureCategoryIntegrity() {
+      const allSources = [...DEFAULT_ITEMS, ...sheetItems, ...customItems];
+      allSources.forEach(it => {
+        if (!it || !it.code || deletedCodes.has(it.code)) return;
+        const p = ensureDynamicSubcatAndZone(it.code);
+        if (p && !deletedSubcats.has(p.subcat)) {
+          const sKey = formatSeriesCode(p.subcat, p.zone, p.series);
+          if (!deletedSeries.has(sKey)) {
+            sheetActiveSeries.add(sKey);
+            if (!SERIES_TITLES[sKey]) {
+              SERIES_TITLES[sKey] = { th: `หมวดย่อย -${pad2(p.series)}-00`, en: `Group ${pad2(p.series)}` };
+            }
+          }
+        }
+      });
+      Array.from(sheetActiveSeries).forEach(sk => {
+        if (!deletedSeries.has(sk)) ensureDynamicSubcatAndZone(sk);
+      });
+    }
+
+    function moveSubcatOrder(subcatCode, dir) {
+      if (!canEdit()) return;
+      const sub = SUBCAT_MAP[subcatCode];
+      if (!sub) return;
+      const siblings = getActiveSubcats(sub.disc);
+      siblings.forEach((s, i) => { s.sortOrder = i * 10; });
+      const idx = siblings.findIndex(s => s.code === subcatCode);
+      const swapIdx = idx + dir;
+      if (idx < 0 || swapIdx < 0 || swapIdx >= siblings.length) return;
+      const tmp = siblings[idx].sortOrder;
+      siblings[idx].sortOrder = siblings[swapIdx].sortOrder;
+      siblings[swapIdx].sortOrder = tmp;
+      siblings.forEach(s => {
+        customSubcats = customSubcats.filter(cs => cs.code !== s.code);
+        customSubcats.push(Object.assign({}, s));
+      });
+      applyCustomSubcatsAndSeries();
+      saveSubcatChanges();
+      refreshAllUI();
     }
 
     function saveSubcatChanges() {
@@ -1469,7 +1546,7 @@
         if (!p || p.series === 0 || p.itemNum !== 0) return;
         if (deletedSubcats.has(p.subcat)) return;
         if (!canView(p.disc)) return;
-        const info = customSeries[sKey] || SERIES_TITLES[sKey] || { th: `หมวดย่อย .${pad2(p.series)}.00`, en: `Group ${pad2(p.series)}` };
+        const info = customSeries[sKey] || SERIES_TITLES[sKey] || { th: `หมวดย่อย -${pad2(p.series)}-00`, en: `Group ${pad2(p.series)}` };
         list.push({ code: sKey, disc: p.disc, subcat: p.subcat, zone: p.zone, series: p.series, info });
       });
       return list;
@@ -1536,7 +1613,7 @@
         if (q) {
           const sKey = formatSeriesCode(it.subcat, it.zone, it.series);
           const sInfo = SERIES_TITLES[sKey];
-          const hay = `${it.code} ${sKey} ${sInfo ? sInfo.th + ' ' + sInfo.en : ''} ${it.nameTh} ${it.nameEn} ${it.brand || ''} ${it.model || ''} ${it.spec || ''} ${it.picName || ''} ${it.picPhone || ''} ${it.salesName || ''} ${it.salesPhone || ''}`.toLowerCase();
+          const hay = `${it.code} ${sKey} ${sInfo ? sInfo.th + ' ' + sInfo.en : ''} ${it.nameTh} ${it.nameEn} ${it.brand || ''} ${it.model || ''} ${it.spec || ''} ${it.picName || ''} ${it.picPhone || ''} ${it.salesName1 || ''} ${it.salesPhone1 || ''} ${it.salesName2 || ''} ${it.salesPhone2 || ''}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -1559,6 +1636,17 @@
       }
     }
 
+    const DISC_SHORT_LABELS = {
+      GN: { th: 'กลาง/กม.', en: 'General' },
+      AR: { th: 'สถาปัตย์', en: 'Arch' },
+      ST: { th: 'โครงสร้าง', en: 'Struct' },
+      EE: { th: 'ไฟฟ้า', en: 'Elec' },
+      PL: { th: 'สุขาภิบาล', en: 'Plumb' },
+      ME: { th: 'เครื่องกล', en: 'Mech' },
+      LA: { th: 'ภูมิสถาปัตย์', en: 'Land' },
+      ID: { th: 'ตกแต่งภายใน', en: 'Interior' }
+    };
+
     function renderDisciplineTabs() {
       const container = document.getElementById('disciplineTabs');
       const allItems = getAllItems();
@@ -1567,23 +1655,25 @@
       allItems.forEach(it => { counts[it.disc] = (counts[it.disc] || 0) + 1; });
 
       const lm = state.langMode || 'bi';
-      const tabs = [{ code: 'ALL', label: t('allDiscs') }].concat(
+      const allMobile = lm === 'en' ? 'ALL' : 'ทั้งหมด';
+      const allDesk = lm === 'en' ? 'All' : (lm === 'bi' ? 'ทั้งหมด / All' : 'ทั้งหมด');
+      const tabs = [{ code: 'ALL', mobileLabel: allMobile, deskLabel: allDesk, title: allDesk }].concat(
         DISCIPLINES.filter(d => canView(d.code)).map(d => {
-          const thShort = d.nameTh.replace(/^งาน/, '');
-          const enShort = d.nameEn.split('&')[0].trim();
-          const lbl = lm === 'en' ? `${d.code} · ${enShort}` : (lm === 'bi' ? `${d.code} · ${thShort} / ${enShort}` : `${d.code} · ${thShort}`);
-          return { code: d.code, label: lbl };
+          const sh = DISC_SHORT_LABELS[d.code] || { th: d.nameTh, en: d.code };
+          const desk = lm === 'en' ? `${d.code} · ${sh.en}` : `${d.code} · ${sh.th}`;
+          return { code: d.code, mobileLabel: d.code, deskLabel: desk, title: `${d.code} — ${d.nameTh} (${d.nameEn})` };
         })
       );
 
-      container.innerHTML = tabs.map(t => {
-        const active = state.disc === t.code;
+      container.innerHTML = tabs.map(tb => {
+        const active = state.disc === tb.code;
         const cls = active
-          ? 'bg-[#18181B] text-white border-[#18181B] font-semibold'
+          ? 'bg-[#18181B] text-white border-[#18181B] font-semibold shadow-2xs'
           : 'bg-[#FAFAFA] hover:bg-[#F4F4F5] text-[#18181B] border-[#E4E4E7] font-medium';
-        return `<button onclick="selectDiscipline('${t.code}')" class="shrink-0 px-2 py-1 rounded-md border text-[11px] flex items-center gap-1 transition cursor-pointer ${cls}">
-          <span>${escapeHtml(t.label)}</span>
-          <span class="font-mono-code text-[10px] ${active ? 'text-[#D6C3B3]' : 'text-[#71717A]'}">${counts[t.code] || 0}</span>
+        return `<button type="button" onclick="selectDiscipline('${tb.code}')" title="${escapeAttr(tb.title)}" class="shrink-0 px-1.5 sm:px-2 py-0.5 sm:py-1 rounded border text-[10px] sm:text-[11px] inline-flex items-center gap-1 transition cursor-pointer ${cls}">
+          <span class="font-mono-code font-bold md:hidden">${escapeHtml(tb.mobileLabel)}</span>
+          <span class="hidden md:inline">${escapeHtml(tb.deskLabel)}</span>
+          <span class="font-mono-code text-[9.5px] sm:text-[10px] ${active ? 'text-[#D6C3B3]' : 'text-[#71717A]'}">${counts[tb.code] || 0}</span>
         </button>`;
       }).join('');
     }
@@ -1788,14 +1878,14 @@
       const customDot = it.isCustom
         ? `<span class="inline-block w-1.5 h-1.5 rounded-full bg-[#5C4330] ml-1 align-middle" title="Edited in app"></span>`
         : '';
-      const hasLinks = (it.linksProduct?.length || 0) + (it.linksOrgDoc?.length || 0) + (it.linksStore?.length || 0) > 0;
-      const hasPhone = Boolean(it.picPhone || it.salesPhone);
+      const hasLinks = Boolean((it.linksProduct?.length || 0) + (it.linksOrgDoc?.length || 0) || it.linkStore1 || it.linkStore2);
+      const hasPhone = Boolean(it.picPhone || it.salesPhone1 || it.salesPhone2 || it.salesPhone);
       const badges = (hasLinks ? '<span class="text-[10px] px-1 py-0.5 rounded bg-white/80 text-[#5C4330]" title="มีลิงก์เว็บ">🔗</span>' : '')
         + (hasPhone ? '<span class="text-[10px] px-1 py-0.5 rounded bg-white/80 text-[#5C4330]" title="มีเบอร์โทรติดต่อ">📞</span>' : '');
 
       return `<div class="tree-node">
         <span class="tree-dot"></span>
-        <div onclick="openDetailModal('${codeEsc}')" class="group flex items-center gap-1.5 sm:gap-2.5 px-2 sm:px-3.5 py-1.5 rounded-lg bg-[#AAACB8] hover:bg-[#9FA1AE] border border-[#8E909E] transition cursor-pointer">
+        <div onclick="openDetailModal('${codeEsc}')" class="group flex items-center gap-1.5 sm:gap-2.5 px-2 sm:px-3.5 py-1 sm:py-1.5 rounded-lg bg-[#AAACB8] hover:bg-[#9FA1AE] border border-[#8E909E] transition cursor-pointer">
           <button type="button" onclick="event.stopPropagation(); copyKeynoteLine('${codeEsc}')" title="Copy ${codeEsc}" class="shrink-0 font-mono-code text-[11px] sm:text-xs font-semibold px-1.5 sm:px-2 py-0.5 rounded-md bg-white/95 hover:bg-[#18181B] active:scale-95 text-[#111111] hover:text-white border border-[#848696] transition cursor-pointer">
             ${highlightText(it.code, query)}${customDot}
           </button>
@@ -1862,7 +1952,7 @@
 
       return `<div class="tree-node">
         <span class="tree-dot"></span>
-        <div onclick="toggleSeriesNode('${seriesEsc}')" class="flex items-center gap-1.5 sm:gap-2 px-2 sm:px-3.5 py-1.5 rounded-lg bg-[#CECFD8] hover:bg-[#C4C5CF] border border-[#B4B5C2] transition cursor-pointer select-none">
+        <div onclick="toggleSeriesNode('${seriesEsc}')" class="flex items-center gap-1.5 sm:gap-2 px-2 sm:px-3.5 py-1 sm:py-1.5 rounded-lg bg-[#CECFD8] hover:bg-[#C4C5CF] border border-[#B4B5C2] transition cursor-pointer select-none">
           <span class="shrink-0">${chevronSvg(isOpen)}</span>
           <div class="shrink-0 flex flex-col gap-1 w-[98px] sm:w-[114px]">
             <button type="button" onclick="event.stopPropagation(); copyKeynoteLine('${seriesEsc}')" title="Copy ${seriesEsc}" class="w-full font-mono-code text-[10.5px] sm:text-xs font-bold px-1 py-0.5 rounded-md bg-white hover:bg-[#18181B] active:scale-95 text-[#18181B] hover:text-white border border-[#C6C6D0] transition cursor-pointer truncate">${highlightText(seriesKey, query)}</button>
@@ -2010,7 +2100,7 @@
                 </div>
                 <div class="flex items-center gap-1 shrink-0">
                   ${(!sub.hasZones && canAdd()) ? `<button type="button" onclick="event.stopPropagation(); openSeriesModal('add','${escapeAttr(sub.code)}','')" title="เพิ่มหัวข้อย่อย (Series -00)" class="px-1.5 py-0.5 rounded bg-white hover:bg-[#7C5C42] text-[#3F3F46] hover:text-white border border-[#C8C8D2] text-[10px] font-semibold transition cursor-pointer">+ หัวข้อ</button>` : ''}
-                  ${canEdit() ? `<button type="button" onclick="event.stopPropagation(); openSubcatModal('edit','${escapeAttr(d.code)}','${escapeAttr(sub.code)}')" title="แก้ไขหัวข้อเลเยอร์ 2" class="px-1.5 py-0.5 rounded bg-white hover:bg-[#18181B] text-[#52525B] hover:text-white border border-[#C8C8D2] text-[10px] font-medium transition cursor-pointer">แก้</button><button type="button" onclick="event.stopPropagation(); confirmDeleteSubcat('${escapeAttr(sub.code)}')" title="ลบหัวข้อเลเยอร์ 2" class="px-1.5 py-0.5 rounded bg-white hover:bg-red-600 text-[#71717A] hover:text-white border border-[#C8C8D2] text-[10px] font-medium transition cursor-pointer">ลบ</button>` : ''}
+                  ${canEdit() ? `<button type="button" onclick="event.stopPropagation(); moveSubcatOrder('${escapeAttr(sub.code)}', -1)" title="เลื่อนหมวดขึ้น" class="px-1 py-0.5 rounded bg-white hover:bg-[#18181B] text-[#52525B] hover:text-white border border-[#C8C8D2] text-[10px] transition cursor-pointer">↑</button><button type="button" onclick="event.stopPropagation(); moveSubcatOrder('${escapeAttr(sub.code)}', 1)" title="เลื่อนหมวดลง" class="px-1 py-0.5 rounded bg-white hover:bg-[#18181B] text-[#52525B] hover:text-white border border-[#C8C8D2] text-[10px] transition cursor-pointer">↓</button><button type="button" onclick="event.stopPropagation(); openSubcatModal('edit','${escapeAttr(d.code)}','${escapeAttr(sub.code)}')" title="แก้ไขหัวข้อเลเยอร์ 2" class="px-1.5 py-0.5 rounded bg-white hover:bg-[#18181B] text-[#52525B] hover:text-white border border-[#C8C8D2] text-[10px] font-medium transition cursor-pointer">${t('edit')}</button><button type="button" onclick="event.stopPropagation(); confirmDeleteSubcat('${escapeAttr(sub.code)}')" title="ลบหัวข้อเลเยอร์ 2" class="px-1.5 py-0.5 rounded bg-white hover:bg-red-600 text-[#71717A] hover:text-white border border-[#C8C8D2] text-[10px] font-medium transition cursor-pointer">${t('del')}</button>` : ''}
                   <span class="font-mono-code text-xs font-medium text-[#52525B] ml-1">${sItems.length}</span>
                 </div>
               </div>
@@ -2183,13 +2273,16 @@
         document.getElementById('inlineUnit').value = baseItem.unit || '';
         document.getElementById('inlinePrice').value = baseItem.price || '';
         document.getElementById('inlineSpec').value = baseItem.spec || '';
-        document.getElementById('inlineLinksProduct').value = (baseItem.linksProduct || []).join('\n');
-        document.getElementById('inlineLinksOrgDoc').value = (baseItem.linksOrgDoc || []).join('\n');
-        document.getElementById('inlineLinksStore').value = (baseItem.linksStore || []).join('\n');
+        document.getElementById('inlineLinksProduct').value = (baseItem.linksProduct || []).join(', ');
+        document.getElementById('inlineLinksOrgDoc').value = (baseItem.linksOrgDoc || []).join(', ');
+        document.getElementById('inlineLinkStore1').value = baseItem.linkStore1 || (baseItem.linksStore && baseItem.linksStore[0]) || '';
+        document.getElementById('inlineLinkStore2').value = baseItem.linkStore2 || (baseItem.linksStore && baseItem.linksStore[1]) || '';
         document.getElementById('inlinePicName').value = baseItem.picName || '';
         document.getElementById('inlinePicPhone').value = baseItem.picPhone || '';
-        document.getElementById('inlineSalesName').value = baseItem.salesName || '';
-        document.getElementById('inlineSalesPhone').value = baseItem.salesPhone || '';
+        document.getElementById('inlineSalesName1').value = baseItem.salesName1 || baseItem.salesName || '';
+        document.getElementById('inlineSalesPhone1').value = baseItem.salesPhone1 || baseItem.salesPhone || '';
+        document.getElementById('inlineSalesName2').value = baseItem.salesName2 || '';
+        document.getElementById('inlineSalesPhone2').value = baseItem.salesPhone2 || '';
       } else {
         if (!canAdd()) {
           showToast('สิทธิ์ของคุณเป็นแบบอ่านอย่างเดียว ไม่สามารถแทรกข้อมูลได้', 'error');
@@ -2209,13 +2302,9 @@
         document.getElementById('inlineUnit').value = cfg.unit || baseItem.unit || '';
         document.getElementById('inlinePrice').value = '';
         document.getElementById('inlineSpec').value = '';
-        document.getElementById('inlineLinksProduct').value = '';
-        document.getElementById('inlineLinksOrgDoc').value = '';
-        document.getElementById('inlineLinksStore').value = '';
-        document.getElementById('inlinePicName').value = '';
-        document.getElementById('inlinePicPhone').value = '';
-        document.getElementById('inlineSalesName').value = '';
-        document.getElementById('inlineSalesPhone').value = '';
+        ['inlineLinksProduct','inlineLinksOrgDoc','inlineLinkStore1','inlineLinkStore2','inlinePicName','inlinePicPhone','inlineSalesName1','inlineSalesPhone1','inlineSalesName2','inlineSalesPhone2'].forEach(id => {
+          const el = document.getElementById(id); if (el) el.value = '';
+        });
       }
 
       const viewBlock = document.getElementById('detailViewBlock');
@@ -2250,11 +2339,15 @@
       const spec = document.getElementById('inlineSpec').value.trim();
       const linksProduct = parseUrlList(document.getElementById('inlineLinksProduct').value);
       const linksOrgDoc = parseUrlList(document.getElementById('inlineLinksOrgDoc').value);
-      const linksStore = parseUrlList(document.getElementById('inlineLinksStore').value);
+      const linkStore1 = document.getElementById('inlineLinkStore1').value.trim();
+      const linkStore2 = document.getElementById('inlineLinkStore2').value.trim();
+      const linksStore = [linkStore1, linkStore2].filter(Boolean);
       const picName = document.getElementById('inlinePicName').value.trim();
       const picPhone = document.getElementById('inlinePicPhone').value.trim();
-      const salesName = document.getElementById('inlineSalesName').value.trim();
-      const salesPhone = document.getElementById('inlineSalesPhone').value.trim();
+      const salesName1 = document.getElementById('inlineSalesName1').value.trim();
+      const salesPhone1 = document.getElementById('inlineSalesPhone1').value.trim();
+      const salesName2 = document.getElementById('inlineSalesName2').value.trim();
+      const salesPhone2 = document.getElementById('inlineSalesPhone2').value.trim();
       const errEl = document.getElementById('inlineErrorMsg');
 
       if (action === 'edit' && !canEdit()) {
@@ -2320,11 +2413,15 @@
         spec,
         linksProduct,
         linksOrgDoc,
+        linkStore1,
+        linkStore2,
         linksStore,
         picName,
         picPhone,
-        salesName,
-        salesPhone,
+        salesName1,
+        salesPhone1,
+        salesName2,
+        salesPhone2,
         updatedAt: new Date().toISOString(),
         isCustom: true
       });
@@ -2443,7 +2540,7 @@
           priceEl.textContent = priceVal;
         }
       }
-      // Render Reference Links (3 categories) & Quick Contacts (PIC + Salesman)
+      // Render Reference Links & 2 Store Choices with Contacts (PIC + Choice 1 + Choice 2)
       const linksRow = document.getElementById('detailLinksContactsRow');
       const linksEl = document.getElementById('detailLinksContainer');
       const contactsEl = document.getElementById('detailContactsContainer');
@@ -2452,42 +2549,65 @@
           linksRow.classList.add('hidden');
         } else {
           linksRow.classList.remove('hidden');
-          const linkGroups = [
-            { label: '🏷️ สินค้า / Product', urls: item.linksProduct || [] },
-            { label: '📄 เอกสารองค์กร / Org Doc', urls: item.linksOrgDoc || [] },
-            { label: '🛒 ร้านค้าสั่งซื้อ / Store', urls: item.linksStore || [] }
+          const renderPhoneBtns = (phoneRaw) => {
+            const phones = String(phoneRaw || '').split(/[,;/|]+/).map(p => p.trim()).filter(Boolean);
+            if (!phones.length) return '';
+            return phones.map(ph => {
+              const cleanTel = ph.replace(/[^\d+]/g, '');
+              return `<span class="inline-flex items-center gap-1 mt-0.5">
+                <span class="font-mono-code text-[11px] font-bold text-[#7C5C42]">${escapeHtml(ph)}</span>
+                <button type="button" onclick="copyTextToClipboard('${escapeAttr(ph)}','คัดลอกเบอร์ ${escapeAttr(ph)} แล้ว')" class="px-1.5 py-0.5 rounded bg-white hover:bg-[#18181B] text-[#18181B] hover:text-white border border-[#D4D4D8] text-[10px] font-medium transition cursor-pointer">ก๊อป</button>
+                ${cleanTel ? `<a href="tel:${escapeAttr(cleanTel)}" class="px-1.5 py-0.5 rounded bg-[#7C5C42] hover:bg-[#5C4330] text-white text-[10px] font-semibold transition">โทร</a>` : ''}
+              </span>`;
+            }).join(' ');
+          };
+
+          // Left box: Product / Org Doc URLs + PIC Contact
+          const refGroups = [
+            { label: '🏷️ เว็บสินค้า / Product', urls: item.linksProduct || [] },
+            { label: '📄 เอกสารองค์กร / Org Doc', urls: item.linksOrgDoc || [] }
           ];
-          const linkParts = linkGroups.map(g => {
+          const refParts = refGroups.map(g => {
             if (!g.urls.length) return '';
             const chips = g.urls.map(u => `<a href="${escapeAttr(formatUrlHref(u))}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#FAF7F4] hover:bg-[#7C5C42] text-[#5C4330] hover:text-white border border-[#DFD6CC] text-[11px] font-medium transition">${escapeHtml(shortUrlLabel(u))} ↗</a>`).join(' ');
             return `<div><div class="text-[10px] text-[#71717A] mb-0.5">${g.label}</div><div class="flex flex-wrap gap-1">${chips}</div></div>`;
           }).filter(Boolean);
-          linksEl.innerHTML = linkParts.length
-            ? linkParts.join('')
-            : `<div class="text-[11px] text-[#A1A1AA] py-1">ยังไม่มีลิงก์ — กด "แก้ไข / Edit" เพื่อเพิ่มเว็บสินค้า เอกสาร หรือร้านค้า</div>`;
 
-          const buildContactCard = (roleIcon, roleTitle, name, phone) => {
-            const cleanTel = String(phone || '').replace(/[^\d+]/g, '');
-            if (!name && !phone) return '';
-            return `<div class="flex items-center justify-between gap-1.5 rounded-md bg-[#FAFAFB] border border-[#E4E4E7] px-2 py-1.5">
-              <div class="min-w-0 flex-1">
-                <div class="text-[10px] text-[#71717A]">${roleIcon} ${roleTitle}</div>
-                <div class="text-xs font-semibold text-[#18181B] truncate">${escapeHtml(name || '-')}</div>
-                ${phone ? `<div class="font-mono-code text-[11.5px] font-bold text-[#7C5C42]">${escapeHtml(phone)}</div>` : ''}
+          if (item.picName || item.picPhone) {
+            refParts.push(`<div class="rounded-md bg-[#FAFAFB] border border-[#E4E4E7] px-2 py-1.5">
+              <div class="text-[10px] text-[#71717A]">👤 ผู้รับผิดชอบ / PIC: <strong class="text-[#18181B]">${escapeHtml(item.picName || '-')}</strong></div>
+              <div class="flex flex-wrap gap-1">${renderPhoneBtns(item.picPhone)}</div>
+            </div>`);
+          }
+          linksEl.innerHTML = refParts.length
+            ? refParts.join('')
+            : `<div class="text-[11px] text-[#A1A1AA] py-1">ยังไม่มีลิงก์สินค้า/เอกสาร หรือผู้รับผิดชอบ — กด "แก้ไข / Edit" เพื่อเพิ่ม</div>`;
+
+          // Right box: 2 Store Choices (each with Store URL + Contact Name + Phone Copy/Call)
+          const st1Url = item.linkStore1 || (item.linksStore && item.linksStore[0]) || '';
+          const st2Url = item.linkStore2 || (item.linksStore && item.linksStore[1]) || '';
+          const s1Name = item.salesName1 || item.salesName || '';
+          const s1Phone = item.salesPhone1 || item.salesPhone || '';
+          const s2Name = item.salesName2 || '';
+          const s2Phone = item.salesPhone2 || '';
+
+          const buildChoiceCard = (num, url, cname, cphone) => {
+            if (!url && !cname && !cphone) return '';
+            return `<div class="rounded-md bg-[#FAFAFB] border border-[#E4E4E7] px-2 py-1.5 space-y-1">
+              <div class="flex items-center justify-between gap-1.5">
+                <span class="text-[10px] font-bold text-[#18181B]">🛒 ช้อยส์ ${num}${cname ? ' · ' + escapeHtml(cname) : ''}</span>
+                ${url ? `<a href="${escapeAttr(formatUrlHref(url))}" target="_blank" rel="noopener" class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-[#FAF7F4] hover:bg-[#7C5C42] text-[#5C4330] hover:text-white border border-[#DFD6CC] text-[10px] font-semibold transition">${escapeHtml(shortUrlLabel(url))} ↗</a>` : ''}
               </div>
-              ${phone ? `<div class="flex items-center gap-1 shrink-0">
-                <button type="button" onclick="copyTextToClipboard('${escapeAttr(phone)}','คัดลอกเบอร์ ${escapeAttr(phone)} แล้ว')" class="px-2 py-1 rounded bg-white hover:bg-[#18181B] text-[#18181B] hover:text-white border border-[#D4D4D8] text-[10.5px] font-medium transition cursor-pointer">ก๊อป</button>
-                <a href="tel:${escapeAttr(cleanTel)}" class="px-2 py-1 rounded bg-[#7C5C42] hover:bg-[#5C4330] text-white text-[10.5px] font-semibold transition">โทร</a>
-              </div>` : ''}
+              ${cphone ? `<div class="flex flex-wrap gap-1">${renderPhoneBtns(cphone)}</div>` : ''}
             </div>`;
           };
-          const cParts = [
-            buildContactCard('👤', 'ผู้รับผิดชอบ / PIC', item.picName, item.picPhone),
-            buildContactCard('🏪', 'เซลล์แมน / Salesman', item.salesName, item.salesPhone)
+          const choiceCards = [
+            buildChoiceCard(1, st1Url, s1Name, s1Phone),
+            buildChoiceCard(2, st2Url, s2Name, s2Phone)
           ].filter(Boolean);
-          contactsEl.innerHTML = cParts.length
-            ? cParts.join('')
-            : `<div class="text-[11px] text-[#A1A1AA] py-1">ยังไม่มีเบอร์โทร — กด "แก้ไข / Edit" เพื่อเพิ่มเบอร์ผู้รับผิดชอบหรือเซลล์แมน</div>`;
+          contactsEl.innerHTML = choiceCards.length
+            ? choiceCards.join('')
+            : `<div class="text-[11px] text-[#A1A1AA] py-1">ยังไม่มีช้อยส์ร้านค้า/เบอร์เซลล์ — กด "แก้ไข / Edit" เพื่อใส่ได้ทั้ง 2 ช้อยส์</div>`;
         }
       }
       document.getElementById('detailUpdatedAt').textContent = formatThaiDateTime(item.updatedAt, item.isCustom);
@@ -2884,7 +3004,7 @@
       document.getElementById('formUnit').value = '';
       document.getElementById('formPrice').value = '';
       document.getElementById('formSpec').value = '';
-      ['formLinksProduct','formLinksOrgDoc','formLinksStore','formPicName','formPicPhone','formSalesName','formSalesPhone'].forEach(id => {
+      ['formLinksProduct','formLinksOrgDoc','formLinkStore1','formLinkStore2','formPicName','formPicPhone','formSalesName1','formSalesPhone1','formSalesName2','formSalesPhone2'].forEach(id => {
         const el = document.getElementById(id); if (el) el.value = '';
       });
       document.getElementById('codeErrorMsg').classList.add('hidden');
@@ -2943,11 +3063,15 @@
       const spec = document.getElementById('formSpec').value.trim();
       const linksProduct = parseUrlList(document.getElementById('formLinksProduct')?.value);
       const linksOrgDoc = parseUrlList(document.getElementById('formLinksOrgDoc')?.value);
-      const linksStore = parseUrlList(document.getElementById('formLinksStore')?.value);
+      const linkStore1 = (document.getElementById('formLinkStore1')?.value || '').trim();
+      const linkStore2 = (document.getElementById('formLinkStore2')?.value || '').trim();
+      const linksStore = [linkStore1, linkStore2].filter(Boolean);
       const picName = (document.getElementById('formPicName')?.value || '').trim();
       const picPhone = (document.getElementById('formPicPhone')?.value || '').trim();
-      const salesName = (document.getElementById('formSalesName')?.value || '').trim();
-      const salesPhone = (document.getElementById('formSalesPhone')?.value || '').trim();
+      const salesName1 = (document.getElementById('formSalesName1')?.value || '').trim();
+      const salesPhone1 = (document.getElementById('formSalesPhone1')?.value || '').trim();
+      const salesName2 = (document.getElementById('formSalesName2')?.value || '').trim();
+      const salesPhone2 = (document.getElementById('formSalesPhone2')?.value || '').trim();
       const errEl = document.getElementById('codeErrorMsg');
 
       const parsed = parseDotCode(code);
@@ -2972,7 +3096,7 @@
         errEl.classList.remove('hidden');
         return null;
       }
-      return { editOriginal, parsed, code, nameTh, nameEn, brand, model, unit, price, spec, linksProduct, linksOrgDoc, linksStore, picName, picPhone, salesName, salesPhone };
+      return { editOriginal, parsed, code, nameTh, nameEn, brand, model, unit, price, spec, linksProduct, linksOrgDoc, linkStore1, linkStore2, linksStore, picName, picPhone, salesName1, salesPhone1, salesName2, salesPhone2 };
     }
 
     function saveItemForm(e) {
@@ -3001,11 +3125,15 @@
         spec: data.spec,
         linksProduct: data.linksProduct,
         linksOrgDoc: data.linksOrgDoc,
+        linkStore1: data.linkStore1,
+        linkStore2: data.linkStore2,
         linksStore: data.linksStore,
         picName: data.picName,
         picPhone: data.picPhone,
-        salesName: data.salesName,
-        salesPhone: data.salesPhone,
+        salesName1: data.salesName1,
+        salesPhone1: data.salesPhone1,
+        salesName2: data.salesName2,
+        salesPhone2: data.salesPhone2,
         updatedAt: new Date().toISOString(),
         isCustom: true
       });
@@ -3431,11 +3559,15 @@
             if (price === 'ยังไม่ได้อัปเดต') price = '';
             const linksProduct = parseUrlList(r[8]);
             const linksOrgDoc = parseUrlList(r[9]);
-            const linksStore = parseUrlList(r[10]);
+            const rawStores = parseUrlList(r[10]);
+            const linkStore1 = rawStores[0] || '';
+            const linkStore2 = String(r[15] || rawStores[1] || '').trim();
             const picName = String(r[11] || '').trim();
             const picPhone = String(r[12] || '').trim();
-            const salesName = String(r[13] || '').trim();
-            const salesPhone = String(r[14] || '').trim();
+            const salesName1 = String(r[13] || '').trim();
+            const salesPhone1 = String(r[14] || '').trim();
+            const salesName2 = String(r[16] || '').trim();
+            const salesPhone2 = String(r[17] || '').trim();
 
             merged.set(code, {
               code,
@@ -3452,11 +3584,14 @@
               price,
               linksProduct,
               linksOrgDoc,
-              linksStore,
+              linkStore1,
+              linkStore2,
               picName,
               picPhone,
-              salesName,
-              salesPhone,
+              salesName1,
+              salesPhone1,
+              salesName2,
+              salesPhone2,
               isCustom: false
             });
             itemCount++;
@@ -3737,18 +3872,33 @@
       sheetItems = nextSheetItems;
       saveSheetCache();
 
+      // Re-apply user custom categories & series so sheet pull NEVER overwrites in-app category edits!
+      applyCustomSubcatsAndSeries();
+      ensureCategoryIntegrity();
+
       const sheetCodeMap = new Map(sheetItems.map(i => [i.code, i]));
       const beforeCustom = customItems.length;
       customItems = customItems.filter(ci => {
         const si = sheetCodeMap.get(ci.code);
         if (!si) return true;
+        const arrEq = (a, b) => JSON.stringify(a || []) === JSON.stringify(b || []);
         const same = si.nameTh === ci.nameTh &&
           si.nameEn === ci.nameEn &&
           (si.brand || '') === (ci.brand || '') &&
           (si.model || '') === (ci.model || '') &&
           (si.spec || '') === (ci.spec || '') &&
           (si.unit || '') === (ci.unit || '') &&
-          (si.price || '') === (ci.price || '');
+          (si.price || '') === (ci.price || '') &&
+          arrEq(si.linksProduct, ci.linksProduct) &&
+          arrEq(si.linksOrgDoc, ci.linksOrgDoc) &&
+          (si.linkStore1 || '') === (ci.linkStore1 || '') &&
+          (si.linkStore2 || '') === (ci.linkStore2 || '') &&
+          (si.picName || '') === (ci.picName || '') &&
+          (si.picPhone || '') === (ci.picPhone || '') &&
+          (si.salesName1 || '') === (ci.salesName1 || '') &&
+          (si.salesPhone1 || '') === (ci.salesPhone1 || '') &&
+          (si.salesName2 || '') === (ci.salesName2 || '') &&
+          (si.salesPhone2 || '') === (ci.salesPhone2 || '');
         return !same;
       });
       if (customItems.length !== beforeCustom) saveCustomItems();
@@ -3826,10 +3976,10 @@
         document.getElementById('subcatModalTitle').textContent = `แก้ไขหัวข้อเลเยอร์ที่ 2 (${sub.code})`;
         document.getElementById('subcatEditOrigCode').value = sub.code;
         discSel.value = sub.disc;
-        discSel.disabled = true;
+        discSel.disabled = false;
         const suffixEl = document.getElementById('subcatFormSuffix');
         suffixEl.value = sub.code.split(/[-.]/)[1] || '';
-        suffixEl.readOnly = true;
+        suffixEl.readOnly = false;
         document.getElementById('subcatFormNameTh').value = sub.nameTh || '';
         document.getElementById('subcatFormNameEn').value = sub.nameEn || '';
         document.getElementById('subcatFormUsage').value = sub.usage || '';
@@ -3878,7 +4028,7 @@
       if (isPlaceholderText(nameTh)) { errEl.textContent = 'กรุณาระบุชื่อหัวข้อภาษาไทย'; errEl.classList.remove('hidden'); return; }
 
       const code = `${disc}-${suffix}`;
-      if (!origCode && SUBCAT_MAP[code] && !deletedSubcats.has(code)) {
+      if ((!origCode || origCode !== code) && SUBCAT_MAP[code] && !deletedSubcats.has(code)) {
         errEl.textContent = `หัวข้อ ${code} มีอยู่ในระบบแล้ว`;
         errEl.classList.remove('hidden');
         return;
@@ -3904,13 +4054,49 @@
         usage
       };
 
+      // Collect children BEFORE marking origCode deleted, and register new SUBCAT_MAP[code] BEFORE normalizing migrated items!
+      const itemsToMigrate = (origCode && origCode !== code) ? getAllItems().filter(it => it.subcat === origCode) : [];
+      const seriesToMigrate = (origCode && origCode !== code) ? getActiveSeriesMetaList().filter(sm => sm.subcat === origCode) : [];
+
       const idx = SUBCATS.findIndex(s => s.code === code);
-      if (idx >= 0) SUBCATS[idx] = obj;
+      if (idx >= 0) SUBCATS[idx] = Object.assign({}, SUBCATS[idx], obj);
       else SUBCATS.push(obj);
-      SUBCAT_MAP[code] = obj;
+      SUBCAT_MAP[code] = SUBCATS.find(s => s.code === code);
+
+      if (origCode && origCode !== code) {
+        seriesToMigrate.forEach(sm => {
+          const newSerCode = formatSeriesCode(code, hasZones ? (sm.zone || zones[0]) : '', sm.series);
+          deletedSeries.add(sm.code);
+          delete customSeries[sm.code];
+          sheetActiveSeries.delete(sm.code);
+          deletedSeries.delete(newSerCode);
+          SERIES_TITLES[newSerCode] = sm.info;
+          customSeries[newSerCode] = sm.info;
+          sheetActiveSeries.add(newSerCode);
+        });
+        itemsToMigrate.forEach(it => {
+          const p = parseDotCode(it.code);
+          if (!p) return;
+          const targetZone = hasZones ? (p.zone || zones[0]) : '';
+          const newItemCode = formatItemCode(code, targetZone, p.series, p.itemNum);
+          deletedCodes.add(it.code);
+          deletedCodes.delete(newItemCode);
+          customItems = customItems.filter(ci => ci.code !== it.code && ci.code !== newItemCode);
+          customItems.push(normalizeItem(Object.assign({}, it, { code: newItemCode, disc, subcat: code, zone: targetZone, isCustom: true })));
+        });
+        deletedSubcats.add(origCode);
+        customSubcats = customSubcats.filter(s => s.code !== origCode);
+        saveCustomItems();
+        saveSeriesChanges();
+      }
+
+      zones.forEach(z => {
+        const rKey = formatRootCode(code, z);
+        if (!ROOT_TITLES[rKey]) ROOT_TITLES[rKey] = { th: nameTh, en: nameEn };
+      });
 
       customSubcats = customSubcats.filter(s => s.code !== code);
-      customSubcats.push(obj);
+      customSubcats.push(SUBCAT_MAP[code]);
 
       // สร้าง Root Title และ Series .01.00 เริ่มต้นเมื่อเพิ่มหมวดย่อยใหม่
       if (!origCode) {
@@ -3975,7 +4161,7 @@
         document.getElementById('seriesEditOrigCode').value = seriesCode;
         const numEl = document.getElementById('seriesFormNum');
         numEl.value = p ? p.series : 1;
-        numEl.readOnly = true;
+        numEl.readOnly = false;
         document.getElementById('seriesFormNameTh').value = info.th || '';
         document.getElementById('seriesFormNameEn').value = info.en || '';
         document.getElementById('seriesFormSpec').value = info.spec || '';
@@ -4021,8 +4207,8 @@
       if (!num || num < 1 || num > 99) { errEl.textContent = 'เลขกลุ่มต้องอยู่ระหว่าง 01 ถึง 99'; errEl.classList.remove('hidden'); return; }
       if (isPlaceholderText(nameTh)) { errEl.textContent = 'กรุณาระบุชื่อหัวข้อย่อยภาษาไทย'; errEl.classList.remove('hidden'); return; }
 
-      const code = origCode || formatSeriesCode(subcatCode, zone, num);
-      if (!origCode && sheetActiveSeries.has(code) && !deletedSeries.has(code)) {
+      const code = formatSeriesCode(subcatCode, zone, num);
+      if ((!origCode || origCode !== code) && sheetActiveSeries.has(code) && !deletedSeries.has(code)) {
         errEl.textContent = `หัวข้อย่อย ${code} มีอยู่แล้ว กรุณาใช้เลขกลุ่มอื่น`;
         errEl.classList.remove('hidden');
         return;
@@ -4030,6 +4216,26 @@
 
       const entry = { th: nameTh, en: nameEn };
       if (spec) entry.spec = spec;
+
+      // If series number changed, migrate child items automatically so nothing becomes orphaned!
+      if (origCode && origCode !== code) {
+        const origP = parseDotCode(origCode);
+        if (origP) {
+          getAllItems().filter(it => it.subcat === origP.subcat && normZoneStr(it.zone) === origP.zone && it.series === origP.series).forEach(it => {
+            const ip = parseDotCode(it.code);
+            if (!ip) return;
+            const movedCode = formatItemCode(subcatCode, zone, num, ip.itemNum);
+            deletedCodes.add(it.code);
+            deletedCodes.delete(movedCode);
+            customItems = customItems.filter(ci => ci.code !== it.code && ci.code !== movedCode);
+            customItems.push(normalizeItem(Object.assign({}, it, { code: movedCode, series: num, isCustom: true })));
+          });
+          saveCustomItems();
+        }
+        deletedSeries.add(origCode);
+        delete customSeries[origCode];
+        sheetActiveSeries.delete(origCode);
+      }
 
       deletedSeries.delete(code);
       SERIES_TITLES[code] = entry;
@@ -4381,7 +4587,7 @@ ${bodyHtml}
       const items = getExportTargetItems();
       if (!items) return;
       const csvEscape = (val) => `"${String(val || '').replace(/"/g, '""')}"`;
-      const header = ['Code', 'Discipline', 'Subcategory', 'Zone', 'Group', 'Name_TH', 'Name_EN', 'Brand', 'Model', 'Spec', 'Unit', 'Unit_Price_THB', 'Parent_Key', 'Source'];
+      const header = ['Code', 'Discipline', 'Subcategory', 'Zone', 'Group', 'Name_TH', 'Name_EN', 'Brand', 'Model', 'Spec', 'Unit', 'Unit_Price_THB', 'Product_URLs', 'OrgDoc_URLs', 'PIC_Name', 'PIC_Phone', 'Store1_URL', 'Store1_Contact', 'Store1_Phone', 'Store2_URL', 'Store2_Contact', 'Store2_Phone', 'Parent_Key', 'Source'];
       const rows = [header.join(',')];
 
       items.forEach(it => {
@@ -4399,6 +4605,16 @@ ${bodyHtml}
           csvEscape(it.spec || ''),
           csvEscape(it.unit || ''),
           csvEscape(it.price || ''),
+          csvEscape((it.linksProduct || []).join(' | ')),
+          csvEscape((it.linksOrgDoc || []).join(' | ')),
+          csvEscape(it.picName || ''),
+          csvEscape(it.picPhone || ''),
+          csvEscape(it.linkStore1 || ''),
+          csvEscape(it.salesName1 || ''),
+          csvEscape(it.salesPhone1 || ''),
+          csvEscape(it.linkStore2 || ''),
+          csvEscape(it.salesName2 || ''),
+          csvEscape(it.salesPhone2 || ''),
           csvEscape(parentKey),
           csvEscape(it.isCustom ? 'InApp' : 'Sheet')
         ].join(','));
@@ -4644,19 +4860,19 @@ ${bodyHtml}
       });
 
       applyStaticI18n();
-      loadPortableDataShards().then(() => {
-        refreshAllUI();
-      });
-      refreshAllUI();
       initAuth();
 
       if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
       }
 
-      if (getAutoPullEnabled() && hasSyncConnection()) {
-        pullFromGoogleSheets({ silent: true });
-      }
+      // Sequential boot prevents race conditions between local shards and live Google Sheets sync
+      loadPortableDataShards().then(() => {
+        refreshAllUI();
+        if (getAutoPullEnabled() && hasSyncConnection()) {
+          pullFromGoogleSheets({ silent: true });
+        }
+      });
 
       const tryRefreshOnReturn = () => {
         if (document.visibilityState === 'visible' && getAutoPullEnabled() && (Date.now() - lastAutoPullTs > 12000)) {

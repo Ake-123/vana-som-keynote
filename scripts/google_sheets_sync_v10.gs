@@ -21,7 +21,7 @@
 
 const EXPORT_HEADERS = [
   'Code', 'Description', 'Parent_Key', 'Brand', 'Model', 'Spec', 'Unit', 'Price',
-  'Product_URLs', 'Org_Doc_URLs', 'Store_URLs', 'PIC_Name', 'PIC_Phone', 'Sales_Name', 'Sales_Phone'
+  'Product_URLs', 'Org_Doc_URLs', 'Store1_URL', 'PIC_Name', 'PIC_Phone', 'Store1_Contact', 'Store1_Phone', 'Store2_URL', 'Store2_Contact', 'Store2_Phone'
 ];
 
 /**
@@ -49,7 +49,7 @@ function rebuildUnbreakableExportFormula() {
   // สร้างสูตร QUERY/FILTER ต่อแท็บ แล้วรวมด้วย VSTACK ที่ A2 ช่องเดียว
   const blocks = tabs.map(name => {
     const safeName = "'" + name.replace(/'/g, "''") + "'";
-    return `IFERROR(FILTER({${safeName}!A2:A, IF(${safeName}!C2:C<>"", ${safeName}!B2:B & " (" & ${safeName}!C2:C & ")", ${safeName}!B2:B), ${safeName}!D2:O}, ${safeName}!A2:A<>"", ${safeName}!B2:B<>"", ${safeName}!B2:B<>"-", ${safeName}!B2:B<>"ว่าง"), {"","","","","","","","","","","","","","",""})`;
+    return `IFERROR(FILTER({${safeName}!A2:A, IF(${safeName}!C2:C<>"", ${safeName}!B2:B & " (" & ${safeName}!C2:C & ")", ${safeName}!B2:B), ${safeName}!D2:R}, ${safeName}!A2:A<>"", ${safeName}!B2:B<>"", ${safeName}!B2:B<>"-", ${safeName}!B2:B<>"ว่าง"), {"","","","","","","","","","","","","","","","","",""})`;
   });
 
   const masterFormula = `=LET(raw, VSTACK(${blocks.join(', ')}), FILTER(raw, INDEX(raw,,1)<>""))`;
@@ -103,11 +103,14 @@ function doPost(e) {
       item.price || '',
       Array.isArray(item.linksProduct) ? item.linksProduct.join(' | ') : (item.linksProduct || ''),
       Array.isArray(item.linksOrgDoc) ? item.linksOrgDoc.join(' | ') : (item.linksOrgDoc || ''),
-      Array.isArray(item.linksStore) ? item.linksStore.join(' | ') : (item.linksStore || ''),
+      item.linkStore1 || (Array.isArray(item.linksStore) ? (item.linksStore[0] || '') : ''),
       item.picName || '',
       item.picPhone || '',
-      item.salesName || '',
-      item.salesPhone || ''
+      item.salesName1 || item.salesName || '',
+      item.salesPhone1 || item.salesPhone || '',
+      item.linkStore2 || (Array.isArray(item.linksStore) ? (item.linksStore[1] || '') : ''),
+      item.salesName2 || '',
+      item.salesPhone2 || ''
     ];
 
     if (foundIdx >= 0) {
